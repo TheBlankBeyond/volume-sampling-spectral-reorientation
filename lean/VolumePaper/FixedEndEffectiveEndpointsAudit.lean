@@ -1,0 +1,11 @@
+import VolumePaper.FixedEndEffectiveEndpoints
+
+#print axioms VolumePaper.FixedEnd.Elimination.eliminate_integer_variable_correct
+#print axioms VolumePaper.FixedEnd.fixed_count_effective
+#print axioms VolumePaper.FixedEnd.finite_physical_constants_algebraic
+#print axioms VolumePaper.FixedEnd.chart_ratio_positive
+#print axioms VolumePaper.FixedEnd.chart_ratio_continuous
+#print axioms VolumePaper.FixedEnd.chart_attains_physical_infimum
+#print axioms VolumePaper.FixedEnd.chart_polynomial_superlevel_exact
+#print axioms VolumePaper.FixedEnd.algebraic_three_scale_minimizer
+#print axioms VolumePaper.FixedEnd.computed_physical_chart_cap

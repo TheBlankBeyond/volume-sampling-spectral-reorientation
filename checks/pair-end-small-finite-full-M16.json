@@ -1,0 +1,23 @@
+{
+  "M": 16,
+  "bmax": 21,
+  "upper_target": "rounded",
+  "archive_sha256": "d8308351625ad95bdf6bdd20e57682bceeda61482ac6de194176166e0b881a92",
+  "inputs": "fixed M finite residual, actual group floor supplied separately",
+  "outcome": {
+    "status": "unresolved",
+    "box": [
+      [
+        3000000000,
+        3000244140,
+        15625000,
+        15686035,
+        333496093,
+        333553313,
+        333171843,
+        333219527,
+        54
+      ]
+    ]
+  }
+}

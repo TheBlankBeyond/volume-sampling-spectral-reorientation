@@ -1,0 +1,422 @@
+\section{Protective orientations for arbitrary spectra}\label{sec:multilevel}
+
+Write \(v_j=\lambda_{k+j}\) for \(1\le j\le m=n-k\), and put \(v_j=0\)
+for \(j>m\). A basis of a real \(h\)-by-\(t\) Parseval frame \(U\) has
+cost \(\tr(U_J^\top U_J)^{-1}\), with infinite cost if \(U_J\) is
+singular. Denote the minimum by \(B(U)\). The following two finite
+constructions are useful when several head and tail eigenvalues have
+different sizes. A reserve of head eigenvalues is placed in its own
+coordinate block. If its dimension is \(p>0\) and its eigenvalues are
+\(z_i\), Schur--Horn supplies an orientation whose inverse diagonal is
+the reciprocal of \(D_0=p/\sum_i z_i^{-1}\). Omitting even one of
+these coordinates costs at least \(D_0\), since the diagonal of the
+inverse of a positive matrix dominates the reciprocal of its diagonal.
+For an empty reserve take \(D_0=+\infty\).
+
+\begin{proposition}[An inverse comparison]\label{prop:multi-inverse}
+Choose \(k'\ge1\) and \(l\ge0\) with \(k'+l\le k\).
+Reserve the heads from \(k'+1\) through \(k-l\) and isolate the last
+\(l\) heads as single coordinates. Choose \(g>l\), \(h\ge t\ge1\) with
+\(s=gt\le m\) and \(N=gh\le k'+s\). Put
+\[
+ a_0=N\lfloor(k'+s)/N\rfloor,\quad
+ D=N\lceil(k'+s)/N\rceil/\lambda_{k'},\qquad w=1/v_s .
+\]
+For every \(h\)-by-\(t\) Parseval frame of minimum cost \(B\),
+\[
+ x_k(\lambda)\ \ge\
+ \min\left\{D_0,\ \frac{a_0}{D},\
+       \frac{a_0(g-l) B}{Nw+DB}\right\}.
+ \tag{M1}\label{eq:multi-inverse}
+\]
+\end{proposition}
+\begin{proof}
+Isolate the last \(m-s\) tails. Partition the remaining \(k'+s\) active
+coordinates into \(N\) groups with sizes \(q_i\) differing by at most
+one. In the span of the normalized group constants, orient the first
+\(s\) tail eigenvectors as the columns of \(g\) disjoint copies of
+the frame; complete these vectors to an orthonormal basis of the full
+\((k'+s)\)-dimensional active space with the \(k'\) head eigenvectors.
+This constructs exactly the required
+spectrum. The active head part of the \emph{inverse} covariance has
+operator norm at most \(1/\lambda_{k'}\).
+
+If the reserve is observed, at least \(s-l\) active coordinates are
+omitted. Keep exactly \(s-l\) of them. Discarding rows of a principal
+matrix decreases its inverse trace by interlacing. Multiply each retained
+row and column of the inverse covariance by \(\sqrt{Nq_i}\) within
+group \(i\). The original inverse trace is at least \(a_0\) times
+the inverse trace after scaling. If \(V\) is the matrix formed by
+listing the corresponding rows of the block frame, with repeats, the
+scaled covariance is bounded above by \(NwVV^\top+DI\). Indeed the
+strong row loadings after scaling are \(\sqrt N\) times their group
+loadings, and scaling the head part increases its norm by at most
+\(N\max_i q_i\). Repetition of a row, or more than \(t\) rows in
+one block, leaves a zero eigenvalue of \(VV^\top\) and costs at least
+\(1/D\). Otherwise at most \(l\) blocks have fewer than \(t\) rows.
+For each of the other blocks with an invertible square selection the
+inverse trace is \(\sum_j z_j/(Nw+Dz_j)\), where \(z_j\) are the
+reciprocal eigenvalues of its row Gram matrix. This sum is at least
+\((\sum_j z_j)/(Nw+D\sum_j z_j)\ge B/(Nw+DB)\). A singular
+selection has cost at least \(1/D\). These alternatives give (M1).
+\end{proof}
+
+\begin{proposition}[A direct comparison]\label{prop:multi-direct}
+Let \(g>l\ge0\), \(h\ge t\ge1\), \(r=gt\le k-l\), \(N=gh\).
+Reserve the heads \(r+1,\ldots,k-l\) and set \(L=\lambda_r\).
+Isolate the last \(l\) heads and the first \(p\) tails. Choose \(N-r\)
+of the other tails and distribute all remaining tails, in descending
+order, cyclically into \(N\) piles. Assume that these choices are
+possible and that the smallest pile has total \(\eta>0\).
+For each \(h\)-by-\(t\) Parseval frame of minimum cost \(B\),
+\[
+ x_k(\lambda)\ \ge\ \sum_{j>k}v_j+
+ \min\left\{D_0,L,(g-l)\frac{\eta B}{1+\eta B/L}\right\}.
+ \tag{M2}\label{eq:multi-direct}
+\]
+\end{proposition}
+\begin{proof}
+Think of the eigenbasis coordinates as independent centered Gaussian
+variables of the given variances. The residual is the sum of their
+posterior variances after observing \(k\) physical coordinates, by
+the Schur complement. In each pile, write its variances as
+\(w_1,\ldots,w_e\) and its sum as \(a\). Schur--Horn makes the
+diagonal of a symmetric matrix with eigenvalues \((-a,w_1,\ldots,w_e)\)
+zero. Let \(z\) be its negative unit eigenvector and let \(E\) be its
+positive part. Then \(Ez=0\) and \(E_{ii}=a z_i^2\). Every \(z_i\)
+is nonzero, since \(E\) has one-dimensional kernel. Use these \(N\)
+disjoint unit vectors as group coordinates. In their span place the
+\(r\) strong heads along \(g\) copies of the frame and the \(N-r\)
+chosen tail eigenvalues along the orthogonal complement. The pile
+covariances act on the orthogonal within-group contrasts. This uses
+all physical coordinates and all prescribed eigenvalues.
+
+The head posterior cost in the reserve gives the first alternative.
+If the reserve is selected, at most \(r+l\) measurements remain
+for the active groups. Reveal the \(N-r\) complementary noise
+variables and replace the active head prior by \(LI_r\). Both
+changes decrease the head posterior covariance: for any fixed
+estimator its quadratic error is monotone in the independent prior
+and noise covariances, and the best linear estimator minimizes this
+error in every direction. In the reduced model a block whose selected
+rows do not span all \(t\) coordinates leaves an unseen direction
+of variance \(L\). Otherwise each block needs at least \(t\) rows
+and at least \(g-l\) blocks receive exactly \(t\) of them. Each such
+block uses distinct groups. Dividing each observation by its signal
+loading \(z_i\) leaves an independent error of variance at least
+\(\eta\). Other blocks provide no information on these independent
+head variables. The posterior covariance therefore dominates
+\((L^{-1}I+\eta^{-1}U_J^\top U_J)^{-1}\). Its trace is at least
+\(\eta B/(1+\eta B/L)\) by the summation argument in (M1).
+
+For the tail posterior, reveal the full head. The \(k\) observations
+then give at most \(k\) linear measurements of the tail, with explained
+covariance of rank at most \(k\) dominated by the original tail
+covariance. Ky Fan's inequality leaves trace at least
+\(\sum_{j>k}v_j\). The head and tail uncertainties enter additively
+in the trace, proving (M2).
+\end{proof}
+
+\subsection{The positive-spectrum lower scale and its dependence on aspect}
+\begin{theorem}[Positive-spectrum lower scale]\label{thm:positive-lower-scale}
+With \(b=\min(k,m)\), every finite prescribed spectrum satisfies
+\[
+ \rho_{n,k}\ \ge\
+ \max\left\{\frac{\sqrt{k}}{450(k+1)},\
+                 \frac{1}{2000\sqrt b}\right\}.
+ \tag{M3}\label{eq:multi-floor}
+\]
+For \(k>16m\) the second term improves to \(1/(1000\sqrt m)\).
+Put \(H_\gamma=\gamma\log\gamma-(\gamma-1)\log(\gamma-1)\) and define
+\[
+ f(\gamma)=(1-\gamma^{-1})\sqrt{27/(64H_\gamma)},\qquad
+ f_*=\max_{\gamma>1}f(\gamma)>0.32919 .
+\]
+For \(b\to\infty\), all sequences of prescribed spectra satisfy
+\(\liminf\sqrt b\,\rho_{n,k}\ge f_*\).
+On a sequence with \(\sqrt b\,\rho_{n,k}\) bounded, normalize
+\(e_{k+1}/e_k=1\) and put \(S=\sum_j v_j\). Then
+\(\liminf\sqrt b\,\rho_{n,k}/S\ge f_*\).
+If \(n/b\to X<\infty\), the lower bound in this last inequality
+improves to
+\[
+ A(X)=\frac{X}{X-1}\max_{\substack{h\in\mathbb N\\1\le h<X}} f(X/h).
+ \tag{M4}\label{eq:multi-coeff}
+\]
+At balance this is \(2f(2)=3\sqrt3/(8\sqrt{2\log2})\).
+\end{theorem}
+
+\begin{proof}
+The supplementary proof \cite{multilevelcompanion} gives the finite,
+localization, and two aspect estimates. The following computations
+give their normalization and the uniform scalar comparison.
+The constant is a lower bound for the arbitrary-spectrum game.
+Whether the universal coefficient $f_*$ is optimal remains open. The selection proof
+retains separately the noise on the complement of a grouped frame
+and the noise within the groups. The omission proof applies an
+independent column rotation to an anisotropic inverse block. Thus
+both sides give (M4) even though exchanging \(k\) with \(m\) changes
+the positive-spectrum game.
+
+Here are the normalizations that give (M4). In the direct construction
+the companion first truncates a tail of normalized mass \(S\) at
+\(C_\epsilon/k\), losing at most \(\epsilon+o(1)\) in trace by
+an independently proved localization estimate. If \(r=k-O(k^{1/8})\)
+heads remain, choose \(N/r\to\gamma>1\) groups and \(h\) subtypes
+per group. Write \(S'\) for the retained tail mass, \(S_B\) for the
+mass of its \(N-r\) largest eigenvalues, and \(A\) for the first
+eigenvalue beyond the \(hN-r\) modes used in the finite construction
+(\(A=0\) if none remain). The simultaneous regularized Haar trace
+estimate and the separate conditional-noise calculation give
+\[
+ x_k/\sqrt r\ \ge\
+ f(\gamma)\{S'+S_B/(\gamma-1)-NhA\}-o(1).
+\]
+At finite \(X=n/k\), fix \(h<X\) and take \(N=\lfloor(r+m)/h\rfloor\).
+Fewer than \(h\) unused smallest tails can be dropped with \(o(1)\)
+trace, giving \(A=0\), \(\gamma=X/h\), and
+\(S_B\ge (N-r)(S'-o(1))/m\). Since
+\((N-r)/[(\gamma-1)m]\to1/(X-1)\), the displayed bound gives
+\(Xf(X/h)/(X-1)\) after normalization by \(S\) and
+\(\epsilon\downarrow0\). At diverging aspect fix \(\gamma>1\)
+and put \(N=\lfloor\gamma r\rfloor\). Given \(\eta>0\), for one of
+finitely many fixed dyadic values of \(h\), \(NhA\le\eta\):
+otherwise disjoint tail windows from \(hN/2-r+1\) through \(hN-r\)
+would each consume more than \(\eta/2\) of the bounded mass.
+This gives \(f(\gamma)\) for every \(\gamma>1\).
+
+On the omission side the companion uses \(R=m+O(m^{1/8})\) strong
+axes of the inverse covariance. With \(N=\lfloor n/h\rfloor\) groups
+of populations differing by at most one and \(N/R\to\gamma>1\),
+its right-rotation estimate gives
+\[
+ \sqrt m\,\rho/S\ \ge\
+ \frac{N\lfloor n/N\rfloor}{k+1}\,\{f(\gamma)-o(1)\}.
+\]
+The least group population appears because scaling a physical row
+of a group of size \(q_i\) by \(\sqrt{Nq_i}\) divides the trace
+budget by at least \(N\min_i q_i\). At finite \(X=n/m\), a fixed
+integer \(h<X\) gives \(\gamma=X/h\) and prefactor \(X/(X-1)\).
+At infinite \(X\), take \(h=\lfloor n/(\gamma R)\rfloor\) for
+any fixed \(\gamma>1\); the prefactor tends to one.
+
+For clarity, integer replication always preserves the universal
+coefficient. Let \(g>1\) maximize \(f\); continuity and the vanishing
+limits at both ends ensure existence. Write \(H(x)=H_x\).
+Stationarity gives \(H'(g)/H(g)=2/[g(g-1)]\).
+For \(2\le X\le g\), taking \(h=1\) gives
+\(\sqrt{27/(64H(X))}>f(g)\), since \(H\) is increasing.
+For \(X\ge g\), put \(h=\lfloor X/g\rfloor\) and
+\(u=X-gh\in[0,g)\).
+As \(H''(x)=-1/[x(x-1)]<0\),
+\[
+ \sqrt{H(X/h)/H(g)}
+ \le \sqrt{1+2u/[hg(g-1)]}
+ \le 1+\frac{u}{hg(g-1)} .
+\]
+On the other hand
+\[
+ \frac{X}{X-1}\frac{1-h/X}{1-1/g}
+ =1+\frac{u+g-1}{(g-1)(X-1)}
+ \ge 1+\frac{u}{hg(g-1)} .
+\]
+The last inequality reduces to \(hg(g-1)\ge u(u-1)\), which is
+strict for \(0\le u<g\) and \(h\ge1\). These estimates give
+\(A(X)>f_*\) at every finite aspect.
+\end{proof}
+
+By Proposition~\ref{prop:boundary}, \(B_{2d,d}\ge d(d+1)C_{2d,d}\).
+Theorem~\ref{thm:positive-lower-scale} gives
+\[
+ \liminf_{d\to\infty}d^{-3/2}B_{2d,d}
+       \ge \frac{3\sqrt3}{8\sqrt{2\log2}}.
+\]
+Indeed near-minimizing positive spectra with bounded \(\sqrt d\,\rho\)
+have the balanced coefficient after using \(S\ge1\), and those with
+unbounded coefficient cannot lower the liminf. Theorem~\ref{thm:det4}
+gives the complementary upper bound \(d^2/3+O(d^{3/2})\).
+
+\subsection{Extracting a physical square basis}
+Here is a short localization consequence of the preceding lower
+estimates. Fix \(a<\infty\), use the normalization above, and suppose
+\(\sqrt b\,\rho\le a\). Uniformly as \(b\to\infty\),
+\[
+ 1\le S=O_a(1),\quad V=\sum_{i\le k}(1+\lambda_i)^{-1}=O_a(1),
+ \quad v_t\le\frac{C_a}{\sqrt{bt}}\quad(1\le t\le b).
+ \tag{M5}\label{eq:multi-local}
+\]
+The lower bound on \(S\) is \(e_{k+1}\le S e_k\).
+Its upper bound follows by contradiction from the weighted coefficient
+estimate preceding (M4). For the other claims put
+\(W=\sum_{j\le m}v_j/(1+v_j)\le S\). Consider the size-\(m\)
+product-weight sampling law with weights \(1/\lambda_i\).
+An index has inclusion odds equal to its weight divided by the
+order-\(m\) to order-\((m-1)\) symmetric quotient after deletion.
+By Newton's inequality deletion can only decrease that quotient,
+which equals one before deletion. Hence
+\(\sum_i(1+\lambda_i)^{-1}\le m\), or \(V\le W\).
+
+For the direct prefix of length \(k+t\) put \(E_t=e_{k+1}/e_k\)
+on the prefix. Coordinate monotonicity gives \(E_t\le1\). Under the
+size-\((k+1)\) product-weight law there, the same deletion argument
+gives a head inclusion probability at least \(\lambda_i/(1+\lambda_i)\).
+There are therefore at most \(1+V\) selected tails in expectation.
+Every head reciprocal is at most
+\((1+1/v_t)/(1+\lambda_i)\), and every prefix tail reciprocal is at
+most \(1/v_t\). Counting one deletion at a time gives
+\[
+ t/E_t=\mathbb E\sum_{i\text{ selected}}\lambda_i^{-1}
+       \le V+(2V+1)/v_t .
+\]
+Orient the prefix optimally and isolate the suffix. At most \(k\)
+observations fall in the prefix. By (M3) applied to the prefix,
+\[
+ a(k+1)/\sqrt b\ \ge\ x_k(\lambda)\
+       \ge (k+1)E_t/(2000\sqrt t).
+\]
+Consequently \(v_t[\sqrt{bt}/(2000a)-V]\le2V+1\).
+This yields (M5) simultaneously over \(1\le t\le b\) for
+sufficiently large \(b\).
+
+\begin{theorem}[Multilevel converse]\label{thm:multi-converse}
+For each \(a>0\) there are \(c_a,C_a>0\) and \(b_a\) such that for
+every \(b=\min(k,n-k)\ge b_a\) and every prescribed positive
+spectrum,
+\[
+ \sqrt b\,\rho_{n,k}(\lambda)\le a
+ \quad\Longrightarrow\quad
+ \beta_{\lfloor c_a b\rfloor}\le C_a\sqrt b .
+\]
+\end{theorem}
+\begin{proof}
+Set \(H=a(k+1)/\sqrt b\); every orientation admits a subset costing
+at most \(H\). By (M5) at most \(l\le2V=O_a(1)\) heads are below
+one. Fix an integer \(g>2l+2\) uniformly in the spectrum. At least
+the first \(k_0=\lfloor k/2\rfloor\) heads exceed \(c k\) for some
+\(c=c(a)>0\): there are at least \(k-k_0+1\) head terms of size
+\((1+\lambda_{k_0})^{-1}\) or larger in \(V\). If the first
+\(k'\le k_0\) are active, reserve the remaining heads of size at
+least one. This reserve has dimension at least \(k-k_0-l\) and
+inverse trace at most \(2V\), so \(D_0\gg_a k\) in the sense
+\(D_0\ge c'_a k\). In particular \(D_0>H\) for large \(b\).
+
+First suppose \(\sum_{j\le4b}v_j\ge1/4\). By summing (M5) up to
+\(\lfloor\delta b\rfloor\) choose \(0<\delta<1/4\), depending only
+on \(a\), so this initial sum is at most \(1/8\). Monotonicity then
+gives \(v_{\lfloor\delta b\rfloor}\ge1/(32b)\) for large \(b\).
+Use (M1) with \(k'=k_0,\ t=\lfloor\delta b/g\rfloor,\ h=2t\).
+Here \(N=2gt\le k'+gt,\ a_0\ge(k'+gt)/2\),
+\(w\le32b\), and \(D\le 2(k'+gt)/\lambda_{k'}=O_a(1)\).
+Thus \(a_0/D>H\). Applying the last term in (M1) to \emph{any}
+frame gives
+\[
+ [a_0(g-l)-HD]B\le H Nw .
+\]
+Since \(HD/a_0=O_a(b^{-1/2})\), this yields
+\(B_{2t,t}/t=O_a(\sqrt b)\).
+
+If \(\sum_{j\le4b}v_j<1/4\), then \(m>4b\), since \(S\ge1\);
+in particular \(b=k\). After isolating the first \(4k\) tails, the
+remaining mass exceeds \(3/4\), and its largest atom is at most
+\(1/(16k)\). Set \(t=\lfloor k_0/g\rfloor,\ r=gt,\ h=2t,\ N=2r\).
+In (M2) take \(k'=r\) active heads, moving the at most \(g-1\)
+unused top heads into the reserve. Its estimate remains valid.
+At least \(12k\) tail atoms are available, since each has size at
+most \(1/(16k)\). Assign \(N-r\) to the complementary coordinates
+and distribute the rest cyclically. For a descending list the
+difference between the largest and smallest cyclic pile totals is at
+most its largest term, by telescoping consecutive differences.
+Consequently
+\[
+ N\eta\ge 3/4-(2N-r)/(16k)\ge 1/2 .
+\]
+Now \(L\ge ck>H\) and \(D_0>H\). By (M2),
+\([(g-l)-H/L]\eta B\le H\), whence once more
+\(B_{2t,t}/t=O_a(\sqrt b)\).
+
+In either branch \(t\ge c_a b\), after shrinking \(c_a>0\).
+Lemma~\ref{lem:design-round} gives
+\((\sqrt2-1)^2t\beta_t\le B_{2t,t}\).
+Finally \(\beta_d\) is nondecreasing. To embed a finite isotropic
+law from rank \(d\) into rank \(d+j\), give it total probability
+\(1-\epsilon\) and scale its rows by \((1-\epsilon)^{-1/2}\).
+Give the \(j\) new coordinate directions probability \(\epsilon/j\)
+each and scale them by \(\sqrt{j/\epsilon}\). Any basis must use
+all new axes and has cost at least \((1-\epsilon)\) times the old
+minimum plus \(\epsilon\). Take suprema and send \(\epsilon\) to
+zero. This transfers the bound from \(t\) to \(\lfloor c_a b\rfloor\).
+\end{proof}
+
+\begin{proposition}[Finite upper comparison on both sides]\label{prop:multi-upper}
+For all integers \(q\ge b\ge1\),
+\[
+   b\, C_{b+q,q}\le2\beta_b,\qquad
+   (b+1)\,C_{b+q,b}\le1+2\beta_b .
+ \tag{M6}\label{eq:multi-upper}
+\]
+\end{proposition}
+\begin{proof}
+Set \(n=b+q\). Proposition~\ref{prop:boundary} gives
+\(C_{n,q}\le B_{n,b}/[b(q+1)]\) and
+\(C_{n,b}\le B_{n,q}/[q(b+1)]\). For complementary Parseval
+frames in an orthogonal \(n\)-by-\(n\) matrix, the \(q\)-row square
+Gram of the second frame has the eigenvalues of the complementary
+\(b\)-row square Gram of the first frame and \(q-b\) additional
+unit eigenvalues. Indeed the two Grams are \(I-XX^\top\) and
+\(I-X^\top X\) for the intervening rectangular block, up to
+replacing a square matrix by its transpose. Thus invertible bases
+correspond and \(B_{n,q}=q-b+B_{n,b}\). Lemma~\ref{lem:design-round}
+gives \(B_{n,b}\le n\beta_b\); apply \(n/q\le2\) in the two bounds.
+\end{proof}
+
+\begin{corollary}[Unrestricted order equivalence]\label{cor:multi-equivalence}
+Let \(c_k=\inf_{n>k} C_{n,k}\). The following statements are equivalent.
+\begin{enumerate}
+\item \(B_{2d,d}=O(d^{3/2})\).
+\item \(\beta_d=O(\sqrt d)\).
+\item \(C_{n,k}=O(b^{-1/2})\) uniformly in \(n,k\) as \(b\to\infty\).
+\item For each sufficiently large \(b\), there is one choice of \(n,k\)
+with \(\min(k,n-k)=b\) and one positive spectrum with
+\(\rho_{n,k}=O(b^{-1/2})\), with a common constant.
+\item \(c_k=O(k^{-1/2})\).
+\end{enumerate}
+The common truth value is unknown.
+\end{corollary}
+\begin{proof}
+At \(n=2d\), Lemma~\ref{lem:design-round} gives (1) if and only if
+(2). Proposition~\ref{prop:multi-upper} gives (3) from (2),
+uniformly in \(q=n-b\ge b\). At \(n=2k\), (3) implies both (4)
+and (5), using additive \(1/\sqrt k\) positive approximants to the
+infimum for (4). Given (4), Theorem~\ref{thm:multi-converse} and
+monotonicity cover every desired rank \(d\) by taking
+\(b=\lceil(d+1)/c_a\rceil=O_a(d)\). Given (5), choose an ambient
+dimension and a positive spectrum within \(1/\sqrt k\) of \(c_k\)
+in total. The finite floor (M3) forces \(b\ge c k\) with a uniform
+positive \(c\). Then \(\sqrt b\,\rho\) is bounded, and the same rank
+argument, taking \(k\) a sufficiently large multiple of \(d\), gives
+(2).
+\end{proof}
+
+There is a distinct subsequence assertion. Some sequence of positive
+spectra with \(b\to\infty\) has bounded \(\sqrt b\,\rho\) exactly when
+\(\liminf_{d\to\infty}\beta_d/\sqrt d<\infty\).
+The forward implication uses the ranks \(\lfloor c_a b\rfloor\)
+in the theorem. In the reverse direction use (M6) at the same sparse
+ranks and approximate the infimum. Such a sequence alone does not
+control intermediate ranks.
+
+For a quantitative coefficient comparison, let
+\(B_*=\liminf_d\beta_d/\sqrt d\) and \(A_*=\liminf_k\sqrt k\,c_k\).
+The companion estimates give
+\[
+             \max\{f_*,B_*/33\}\ \le A_*\le B_* ,
+ \qquad A_*=f_*\ \Longleftrightarrow\ B_*=f_* .
+\]
+The lower comparison is \(B_*/12\) on the omission side and
+\(B_*/33\) on the selection side, improving to \(B_*/2\) and
+\(B_*/26\) when \(n/b\to\infty\). The upper comparison for \(A_*\)
+follows already from (M6) before replacing \(n/q\) by two, taking
+\(q\to\infty\) at each fixed \(b=k\). These comparisons allow
+\(+\infty\). Neither the equivalence of growth orders nor the
+coincidence test at \(f_*\) identifies the general leading constant.
+

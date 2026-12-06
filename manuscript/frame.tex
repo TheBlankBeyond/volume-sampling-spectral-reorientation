@@ -1,0 +1,206 @@
+\section{A positive-spectrum test for square bases}\label{sec:frame}
+
+The projector limit of Proposition~\ref{prop:boundary} involves an
+unbounded contrast at each fixed dimension. Here a single finite contrast
+at each dimension tests a proposed growth rate for \(B_d\). We first
+show how a regularized principal block, even a singular one before
+regularization, controls the cost of a nonsingular physical basis.
+
+\begin{lemma}\label{lem:physical-ridge}
+Let \(U\in\R^{n\times d}\) have orthonormal columns, let \(b(U)\) be its
+minimum squared inverse Frobenius norm over square row bases, and fix any
+\(d\)-set \(J\). Put \(P(t)=\det(tI_d+U_J^\top U_J)\). For every \(t>0\),
+\[
+ b(U)P(t)\ \le\ [1+(n-2d+2)t]P'(t)+t(1+t)P''(t).
+\]
+\end{lemma}
+\begin{proof}
+For \(S\subset[n]\) of size at most \(d\) write
+\(g_S=\det(U_SU_S^\top)\), with \(g_\varnothing=1\). Give row \(i\)
+the weight \(a_i=t+z\mathbf1_{\{i\in J\}}\). Cauchy--Binet gives
+\[
+ F(t,z):=\sum_{|B|=d}g_B\prod_{i\in B}a_i
+   =\det(tI_d+zU_J^\top U_J).
+\]
+Applying the same identity to all \((d-1)\)-minors, or differentiating
+the determinant in the identity direction, gives
+\(D=\partial_t F=\sum_{|S|=d-1}g_S\prod_{i\in S}a_i\).
+At \(z=1\), choose a basis \(B\) with probability
+\(g_B\prod_{i\in B}a_i/P(t)\). On its support cofactors give
+\(g_B\|U_B^{-1}\|_F^2=\sum_{i\in B}g_{B\setminus\{i\}}\).
+Extending the cofactor sum to the singular \(B\)'s can only increase
+it. Multiplying the mean loss by \(P(t)\) thus bounds \(b(U)P(t)\)
+above by
+\[
+ \sum_{|S|=d-1}g_S\prod_{i\in S}a_i
+ \big[(n-d+1)t+d-|S\cap J|\big]\qquad(z=1).
+\]
+The term with \(|S\cap J|\) sums to \((1+t)\partial_z D(t,1)\).
+Homogeneity gives \(\partial_zD(t,1)=(d-1)D(t,1)-t\partial_tD(t,1)\).
+Substitution proves the inequality.
+\end{proof}
+
+Write \(Q=UU^\top\) and consider the inverse spectrum of \(tI_n+Q\),
+selecting the complements of \(d\)-sets. Jacobi's complementary minor
+identity makes the volume weight of a complement proportional to
+\(\det(tI_d+Q_{J,J})=P(t)\). Its residual is \(P'(t)/P(t)\), so the
+mean is \(Y=Z'/Z\), where
+\begin{equation}\label{eq:frame-z}
+ Z(t)=e_d(tI_n+Q)=
+ \sum_{j=0}^d\binom{n-d+j}{j}\binom{d}{j}t^j.
+\end{equation}
+Indeed a degree-\((d-j)\) principal minor of \(Q\) occurs in
+\(\binom{n-d+j}{j}\) extensions, and their sum is \(\binom d{d-j}\).
+
+\begin{proposition}\label{prop:matched-ray}
+For fixed \(n,d\), the infimum of the ratio over this entire positive
+two-level family is \(B_{n,d}/[d(n-d+1)]\).
+\end{proposition}
+\begin{proof}
+Set \(M=d(n-d+1)\) and \(w=b(U)/M\). Under weights \(g_B\),
+summing the cofactors over all \(B\) bounds the mean loss above by
+\((n-d+1)\sum_{|S|=d-1}g_S=M\), so \(0<w\le1\). Define
+\(\mathcal L=t(1+t)\partial_t^2+[1+(n-2d+2)t]\partial_t\).
+The ratio of successive coefficients in \eqref{eq:frame-z} gives
+\(\mathcal L Z=MZ\), whereas Lemma~\ref{lem:physical-ridge} gives
+\(\mathcal L P\ge b(U)P\). Write \(R=P'/P\) and \(v=R-wY\).
+Subtracting the two logarithmic differential equations yields
+\[
+ v'+\left(R+wY+\frac{1+(n-2d+2)t}{t(1+t)}\right)v
+ \ \ge\ w(1-w)Y^2.
+\]
+An integrating factor is \(P Z^w t(1+t)^{n-2d+1}\).
+Its product with \(v\) tends to zero at \(0\). Indeed \(Z(0)=1\),
+and \(P\) either stays positive there or vanishes to order \(j\ge1\),
+in which case \(R=j/t+O(1)\). Integration gives \(R\ge wY\) for
+every physical \(J\). Maximize over \(U\), then use
+Proposition~\ref{prop:boundary} for the reverse inequality as
+\(t\downarrow0\).
+\end{proof}
+
+To compare different numbers of rows at the same rank, define
+\(\beta_d\) as the supremum, over finite probability laws on
+\(\R^d\) with \(\sum_i p_i v_i v_i^\top=I_d\), of
+\[
+ \min_{(i_1,\ldots,i_d)}
+ \tr\left(\sum_{j=1}^d v_{i_j}v_{i_j}^\top\right)^{-1}.
+\]
+The points are in the support and a singular tuple has cost \(+\infty\).
+The support spans \(\R^d\). In particular the minimizing tuple never
+uses a repeated vector.
+
+\begin{lemma}\label{lem:design-round}
+For \(n>d\),
+\[
+  (\sqrt n-\sqrt d)^2\beta_d\le B_{n,d}\le n\beta_d.
+\]
+\end{lemma}
+\begin{proof}
+The uniform law on the \(n\) scaled rows \(\sqrt n\,u_i\) of a Parseval
+frame gives the upper bound. For the other direction we need an unweighted
+multiset with a large least eigenvalue. We give the elementary lower-barrier
+argument for this part of E-optimal design rounding. Lau, Wang and Zhou
+obtain a sharper estimate using a Laguerre root \cite{lauwzhou}.
+
+Fix \(\epsilon>0\), \(\delta=1/(1+\epsilon)\), and start with \(G=0\)
+and \(\ell=-d/\epsilon\). Maintain \(G\succ\ell I\) and
+\(\Phi=\tr(G-\ell I)^{-1}\le\epsilon\). All eigenvalue gaps exceed
+\(\delta\), since each reciprocal is at most \(\epsilon<1/\delta\).
+Write \(A=G-(\ell+\delta)I\succ0\) and
+\(\Delta=\tr A^{-1}-\Phi>0\). The rank-one inverse formula gives
+\(\tr(A+vv^\top)^{-1}\le\Phi\) whenever
+\[
+   v^\top\big(A^{-2}/\Delta-A^{-1}\big)v\ge1.
+\]
+Under the isotropic law the mean of the left side is at least
+\(1/\delta-\Phi\ge1\). To verify this, write \(x_i,y_i\) for
+eigenvalue reciprocals before and after the barrier shift, respectively.
+Then \(y_i-x_i=\delta x_i y_i\), and
+\[
+ \frac{\sum_i y_i^2}{\Delta}-\sum_i y_i
+ =\frac1\delta-\Phi+
+ \frac{\sum_i x_i y_i^2}{\sum_i x_i y_i}-\delta\sum_i x_i y_i.
+\]
+The final difference is nonnegative by Cauchy--Schwarz and
+\(\delta\sum_i x_i\le1\). Thus one support point advances the barrier.
+Iterate \(n\) times and take
+\(\epsilon=\sqrt d/(\sqrt n-\sqrt d)\).
+The resulting multiset of rows \(V\) has
+\(G=V^\top V\succeq(\sqrt n-\sqrt d)^2I\).
+
+Whitening produces the Parseval frame \(U=VG^{-1/2}\).
+Each independent \(d\)-set \(J\) satisfies
+\[
+ \|U_J^{-1}\|_F^2
+ =\tr\big[G(V_J^\top V_J)^{-1}\big]
+ \ge(\sqrt n-\sqrt d)^2\tr(V_J^\top V_J)^{-1}.
+\]
+The right side is at least the same factor times the design minimum.
+Take the supremum over the laws. This argument also shows that
+\(\beta_d\) is finite, since the preceding cofactor estimate gives
+\(B_{2d,d}\le d(d+1)\).
+\end{proof}
+
+\begin{theorem}[A finite positive-spectrum test]\label{thm:frame}
+Fix \(1<p<2\). Write \(b=\min(k,n-k)\), \(q=\max(k,n-k)\).
+Prescribe \(k\) equal high direct eigenvalues and \(n-k\) equal low
+direct eigenvalues with high-to-low ratio \(1+q b^{p-1}\). The
+following assertions are equivalent as \(b\to\infty\).
+\begin{enumerate}
+\item \(B_d=O(d^p)\) as \(d\to\infty\).
+\item On the prescribed spectra, \(\rho_{n,k}=O(b^{p/2-1})\)
+uniformly over \(q\ge b\) and either selection count.
+\item The same estimate holds at one choice of \(q\) and side for
+each sufficiently large \(b\), with a constant independent of \(b\).
+\end{enumerate}
+At \(p=3/2\) this tests the balanced square-basis conjecture by a
+quarter-power bound on a specified positive spectrum.
+\end{theorem}
+\begin{proof}
+First omit \(b\) and put \(t=(qb^{p-1})^{-1}\).
+Let \(H\) be the worst-orientation minimum of
+\(R=\tr(tI+U_J^\top U_J)^{-1}\) for \(b\) rows of an \(n\)-by-\(b\)
+frame. Evaluating a minimizing unregularized basis gives \(H\le B_{n,b}\).
+Conversely \(P''/P=R^2-\tr(tI+U_J^\top U_J)^{-2}\le R^2\).
+Testing a regularized minimizing set in Lemma~\ref{lem:physical-ridge}
+and then maximizing gives
+\[
+ H\le B_{n,b}\le [1+(q-b+2)t]H+t(1+t)H^2.
+\]
+Here \(qt=b^{1-p}=o(1)\). Thus \(H=O(1/t)\) if and only if
+\(B_{n,b}=O(1/t)\), uniformly. By Lemma~\ref{lem:design-round},
+\(B_{n,b}/q\) and \(B_b/b\) are each bounded above and below by
+positive absolute constants times \(\beta_b\), since \(n=b+q\ge2b\).
+This makes \(B_{n,b}=O(1/t)\) equivalent to \(B_b=O(b^p)\) on any
+such choice of aspects.
+
+With \(d=b\) in \eqref{eq:frame-z}, let \(j\) have probabilities
+proportional to the terms of the polynomial at \(t\). Then \(tY=\E j\)
+and the consecutive weight ratio equals
+\[
+ \frac{t(b-j)(q+j+1)}{(j+1)^2}.
+\]
+The scale \(s=\sqrt{tbq}=b^{1-p/2}\) satisfies \(s\to\infty\) and \(s/b\to0\).
+For fixed \(0<\eta<1\) the ratio is decreasing in \(j\), since
+\((b-j)(q+j+1)\) is decreasing for \(q\ge b\).
+Uniformly in \(q\) it tends to \(1/(1\pm\eta/2)^2\) at
+\(j=\lfloor(1\pm\eta/2)s\rfloor\). Moving from these two indices
+toward the corresponding boundary \((1\pm\eta)s\) therefore reduces
+the weights geometrically. Relative to a term at the inner index,
+the upper tail first moment and lower tail mass beyond the outer
+indices are respectively \(O_\eta(s e^{-c_\eta s})\) and
+\(O_\eta(e^{-c_\eta s})\) for some \(c_\eta>0\). This implies
+\(\E j/s\to1\) by sending \(\eta\) to zero. Hence \(Y\sim q b^{p/2}\)
+uniformly and \(H/Y=O(b^{p/2-1})\) is exactly \(H=O(1/t)\).
+
+If instead \(k=b\), use the inverse matrix \(tI+I-UU^\top\).
+For \(I\) of size \(b\), \(J=I^c\), the eigenvalues of
+\((I-UU^\top)_{J,J}\) consist of those of \(U_I^\top U_I\)
+and \(q-b\) additional ones. This follows from
+\(U_I^\top U_I+U_J^\top U_J=I\) and the singular values of \(U_J\).
+The determinant weights thus gain one common factor
+\((1+t)^{q-b}\), and both the optimal trace and the mean gain
+\((q-b)/(1+t)\). This is \(O(q)=o(1/t)\) and \(o(Y)\). The same
+equivalence follows. Both inverse matrices have the specified direct
+multiplicities and contrast.
+\end{proof}

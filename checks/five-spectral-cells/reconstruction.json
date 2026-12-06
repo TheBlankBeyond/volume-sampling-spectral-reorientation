@@ -1,0 +1,140 @@
+[
+  [
+    0,
+    {
+      "soules": 1432,
+      "prefix": 107,
+      "delete": 116,
+      "template": 625,
+      "infeasible": 11
+    }
+  ],
+  [
+    1,
+    {
+      "tiltR": 1283,
+      "tiltA": 20241,
+      "template": 9679,
+      "four": 189,
+      "fixed-core": 610,
+      "prefix": 452,
+      "angle": 169,
+      "perron": 317,
+      "delete": 2
+    }
+  ],
+  [
+    2,
+    {
+      "tiltR": 291,
+      "tiltA": 6725,
+      "fixed-core": 1473,
+      "template": 339,
+      "four": 39,
+      "prefix": 145,
+      "angle": 203,
+      "perron": 197
+    }
+  ],
+  [
+    3,
+    {
+      "soules": 1816,
+      "template": 3304,
+      "infeasible": 99,
+      "delete": 367,
+      "prefix": 103
+    }
+  ],
+  [
+    4,
+    {
+      "template": 5473,
+      "soules": 1525,
+      "tiltR": 26,
+      "tiltA": 116,
+      "prefix": 577,
+      "delete": 260
+    }
+  ],
+  [
+    5,
+    {
+      "template": 5906,
+      "tiltA": 437,
+      "soules": 71,
+      "tiltR": 159,
+      "prefix": 682,
+      "delete": 145
+    }
+  ],
+  [
+    6,
+    {
+      "template": 8268,
+      "tiltA": 861,
+      "tiltR": 91,
+      "prefix": 916,
+      "perron": 17,
+      "angle": 2,
+      "delete": 116
+    }
+  ],
+  [
+    7,
+    {
+      "fixed-core": 2117,
+      "tiltR": 4,
+      "tiltA": 8,
+      "prefix": 108,
+      "angle": 235,
+      "perron": 289
+    }
+  ],
+  [
+    8,
+    {
+      "fixed-core": 1608,
+      "angle": 342,
+      "prefix": 34,
+      "perron": 218
+    }
+  ],
+  [
+    9,
+    {
+      "fixed-core": 2003,
+      "angle": 524,
+      "prefix": 9,
+      "perron": 119
+    }
+  ],
+  [
+    10,
+    {
+      "fixed-core": 4893,
+      "angle": 1478,
+      "prefix": 5,
+      "perron": 132
+    }
+  ],
+  [
+    11,
+    {
+      "fixed-core": 16297,
+      "infeasible": 191,
+      "angle": 6574,
+      "prefix": 7,
+      "perron": 228
+    }
+  ],
+  [
+    12,
+    {
+      "fixed-core": 30368,
+      "angle": 13881,
+      "infeasible": 1452,
+      "perron": 277
+    }
+  ]
+]

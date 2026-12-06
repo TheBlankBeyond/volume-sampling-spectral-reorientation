@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.MultiEnd.gaussian_simultaneous_row_deficits",
+    "VolumePaper.MultiEnd.whitening_expected_diagonal",
+    "VolumePaper.MultiEnd.gaussian_inverse_projected_energy",
+    "VolumePaper.MultiEnd.conditional_inverse_wishart_diagonal"
+  ],
+  "roots_found": 4,
+  "checked_declarations": 59464,
+  "export_bytes": 423775179,
+  "export_sha256": "d6fb0cf8e4d550895c77a6b9e2b146002760fc8549cd0e63488aaa102b7b6dc5",
+  "gzip_sha256": "79910f2761ab51cbfbb2609c448e0814b58e98b8a2202e2774467d18335a40ec",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 110.26499999999987,
+  "nat_extension": true,
+  "string_extension": true
+}

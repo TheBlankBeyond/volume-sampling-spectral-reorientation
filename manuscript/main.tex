@@ -1,0 +1,118 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1.18in]{geometry}
+\usepackage[hidelinks,pdfauthor={The Blank Beyond},pdfcreator={LaTeX}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Volume sampling under spectral reorientation]{Volume sampling under spectral reorientation: sharp constants and asymptotic reductions}
+\author{The Blank Beyond}
+\subjclass[2020]{65F55, 15A18, 60B20}
+\keywords{Volume sampling, column subset selection, Nystr\"om approximation, Parseval frames, inverse Frobenius norm}
+\begin{document}
+\begin{abstract}
+We compare the mean error of volume sampling with the optimal subset error when the eigenvalues are prescribed and a real orthogonal orientation is chosen adversarially. For two selections the infimum over dimensions is \(7/9\), approached but never attained in finite dimension. For two omissions the large-dimensional limit is \(2/3\). We prove exact finite-dimensional formulas in specified pair regimes and characterize the spectra that approach the limiting constants. For arbitrary fixed selection or omission counts we give effective reductions to design problems and prove computability. For separated spectra we obtain sharp asymptotic laws, including a Bessel correction in the growing-count regime. A universal square-root law for the unrestricted infima is equivalent to the open conjecture that each real \(2d\times d\) Parseval frame has a square row basis whose squared inverse Frobenius norm is \(O(d^{3/2})\). Our unconditional balanced frame bounds have lower order \(d^{3/2}\) and upper bound \(d^2/3+O(d^{3/2})\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a positive definite Gram matrix the trace of the residual after projecting onto selected columns is the squared Frobenius projection error. Under ordinary volume sampling its expectation depends only on the spectrum \cite{drvw,guruswami}. Problem 4.7 of the Simons workshop report \cite{workshop} asks how tight that spectral benchmark can be under changes of eigenvectors. Fornace and Lindsey \cite{fornace} analyze the spectral mean in the setting of Nystr\"om approximation. We prescribe the positive spectrum first, maximize over real orthogonal orientations, and then minimize over subsets. Let \(C_{n,k}\) be the infimum, over positive spectra, of the resulting ratio to the volume-sampling mean.
+
+The four-dimensional calculation \(C_{4,2}=(3+\sqrt5)/6\) was established in \cite{price}. In higher dimensions, a two-level spectrum supplies an upper bound on \(C_{n,k}\), while a matching lower bound requires an orientation for \emph{each} prescribed positive spectrum. We develop both arguments. For two selections we obtain a sharp dimension-independent infimum \(7/9\), and \(C_{3q,2}=(7q-4)/(3(3q-2))\) for \(q\ge1\). We obtain the exact finite formula for every \(n\ge45\), as well as \(C_{5,2}=(11+\sqrt{17})/18\). For two omissions the limit is \(2/3\) and the finite formula holds eventually. Theorems~\ref{thm:expanded-direct-rigidity} and \ref{thm:expanded-inverse-rigidity} give distinct necessary and sufficient spectral conditions for approaching the two limits.
+
+For fixed selection or omission counts we prove effective design reductions, including dimension cutoffs for prescribed accuracy. These give algorithms for approximating the unrestricted constants without evaluating them in closed form for every count. For fixed \(k\ge2\), if the second eigenvalue dominates the mass below the two largest eigenvalues and that tail is diffuse, the ratio tends to \(1-2/(k+1)^2\). A separate growing-count law isolates a Bessel correction. The planar analysis also improves the classical Frobenius column subset existence guarantee.
+
+Writing \(b=\min(k,n-k)\), we prove an unrestricted lower bound of order \(b^{-1/2}\). A matching uniform order, \(C_{n,k}=\Theta(b^{-1/2})\) as both counts grow, is equivalent to \(B_d=O(d^{3/2})\), where \(B_d\) is the worst minimum squared inverse Frobenius cost of a real balanced Parseval frame. Corollary~\ref{cor:multi-equivalence} also gives the corresponding fixed-count limit formulation. The frame upper bound remains open at the conjectured exponent. Our fourth-power determinant argument improves the established balanced benchmark \(d(d+1)\) to \(d^2/3+O(d^{3/2})\) \cite{avron,osinskysvd,kovolume}.
+
+The inverse-Frobenius problem is already formulated by Kozyrev and Osinsky \cite{kospectral}. For the spectral norm, the maximum-volume literature includes \cite{gtz,damle}, and Sengupta and Pautov \cite{sengupta} prove the planar \(\sqrt n\) bound. The balanced three-line frame also occurs among the spectral-norm equality cases of Nesterenko and Sun \cite{nesterenko,sun}. We use this geometry for the regularized inverse-Frobenius objective and for sharp comparisons over positive spectra. Ordinary determinant-weighted sampling is also used in the regression identities of \cite{derezinski}.
+
+\section{The comparison for positive spectra}\label{sec:positive}
+
+Let \(1\le k<n\), \(m=n-k\), and \(\lambda_1\ge\cdots\ge\lambda_n>0\). For \(O\in O(n)\) put \(K=O\diag(\lambda)O^\top\). For a subset \(I\) of size \(k\), write \(J=I^c\) and set
+\[
+ R_I(K)=\tr(K-K_{:,I}K_{I,I}^{-1}K_{I,:})
+       =\tr((K^{-1})_{J,J}^{-1}).
+\]
+The second identity follows from block inversion. The elementary symmetric polynomials \(e_j\) have \(e_0=1\). As in \cite[proof of Theorem~1.3]{drvw} and \cite{guruswami}, under the probability proportional to \(\det K_{I,I}\), the expectation of \(R_I\) equals \(y_k=(k+1)e_{k+1}(\lambda)/e_k(\lambda)\): each residual diagonal element outside \(I\), multiplied by \(\det K_{I,I}\), is the determinant at \(I\cup\{i\}\), and each larger set occurs \(k+1\) times. Define
+\[
+ x_k(\lambda)=\max_{O\in O(n)}\min_{|I|=k} R_I(K),\qquad
+ \rho_{n,k}(\lambda)=x_k(\lambda)/y_k(\lambda),\qquad
+ C_{n,k}=\inf_{\lambda>0}\rho_{n,k}(\lambda).
+\]
+The maximum exists by positivity and compactness. The mean identity gives \(\rho_{n,k}\le1\).
+
+\begin{theorem}\label{thm:universal}
+The endpoint ratios \(\rho_{n,1}\) and \(\rho_{n,n-1}\) equal one for every positive spectrum. For \(1\le s\le k\), put \(a=k-s\). Then
+\[
+ x_k(\lambda)\ge x_s(\lambda_{a+1:n}),\qquad
+ C_{n,k}\ge\frac{s+1}{k+1}C_{m+s,s}.
+\]
+Moreover, putting \(\Phi=(k+1)/\sum_{i=1}^{k+1}\lambda_i^{-1}+\sum_{i=k+2}^n\lambda_i\), one has \(x_k\ge\Phi\) and
+\[
+ \rho_{n,k}(\lambda)\ge\frac{\max\{2,n/m\}}{k+1}.
+\]
+\end{theorem}
+\begin{proof}
+For \(k=1\) put \(\alpha=\sum_i\lambda_i^2/\sum_i\lambda_i\). By real Schur--Horn, a real orientation makes the diagonal of \(K^2-\alpha K\) zero. Every singleton has residual \(\tr K-\alpha=y_1\). The case \(m=1\) is observed in Problem 4.7 of \cite{workshop}. Use Schur--Horn to make the diagonal of \(K^{-1}\) constant. The complementary block identity equalizes the residuals.
+
+Isolate the largest \(a\) eigenvalues as singleton coordinates and orient the other block optimally for \(s\) selections. If a selection omits \(h\) of the isolated coordinates, it selects \(s+h\) columns of the core. Deleting \(h\) such columns adds at most \(h\lambda_{a+1}\) to its error by the rank of the difference of the nested orthogonal projectors. Restoring the missing isolated columns saves at least that much. This gives the first inequality. Increasing one coordinate of \(\lambda\) increases \(e_{k+1}/e_k\) by Newton's inequalities on the other coordinates. Sending all isolated eigenvalues to infinity bounds this quotient above by \(e_{s+1}/e_s\) on the core. This proves the padding comparison and its \(s=1\) consequence.
+
+To achieve \(\Phi\), orient the leading \(k+1\) coordinates to equalize their inverse diagonal and keep the suffix diagonal. A selection using a suffix coordinate can restore one unused leading coordinate at a saving of at least \(\lambda_{k+1}\) in the leading block, paying at most that amount in the suffix. For the saving bound, after any selection inside the leading block the remaining Schur complement has eigenvalues at least \(\lambda_{k+1}\), by its complementary inverse representation. The further singleton trace reduction is at least its selected diagonal entry. Thus an optimal subset for this orientation selects all \(k\) columns from the prefix.
+
+For the numerical bound on \(\Phi/y_k\), suppose \(m\ge2\). The quotient \(e_j/e_{j-1}\) is Schur concave. Indeed with two entries of sum \(u\) and product \(v\), its derivative in \(v\) has the sign of
+\[
+ E_{j-2}E_{j-1}-E_{j-3}E_j+u(E_{j-2}^2-E_{j-3}E_{j-1})\ge0,
+\]
+where \(E_i\) are elementary symmetric functions of the other entries, with the out-of-range convention. Equalizing the last \(m-1\) direct eigenvalues increases \(y_k\) and keeps \(\Phi\) unchanged. Let \(M\) be the new common inverse eigenvalue and \(uM\) the sum of the leading \(k+1\) inverse eigenvalues. In inverse coordinates \((k+1)\Phi/y_k=\Phi e_m/e_{m-1}\). Majorizing the capped inverse prefix with \(s_0\) entries \(M\), one possible entry \(zM\) and the rest zero decreases this product, where \(u=s_0+z\), \(0\le z<1\). The resulting expression is
+\[
+ \frac{k+1+(m-1)u}{m}
+ \frac{(s_0+mz)(s_0+1)}{u(s_0+1+(m-1)z)}.
+\]
+For \(u\ge1\) the first factor is at least \(n/m\) and the second at least one, since its numerator minus denominator equals \((m-1)z(1-z)\). For \(u<1\) the product is \((k+1+(m-1)z)/(1+(m-1)z)\ge n/m\). Together with the endpoint this proves the claim.
+\end{proof}
+
+For comparison, the error of projecting onto any \(k\)-column span is at least \(S_k=\sum_{i>k}\lambda_i\), whereas \(e_{k+1}\le S_k e_k\) by counting monomials containing a tail entry. This gives the orientation-independent ratio \(1/(k+1)\). The improvement above uses the adversary's freedom to orient the matrix. It is a reverse comparison for a spectral bound and places no lower restriction on the optimal subset error of every matrix with that spectrum.
+
+\input{boundary}
+\input{sampler-expansion}
+\input{pairs}
+\input{pairs-expansion}
+\input{three-head-expansion}
+\input{diffuse}
+\input{frame}
+\input{multilevel-expansion}
+\input{spectral-expansion}
+\input{fixed}
+\input{fixed-expansion}
+\input{css-expansion}
+
+\section{Further questions}
+For fixed counts beyond the pair cases, effective reduction leaves a finite-dimensional trial optimization at each prescribed precision. The exact evaluation of these limits and the structure of the minimizing profiles remain open in general. The unrestricted exponent equivalence identifies a separate question about selecting a square basis of a balanced Parseval frame. The exact selection constants at \(n=7,8\) and at nonmultiples of three in \(24\le n<45\), as well as an explicit onset for the eventual omission formula, remain open here. The fourth-power sampler bounds the inverse-trace mean of one law on bases; the conjecture asks for a bound on the least inverse trace over all bases.
+
+\appendix
+\input{spike-transfer-appendix}
+
+\section*{Acknowledgments}
+We thank Mark Fornace for asking how the four-dimensional comparison extends to other dimensions and subset sizes. His question motivated this work.
+
+\section*{Formal verification and supplementary material}
+All 32 numbered results have been formalized in Lean 4.30.0. The accompanying repository provides the formal proofs, computational certificates, reproduction instructions, and documentation of the verification scope. The accompanying proof supplement collects the certificate reductions and the estimates used in Sections 5 and 8.
+
+\section*{AI use}
+This research was conducted using AI systems under human research and editorial direction at The Blank Beyond. OpenAI Codex assisted with mathematical investigation, proof development, computation, Lean formalization, and manuscript preparation. Anthropic Claude provided independent cross-model review.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

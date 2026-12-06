@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.PairEnd.two_moment_decomposition",
+    "VolumePaper.PairEnd.fixed_core_jensen",
+    "VolumePaper.PairEnd.DirectCover.FiniteCompact.physical_vertex_loads",
+    "VolumePaper.PairEnd.DirectCover.FiniteCompact.fixed_weighted_corner",
+    "VolumePaper.PairEnd.DirectCover.FiniteCompact.physical_from_seven_ten",
+    "VolumePaper.MultiEnd.prefix_subgame_sorted_sum"
+  ],
+  "roots_found": 6,
+  "checked_declarations": 42254,
+  "export_bytes": 308769345,
+  "export_sha256": "57b97d0d9b77b3208c3aad8dbdbff7170bdb574a49e011ab10b9e09e49b48c75",
+  "gzip_sha256": "e26a0d42c9d43a4fba1da6d53ed1863792b9f6d68ac56d156b3bd15692c9fda1",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 31.438000000000102,
+  "nat_extension": true,
+  "string_extension": true
+}

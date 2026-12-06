@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.MultiEnd.gaussian_inverse_trace_hard_edge"
+  ],
+  "roots_found": 1,
+  "checked_declarations": 54870,
+  "export_bytes": 370834884,
+  "export_sha256": "c2ebd10bc16868222bda293450167be923c1c84ad6a523f31d2134f43bd103fe",
+  "gzip_sha256": "c7da8c22a0edfad8256a88d08c0066d1473675274518482fc5fabfb742825045",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 33.71800000000076,
+  "nat_extension": true,
+  "string_extension": true
+}

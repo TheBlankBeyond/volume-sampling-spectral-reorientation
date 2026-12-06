@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using this work."
+title: "Volume Sampling Under Spectral Reorientation: Sharp Constants and Asymptotic Reductions"
+type: manuscript
+authors:
+  - name: The Blank Beyond
+version: 1.0.0
+date-released: 2026-12-06
+repository-code: "https://github.com/TheBlankBeyond/volume-sampling-spectral-reorientation"
+license:
+  - CC-BY-4.0
+  - MIT

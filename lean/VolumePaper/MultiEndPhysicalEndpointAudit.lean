@@ -1,0 +1,7 @@
+import VolumePaper.MultiEndPhysicalEndpoints
+
+#print axioms VolumePaper.MultiEnd.physical_multilevel_converse
+#print axioms VolumePaper.MultiEnd.physical_five_clause_equivalence
+#print axioms VolumePaper.MultiEnd.physical_small_count_floor
+#print axioms VolumePaper.MultiEnd.physical_tail_mass
+#print axioms VolumePaper.MultiEnd.normalized_physical_localization

@@ -1,0 +1,19 @@
+{
+  "M": 19,
+  "bmax": 21,
+  "upper_target": "rounded",
+  "archive_sha256": "d8308351625ad95bdf6bdd20e57682bceeda61482ac6de194176166e0b881a92",
+  "inputs": "fixed M finite residual, actual group floor supplied separately",
+  "outcome": {
+    "factor": "7/9",
+    "scale": 1000000000,
+    "accepted": 491167,
+    "excluded": 4318,
+    "max_depth": 46,
+    "b_interval": "[1/10,21]",
+    "absolute_merit_margin_units": 1000,
+    "omission_cut": 0,
+    "fixed_omissions": 19,
+    "status": "pass"
+  }
+}

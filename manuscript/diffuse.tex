@@ -1,0 +1,23 @@
+\section{Diffuse tails with one unrestricted eigenvalue}
+
+\begin{theorem}\label{thm:diffuse}
+Write \(a=\lambda_1\), \(b=\lambda_2\), \(T=\sum_{i\ge2}\lambda_i\) and \(D=T-(k-1)b\). For all positive spectra,
+\[
+ \rho_{n,k}(\lambda)\ \ge\ 1-\frac{kb}{T}.
+\]
+In particular, \(kb/T\to0\) implies \(\rho_{n,k}\to1\) with no restriction on \(a\). When \(D>0\),
+\[
+ x_k\ge D+\frac{(a-b)D}{ka+D},\qquad y_k\le T+\frac{aT}{ka+T}.
+\]
+\end{theorem}
+\begin{proof}
+Construct a positive unit vector \(v\) and a positive semidefinite \(H\) with null vector \(v\), other eigenvalues \(\lambda_2,\ldots,\lambda_n\), and diagonal \(H_{ii}=Tv_i^2\). We also require the matrix \(G\) with entries \(b+H_{ij}/(v_iv_j)\) to be a sum of nonnegative all-ones blocks on nested clusters. Here a block is extended by zero to the remaining coordinates.
+
+Use a binary tree. At a leaf use the vector \(1\) and the zero matrix. At an internal node let \(S\) be the sum of its assigned positive eigenvalues, let \(u\) be the largest, and distribute the others between two children of the appropriate sizes. If the children's eigenvalue sums are \(S_A,S_B\), set \(p=(u+S_A)/(S+u)\), form \(v=(\sqrt p\,v_A,\sqrt{1-p}\,v_B)\), and add \(uww^\top\) to \(H_A\oplus H_B\), where \(w=(\sqrt{1-p}\,v_A,-\sqrt p\,v_B)\). Orthogonality yields the required spectrum. The two normalized diagonals are \(S\), since \((S_A+u(1-p))/p=S\) and the second is analogous. Normalized cross-child entries are \(-u\). On each child, the current matrix after adding \(u\) to the normalized entries equals the corresponding child matrix after adding \(u\), divided by \(p\) or \(1-p\). Since \(u\) is at least either child's top eigenvalue, the claim about nested blocks follows by induction.
+
+For every \(I\) the minimum of \(c^\top G_{I,I} c\) under \(\sum c_i=1\) is achieved by a nonnegative \(c\). To see this, start with \(\epsilon I\) and build the restricted blocks from leaves upward. A block-diagonal union preserves positivity of the inverse applied to the vector of ones. Adding a nonnegative all-ones block to the current cluster preserves it by the rank-one inverse formula. Pass to \(\epsilon=0\) since \(G\) is diagonally congruent to the positive definite matrix \(bvv^\top+H\). All entries of \(G\) are nonnegative and its diagonal is \(T+b\). Thus the minimum is at least \((T+b)/k\).
+
+Orient \(K=avv^\top+H\). A Gram factor has selected columns which, after division by \(v_i\), have coordinates \((\sqrt a,z_i)\) in the head and its orthogonal complement, with \(z_i^\top z_j=H_{ij}/(v_iv_j)\). Let \(z_*\) be the point of the affine span of the selected tail vectors nearest the origin. The previous minimization gives \(h=\|z_*\|^2\ge D/k\). The selected span is the orthogonal sum of its tail difference space of dimension \(k-1\) and the line through \((\sqrt a,z_*)\). Its captured trace is at most \((k-1)b+(a^2+bh)/(a+h)\) because the tail covariance of the original Gram factor is bounded by \(b\). Subtracting from \(a+T\) gives the lower bound on \(x_k\).
+
+For the upper bound on \(y_k\), let \(e_j'\) be the elementary symmetric functions of the tail. Put \(r=e_k'/e_{k-1}'\), \(s=e_{k+1}'/e_k'\). Weighted counting gives \(r\le T/k\), \(s\le T/(k+1)\). The ratio \((k+1)r(a+s)/(a+r)\) increases in both \(r,s\), giving the displayed comparison. Finally \(D+(a-b)D/(ka+D)\ge (D/T)(T+aT/(ka+T))(1-b/((k+1)a+T))\). This follows by replacing \(D\) in the denominator \(ka+D\) by the greater \(T\). Since \((k+1)a+T\ge T\), the asserted lower bound follows. For \(D\le0\) it follows from positivity.
+\end{proof}

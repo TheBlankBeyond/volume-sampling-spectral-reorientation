@@ -1,0 +1,632 @@
+\section{Unrestricted spectra for two selected or two omitted coordinates}
+\label{sec:unrestricted-pair-expansion}
+
+The preceding two-level calculation supplies upper bounds on the unrestricted
+infima. A lower bound requires choosing a single real orientation which
+protects every allowable subset for the prescribed spectrum. The necessity of
+changing the orientation with the spectrum is visible already for two chosen
+coordinates. The proof below uses several placements of the two leading
+eigenvectors. Finite interval comparisons enter the lower bounds. Their
+predicates, domains and roles are specified here. The supplementary proof
+material gives the arithmetic and the dimension-specific comparisons
+\cite{paircompanion}.
+
+Write \(S=\sum_{i>2}\lambda_i\), \(b=\lambda_2/S\), \(A=\lambda_3/S\)
+and \(m=n-2\).
+
+\begin{proposition}[A finite direct pair estimate]\label{prop:expanded-direct-pair-envelope}
+For every decreasing positive real spectrum in dimension \(n\ge3\),
+\begin{equation}\label{eq:direct-pair-envelope}
+ \rho_{n,2}(\lambda)\le
+ \frac{7+2A}{9}\left(1+\frac2b+\frac1{2b^2}\right).
+\end{equation}
+\end{proposition}
+
+\begin{theorem}[Unrestricted direct pair comparisons]\label{thm:expanded-direct-rigidity}
+For \(m\ge2\), let \(m'=1+3\lceil(m-1)/3\rceil\). For every \(n\ge4\),
+\begin{equation}\label{eq:unrestricted-pair-bracket}
+ \frac79+\frac{2}{9m'}\ \le\ C_{n,2}\ \le\
+ \frac79+\frac{2}{9m}.
+\end{equation}
+At \(n=3\), \(C_{3,2}=1\). Along arbitrary sequences \(n\to\infty\),
+the complete spectral characterizations are
+\begin{align}
+ \rho_{n,2}\to 7/9
+ &\quad\Longleftrightarrow\quad b\to\infty,\quad A\to0 ,
+ \label{eq:unrestricted-direct-rigidity}\\
+ \rho_{n,2}=7/9+2/(9m)+o(m^{-1})
+ &\quad\Longleftrightarrow\quad b/m\to\infty,\quad mA\to1 .
+ \label{eq:unrestricted-direct-second}
+\end{align}
+Thus \(C_{n,2}=7/9+2/(9m)+O(m^{-2})\).
+\end{theorem}
+
+\begin{theorem}[Unrestricted inverse pair comparisons]\label{thm:expanded-inverse-rigidity}
+Normalize the eigenvalues \(w_1\ge\cdots\ge w_n>0\) of \(K^{-1}\) to
+sum one. The spectral characterization below is along sequences with \(n\to\infty\). 
+Then
+\begin{equation}\label{eq:unrestricted-inverse-pair}
+ \lim_{n\to\infty} C_{n,n-2}=\tfrac23,\qquad
+ \rho_{n,n-2}\to\tfrac23
+ \quad\Longleftrightarrow\quad w_1\to\tfrac12,\quad w_2\to\tfrac12 .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Exact finite pair families]\label{thm:expanded-finite-pairs}
+Let \(p_i=N_i/n\), with the three \(N_i\)'s as equal as possible, and
+use the root \(b_n\) from the planar boundary section. The two finite
+identities, with their separate ranges, are
+\begin{align}
+ C_{n,2}&=\frac{n-4+n b_n}{3(n-2)}
+    &&(n\ge45,\ \text{or }3\mid n,\ n\ge3),
+    \label{eq:finite-pair-selection}\\
+ C_{n,n-2}&=\frac{n b_n}{2(n-1)}
+    &&(\text{all sufficiently large }n).
+    \label{eq:finite-pair-omission}
+\end{align}
+The second range has a nonexplicit onset. In the stated ranges every
+positive spectrum has ratio strictly above the infimum, except at
+\(n=3,\ k=2\), where every spectrum has ratio one. Matched two-level
+spectra approach the infimum as their contrast tends to infinity. In addition
+\[
+ C_{4,2}=(3+\sqrt5)/6,\qquad C_{5,2}=(11+\sqrt{17})/18 .
+\]
+The five-coordinate inequality is strict at every positive spectrum.
+\end{theorem}
+
+The four-dimensional identity is due to \cite{price}. The five-dimensional
+identity needs its own compact and unbounded spectral comparisons. For
+example, \(C_{6,2}=5/6\) and \(C_{9,2}=17/21\).
+
+\subsection{A finite comparison for the two strongest direct eigenvalues}
+
+To prove Proposition~\ref{prop:expanded-direct-pair-envelope}, divide all eigenvalues by \(S\), write \(a=\lambda_1/S\),
+and let \(u,v\) be the second and third elementary symmetric functions of
+the normalized tail. Direct expansion gives
+\begin{equation}\label{eq:two-head-mean}
+ y_2=3\,\frac{ab+(a+b)u+v}{ab+a+b+u}.
+\end{equation}
+Since \(a\ge b>0\), \(0\le u\le1/2\), and \(v\ge0\), the normalized mean
+is at least \(3/(1+2/b+1/(2b^2))\).
+Combine this with Theorem~\ref{thm:pairtail}. In particular one does not
+need a lower bound on the smaller tail eigenvalues to obtain the upper
+half of the first limit below.
+
+\subsection{Protecting all selected pairs}
+
+Here is the orientation which controls the large-\(b\) endpoint.
+Continue to normalize \(S=1\). Put the largest tail weight \(A\) aside.
+Deal the other tail weights cyclically in decreasing order into three bins
+of masses \(T_g\). Give bin \(g\) one more row than its number of weights.
+Write \(Y_g=A+T_g\), and let \(z>0\) satisfy
+\[
+ \sum_{g=1}^3\frac{Y_g}{z+2Y_g}=1 .
+\]
+The left side decreases from \(3/2\) to zero. Put \(s_g\) proportional
+to \(1/(z+2Y_g)\), with sum one. Take a three-by-three orthogonal matrix
+\([U\ v]\) with \(v_g=\sqrt{s_g}\). Assign \(a,b\) to the two columns
+of \(U\), and \(A\) to \(v\). In bin \(g\), lift its coordinate to a
+unit vector \(d_g\) and place its individual weights on the orthogonal
+complement. A zero diagonal for an orthogonal conjugate of
+\(\diag(-T_g,\text{bin weights})\) makes the within-bin covariance
+diagonal \(T_g d_{gi}^2\). Every \(d_{gi}\) is nonzero, as the covariance
+is positive definite on \(d_g^\perp\). A bin with no weights has one row.
+
+If the selected rows repeat a bin, they see at most one head direction,
+so their residual is at least \(b\). Otherwise let \(\ell\) be the missing
+bin. After cancellation of the two nonzero row scalings put
+\[
+ X=U_{-\ell},\quad G=A v_{-\ell}v_{-\ell}^{\top}
+       +\diag(T_i:i\ne\ell),\quad Q=X^{-1}G X^{-\top}.
+\]
+Since \(XX^\top=I-v_{-\ell}v_{-\ell}^{\top}\), direct inversion gives
+\[
+ \tr Q=1-2Y_\ell+\frac{\sum_g Y_gs_g}{s_\ell}=1+z=:\eta .
+\]
+All three cross-bin pairs have this same interpolation cost.
+Writing \(\Lambda=\diag(a,b)\), the actual residual is
+\begin{equation}\label{eq:group-pair-correction}
+ 1+\eta-\tr\big((\Lambda+Q)^{-1}(Q^2+E)\big),\qquad 0\preceq E\preceq AQ .
+\end{equation}
+Indeed the selected covariance and its second moment, in the head
+coordinates, are \(\Lambda+Q\) and \(\Lambda^2+E\).
+The second-moment tail satisfies \(T^2\preceq AT\). Subtracting the
+captured trace from \(1+\tr\Lambda\) gives the formula by cyclicity.
+This calculation also explains why selecting a weak within-bin row cannot
+invalidate the comparison.
+
+By cyclic dealing \(Y_g\in[1/3,1]\), \(\sum_gY_g=1+2A\), and the range
+of the three \(Y_g\) is at most \(A\). At \(z=1/3\) the excess in the
+root equation is
+\(\sum_g(Y_g-1/3)/(3(1/3+2Y_g))\ge2A/7\).
+For \(z\ge1/3\) its derivative has magnitude at most one.
+Consequently \(\eta\ge4/3+2A/7\); Jensen's inequality gives
+\(\eta\le4/3+2A/3\). Each eigenvalue of \(Q\) is at least
+\((1/3-A)_+\). Maximizing the sum of squares of two eigenvalues of this
+trace subject to that floor gives
+\[
+ \tr(Q^2)+A\eta\le
+ \begin{cases}
+ 10/9+4A+40A^2/9,& A\le1/3,\\
+ 10/9+6A,&0\le A\le1 .
+ \end{cases}
+\]
+For the second bound on \(A\ge1/3\), use \(\eta^2+A\eta\) and compare
+the resulting convex quadratic with the line at \(1/3\) and \(1\).
+The mean satisfies \(y_2\le3(b+u)/(b+1)\le3-3/[2(b+1)]\)
+by deletion. Thus for \(b\ge21\)
+\begin{equation}\label{eq:direct-large-gap}
+ x_2-\tfrac79y_2\ \ge\
+ (2/7-6/b)A+\frac{b-20}{18b(b+1)} .
+\end{equation}
+The repeated-bin branch already exceeds the claimed guarantee in this
+range. A refinement replaces \(2A/7\) in the lower estimate for
+\(\eta-4/3\) by \(2A(1-A)/3\). In fact \(z\) is at least the harmonic
+mean \(H\) of the \(Y_g\), by the convexity inequality
+\(1/(H+2Y_g)\le 1/(9H)+2/(9Y_g)\). The arithmetic mean minus \(H\)
+is at most the variance divided by the minimum; the variance of three
+numbers of range \(A\) is at most \(2A^2/9\). Hence for \(A\le1/3\)
+the right side of \eqref{eq:direct-large-gap} may be replaced by
+\begin{equation}\label{eq:direct-sharp-gap}
+ A\left\{\tfrac23(1-A)-(4+40A/9)/b\right\}
+        +\frac{b-20}{18b(b+1)} .
+\end{equation}
+
+For the bounded-head comparison take \(h=b/a,\ B=\lambda_4/S\), and
+\(r=1-A-B\). The domain is \(0\le h\le1,\ 0\le B\le A\le b\),
+\(A+B\le1\). When \(b\le1/10\), the rooted binary construction of
+the diffuse-tail section gives the merit
+\(1+(a-b)/(2a+1)\) by midpoint and difference orthogonality. Its midpoint
+has squared tail norm at least \(1/2\), and the difference can capture
+at most \(b\). Combining this merit with \eqref{eq:two-head-mean},
+\(u\in[(1-b)/2,1/2]\), \(v\le1/6\), gives \(\rho>39/50\).
+For instance, after clearing positive denominators, the quadratic in
+\(a\) has coefficients
+\[
+ 3-3c+(3-6c)b,\quad
+ \tfrac52(1-c)+(\tfrac32-6c)b-b^2,\quad
+ (1-c-3cb-b^2)/2,\qquad c=39/50 .
+\]
+The first coefficient is positive, the second is at least \(0.222\), and
+using \(a\ge b\) leaves at least \(0.11-0.95b-b^2/2>0\).
+
+On \(1/10\le b\le54\) the compact calculation uses a finite menu of
+orientations. Besides the three-bin construction these are harmonic and
+four-dimensional prefixes, a binary basis with an alternating split of
+the tail, and a distinguished coordinate rotating the two head directions.
+For example, at squared tilt \(\theta\), a pair containing the
+distinguished coordinate has the Schur singleton merit
+\(2(b'+u)/(b'+1)\), where \(b'=b/(1-\theta+\theta h)\);
+a pair missing it leaves at least \(b/(\theta+(1-\theta)h)+r\).
+Thus one tilt protects both types. For the three-bin construction the
+principal axes of the three \(Q\)'s leave an angular gap of at least
+\(\pi/3\) on the projective circle. Pointing the weak head along its
+midpoint bounds its quadratic form by \(3\eta/4-g/2\), where
+\(g=\max(0,(1-A-2B)/3)\) bounds both eigenvalues below.
+This permits all three cross-bin payoffs in
+\eqref{eq:group-pair-correction} to be bounded in the same orientation.
+
+The compact calculation compares these lower merits against either the
+Newton upper mean on the suffix or the upper mean obtained by splitting
+\(r\) into equal atoms and sending their number to infinity. The latter
+uses \eqref{eq:two-head-mean} at
+\[
+ u_*=(1-A^2-B^2)/2,\qquad
+ v_*=ABr+(A+B)r^2/2+r^3/6 .
+\]
+The replacement is valid by Schur concavity of the adjacent symmetric
+quotient. The four-dimensional prefix uses the published real
+four-coordinate constant \cite{price}. The companion direct certificate
+specifies the exact lower merit for each orientation and its interval
+evaluation. Its strengthened cover of \([1/10,54]\) accepts \(111166\)
+closed boxes and excludes \(30\) infeasible boxes. Each split includes
+its common boundary; products and quotients are rounded outward on the
+\(10^{-9}\) grid. A surplus of \(9/2000\) before division by a mean bound
+of at most three gives \(\rho\ge7/9+3/2000\). The smaller basic cover
+on \([1/10,21]\) uses \(81458\) accepted and \(26\) excluded boxes.
+
+Now if \(\rho\to7/9\), the small and compact estimates force \(b\)
+past \(54\), and \eqref{eq:direct-large-gap} excludes every bounded
+subsequence of \(b\). It then forces \(A\to0\), since \(y_2\le3\).
+Conversely, \eqref{eq:direct-pair-envelope} and the universal \(7/9\)
+lower bound give the first equivalence. If the two-term asymptotic holds,
+multiply \eqref{eq:direct-sharp-gap} by \(m\). Its two summands are
+asymptotically \((2/3+o(1))mA\) and \((1/18+o(1))m/b\);
+the available surplus is at most \(2/3+o(1)\). Since \(mA\ge1\),
+this forces \(mA\to1\) and \(m/b\to0\). Conversely these limits in
+\eqref{eq:direct-pair-envelope} give the required upper two-term
+estimate. The lower half follows from \eqref{eq:unrestricted-pair-bracket}.
+
+\subsection{All inverse spectra with two omissions}
+
+\begin{proposition}[Two protective inverse orientations]\label{prop:expanded-inverse-orientations}
+For \(n\ge3\), normalize the positive inverse spectrum to sum one. Write
+\(a=\max_i w_i\) and \(e_n=e_2(w)\). Then \(y_{n-2}=(n-1)/e_n\) and
+\[
+ \rho_{n,n-2}\ \ge\ \frac{e_n}{n-1}\,
+ \max\left\{2n,\frac{n-1}{1-a}+\frac1a\right\}.
+\]
+\end{proposition}
+
+The elementary orientations have merits at least \(2ne_n/(n-1)\) and
+\(e_n/(1-w_1)\ge w_1\). For the first, equalize the inverse diagonal
+and use the arithmetic--harmonic mean on every pair. For the second,
+isolate \(w_1\) and equalize the diagonal on its complement. A pair in the
+complement gives at least twice the inverse of that common diagonal;
+a pair meeting the isolated coordinate gives its inverse plus \(1/a\).
+Since \((1-a)/(n-1)\le a\), these bounds give the second merit in
+Proposition~\ref{prop:expanded-inverse-orientations}. The mean follows
+from the complementary elementary symmetric polynomials.
+
+Along a subsequence realizing a lower limit let the first three weights
+converge to \(a,\beta,\gamma\), let \(s=a+\beta+\gamma,\ t=1-s\),
+\(e_0=a\beta+a\gamma+\beta\gamma\), and pass to \(e_n\to e\).
+Reserve the next \(\lfloor\sqrt n\rfloor\) weights, of limiting total
+\(w\); let \(r=t-w\). The maximum remaining weight tends to zero.
+Bounding the sum of squares separately on these lists gives
+\[
+\begin{aligned}
+ 2e+w\min(w,\gamma)&\ge2e_0+2st+t^2,\\
+ 2e+w\min(w,\gamma)&\ge1-a^2-\beta^2-\gamma^2,\\
+ 2e+w\min(w,\gamma)&\ge1-as.
+\end{aligned}
+\]
+When \(a<1/3\) or \(a>2/3\) an elementary orientation gives a strict
+surplus. On \(a\in[1/3,2/3]\) we have \(e>0\).
+
+For \(w>0\), take \(d\in\{16/16,\ldots,64/16\}\),
+\(q=dw,\ p=1-q>0\). Put the three leading inverse weights on the
+three group-constant coordinates of a primary block of dimension
+\(3h\sim pn\). Real Hadamard orders \(h=2^i12^j\) suffice because the
+irrationality of \(\log_2 12\) gives a finite one-sided net at each
+relative accuracy. Put fraction \(p\) of the unreserved diffuse mass
+in the other primary coordinates. Rounding an equally spaced selection
+by differences of floors has discrepancy at most one on each prefix;
+summation by parts bounds its mass error by the greatest unreserved
+weight. Deal this list cyclically to the three groups and use
+nonconstant Hadamard columns there. Their scaled covariance diagonals
+tend uniformly to \(pr/3\). Orient the three leading weights to equalize
+all cross-group inverse traces after adding \((pr/3)I\), using the
+dimension-three singleton identity. At zero shift take a positive shift
+tending to zero. Put the reserve and remaining diffuse weights on the
+secondary block, with constant inverse diagonal.
+
+The cross-primary pair, same-primary-group pair, primary singleton and
+secondary singleton have respective limiting lower costs, after division
+by \(n\),
+\[
+ P=\frac{2p(s+pr)}{3e_0+2spr+p^2r^2},\quad
+ D=\frac{p}{6a}+\frac1{2r},\quad
+ L=\frac p{3a+pr},\quad H=\frac d{1+dr}.
+\]
+For \(P\), the equalized two-by-two trace is the sum of the three
+numerators divided by the sum of their determinants. For \(D\), within a
+group the diagonal is at most \(a+pr/3\) on the scale \(h\). If its
+common signal diagonal is \(c\ge pr/3\), the absolute off-diagonal is at
+least \(c-pr/3\), giving inverse trace at least \(1/(2c)+3/(2pr)\).
+If \(c<pr/3\), the trace inequality gives at least \(3/(pr)\).
+Zero denominators indicate a diverging inverse trace. The complete
+two-block payoff is therefore at least \(e\min(P,D,L+H,2H)\).
+The covering test on \(1/3\le a\le2/3,\ 0\le t\le2/3\) uses
+\(\beta,\gamma=(1-t-a)(1\pm l)/2,\ w=tz,\ 0\le l,z\le1\).
+It certifies an elementary strict surplus or one value of \(d\) with
+\begin{align*}
+ 3ep(s+pr)&>3e_0+2spr+p^2r^2,&
+ e(pr+3a)&>4ar,\\
+ 3ed&>1+dr,&
+ 3e[p(1+dr)+d(3a+pr)]&>2(3a+pr)(1+dr).
+\end{align*}
+For a box touching \(t=0\) the first slack is divided by \(t\) before
+evaluation, using the first bound for \(e\) above. The cover contains
+\(62\) infeasible boxes, \(1492\) diagonal boxes, \(1623\) isolated
+boxes and \(6416\) two-block boxes. Its maximum depth is \(22\).
+
+The face \(w=0\) needs its own estimates. Here the fourth weight tends to
+zero, \(t=3u\), and \(2e=1-a^2-\beta^2-\gamma^2\).
+Use primary fraction tending to one as above and put the smallest
+leftover weights on singleton coordinates. The mass of these singletons
+vanishes. Their individual weights multiplied by \(h\) are at most
+\(u+o(1)\) by ordering. The primary cross-group inverse trace divided by
+\(h\) is at least \(2/e\), because its common limit is
+\(2/(e_0+2us+3u^2)\) whereas \(e=e_0+3us+9u^2/2\).
+It is strictly larger if \(u>0\). The same-group comparison is now
+\(1/(2a)+1/(2u)\), and the singleton comparison is at least \(1/u\).
+For \(a\in[1/3,2/3]\), \(u\in[0,2/9]\), \(a+\beta+\gamma+3u=1\),
+the exact alternatives are
+\begin{equation}\label{eq:three-atom-scalar}
+ 2e>2/3\quad\text{or}\quad 3e>2(1-a)\quad\text{or}\quad
+ e(a+u)>4au .
+\end{equation}
+For a rectangle \([x,X]\times[v,V]\) discard it if \(x+3v>1\).
+Otherwise bound \(e\) below by
+\(\max(1-X(1-3v),1-X^2-(1-x-3v)^2)/2=:D_0\).
+The two bounds follow from \(a\ge\beta\ge\gamma\ge0\).
+Accept a rectangle if \(2D_0>2/3\), \(3D_0>2(1-x)\), or
+\(D_0(x+v)>4XV\); otherwise bisect its longer side, splitting \(a\)
+on ties. This divides the stated rectangle into \(45\) leaves at depth
+at most nine. There are \(1,12,11,21\) leaves in the respective four
+classes. Because \(h/n\to1/3\), these estimates prove the lower limit
+and give strictness whenever \(t>0\). The matched boundary supplies
+\(\limsup C_{n,n-2}\le2/3\). Choosing a spectrum within \(1/n\) of each
+infimum proves the asserted limit.
+
+\paragraph{Equality profiles for the inverse limit.}
+Strictness for \(t>0\) concentrates every extremal subsequence on at most
+three inverse atoms. For a fixed finite core covariance \(C\) with these
+nonzero eigenvalues, replicate row \(i\) on \(p_i n+O(1)\) coordinates
+with the inverse square root of its count as multiplier.
+Complete the group constants to an orthogonal basis, and use zero-mean
+real Fourier columns inside each group. For fixed positive \(p_i\) all
+completion entries are \(O(n^{-1/2})\), so after multiplying a pair
+block by \(n\) its remaining eigenweights perturb it by \(o(1)\)
+uniformly. With \(d_i=C_{ii}\), \(M_{ij}=\det C_{\{i,j\}}\), the
+limiting normalized merit on a nonsingular cross pair is
+\[
+ e\,\frac{p_i d_j+p_j d_i}{M_{ij}}.
+\]
+Singular limiting pairs have diverging scaled inverse trace. Consequently
+a strict improvement by any single core excludes the limiting profile.
+
+Suppose first that \(a>\beta>\gamma>0\), \(a+\beta+\gamma=1\).
+Set \(\mu=1/3\), take diagonal \(\mu\), and off-diagonals
+\(C_{12}=C_{13}=x=\sqrt{(a-\mu)(\mu-\gamma)/2}\),
+\(C_{23}=\mu-\beta\). The antisymmetric vector has eigenvalue
+\(\beta\), and the symmetric plane has eigenvalues \(a,\gamma\).
+The first two equal minors are strictly below \(e/2\) because the third
+is positive. For the last minor the same inequality reduces to
+\(\beta(\mu-\beta)<a\gamma\), which follows from \(a\le2/3\) when
+\(\beta<\mu\), and from positivity otherwise. They cannot all be equal,
+as a symmetric three-by-three matrix with constant diagonal and equal
+off-diagonal magnitudes has a repeated eigenvalue after conjugating row
+and column signs. For nearby rotations write
+\[
+ g_{ij}=\frac{M_{ij}}{d_id_j},\quad
+ u_i=(g_{ij}+g_{ik}-g_{jk})/2,\quad H=\sum_i d_i u_i .
+\]
+The \(u_i\) stay positive by the strict minor inequality. Taking
+\(p_i=d_i u_i/H\) makes each cost \(e/H\). At the starting orientation
+\(H=3e/2\), and along the orbit its differential is
+\[
+ \mathrm dH=-\frac1{2\mu^2}\sum_i M_{\{1,2,3\}\setminus\{i\}}\,
+             \mathrm d d_i .
+\]
+Indeed \(H=\sum_{i<j} M_{ij}(d_i+d_j-d_k)/(2d_i d_j)\) and
+\(\sum M_{ij}=e\) on the orbit. Infinitesimal rotations of coordinates
+\(1,2\) and \(1,3\) span the zero-sum diagonal perturbations because
+\(x>0\). Choosing the centered vector of complementary minors makes
+\(\mathrm dH<0\). This yields a strict improvement.
+
+For three positive atoms with a repeated weight \(A_0\) and an exceptional
+weight \(v\), use the four-row regular tetrahedral Parseval frame with the
+exceptional eigendirection along its first row. The weighted row norms
+squared are \(d=3v/4,\ h=(8A_0+v)/12\) on the first and other rows,
+respectively. The mixed and nonfirst pair minors are \(A_0v/2\) and
+\(A_0(2A_0+v)/6\). Replicating the first row with frequency
+\(v(10A_0-v)/[4A_0(4A_0+5v)]\) and dividing the remainder equally
+equalizes the two pair types. These frequencies are strictly positive
+since \(0<v/A_0\le4\). At \(2A_0+v=1\), direct substitution gives the
+surplus over \(2/3\) as
+\[
+ \frac{v(32A_0^2-7A_0v+2v^2)}
+      {12A_0(2A_0+v)(4A_0+5v)}>0 .
+\]
+For two positive atoms \(a>1-a\) use the three-line planar frame with the
+first row on the larger eigendirection. The row norms squared are
+\(d_1=2a/3\), \(d_2=d_3=(3-2a)/6\), and every pair minor is
+\(a(1-a)/3\). Assign the first row frequency
+\((2d_2-d_1)/(4d_2-d_1)>0\) and the other rows equal frequencies.
+The common merit \(6d_2^2/(6d_2-1)\) exceeds \(2/3\) since
+\((3d_2-1)^2>0\). The isolated orientation covers \(a>2/3\).
+This exhausts the atom profiles except \(a=\beta=1/2\).
+For sufficiency, discard the other inverse weights and reduce both leading
+ones to \(w_2\). In any orientation the rank-two frame has a nonsingular
+pair with inverse trace at most \(4n/3\), by the planar moment bound.
+Restoring the inverse weights only decreases that pair's inverse trace.
+Hence \(\rho_{n,n-2}\le (4n/3)e_n/[(n-1)w_2]\to2/3\) as an upper
+bound when \(w_1,w_2\to1/2\). The unrestricted lower limit closes
+\eqref{eq:unrestricted-inverse-pair}.
+
+\subsection{The balanced-integer correction in finite dimension}
+
+We give the argument that turns integer multiplicities into unrestricted
+equalities. Set \(G=B_{n,2}/n\). For an optimizing frame put
+\(t_i=n\|u_i\|^2/2\); let \(a_i\) be its doubled-angle unit direction. The
+balanced construction gives \(G\ge4/3-O(n^{-2})\) by expanding the
+root near \((1/3,1/3,1/3)\). The weighted fourth-moment remainder
+\eqref{eq:pairmoment} gives \(\sum_i(t_i-1)^2=O(1/n)\), since
+\[
+ nG \sum_{i<j}w_{ij}^2\le\sum_i\|u_i\|^4 .
+\]
+Write
+\[
+ s_{ij}=t_i^{-1}+t_j^{-1}-G(1-a_i\cdot a_j)\ge0 .
+\]
+All pairwise dot products are at least \(-1/2-o(1)\), while
+\(\sum_i t_i a_i=0\). Any limiting centered support contains a triangle
+about the origin. Its three successive gaps are at most \(2\pi/3\) and
+sum to \(2\pi\); hence all are \(2\pi/3\). Every individual row is close
+to this triangle, since its limit must satisfy the same three dot-product
+inequalities against the vertices. There are three groups with diameter
+at most \(\Delta=o(1)\), with leverage and counting masses tending to
+\(1/3\).
+
+Let \(L_{gh}\) be the average of \(s_{ij}\) for \(i\) in \(g\), \(j\)
+in \(h\), and \(L=\sum_{g<h}L_{gh}\). For \(i,i'\) in one group,
+subtracting their mean slacks against the two other groups gives
+\(G(a_i-a_{i'})\cdot(\bar a_h-\bar a_k)\), where the bars denote group
+means. The latter difference has a nonzero limiting component along the
+tangent of the first arc. Nonnegative slacks therefore bound mean
+within-group angular displacement by \(O(L)\), and mean squared
+displacement by \(O(\Delta L)\). Reweighting by \(t_i\) changes only
+the implicit constant. The leverage means \(z_g\), of masses
+\(\alpha_g\), obey \(\sum\alpha_g z_g=0\) and
+\(1-\|z_g\|=O(\Delta L)\). Replace them by \(z_g/\|z_g\|\) and
+renormalize the masses \(\alpha_g\|z_g\|\) to sum one. The resulting
+three-point unit vectors are exactly centered, with all changes
+\(O(\Delta L)\). This is a three-row Parseval core.
+
+For its replicated pair cost \(c_\ell\), with group \(\ell\) missing,
+the averaged slack identity gives
+\[
+ G\le c_\ell+O(\Delta L)-c L_{gh}\qquad(c>0).
+\]
+Indeed the cross denominator is the average of \(1-a_i\cdot a_j\)
+under the group leverage weights and tends to \(3/2\). The numerator
+averages to \(p_g/\alpha_g+p_h/\alpha_h\) minus the averaged slack.
+Division and the normalization of the means change the quotient by
+\(O(\Delta L)\), while the weighted slack dominates a fixed positive
+multiple of \(L_{gh}\). Let \(x_\ell\) denote its squared kernel
+coordinates. The three-core formula
+\(c_\ell=1-2p_\ell+(\sum_g p_gx_g)/x_\ell\) gives a positive weighted
+average exactly \(b(p)\) with weights proportional to
+\(p_\ell x_\ell/(b(p)-1+2p_\ell)\). They tend to \(1/3\).
+Thus \(G\le b(p)+(O(\Delta)-c')L\) for \(c'>0\).
+Strict concavity of \(p/(b-1+2p)\) at fixed \(b>1\) makes balanced
+integer counts uniquely optimal. Comparing to the balanced construction
+forces zero slack, hence one direction and one leverage per group,
+and the unique equalizing kernel coordinates. This proves eventual
+frame equality \(B_{n,2}=n b_n\) and optimizer rigidity.
+The effective version in the companion planar estimate bounds all
+directions simultaneously using the rowwise fourth-moment slack, then
+repeats the cross-slack diameter bound five times. At \(n\ge45\) it
+gives \(\max_i|t_i-1|<0.09612\), \(\Delta<0.02247\), and an absorption
+margin exceeding \(0.00648\). The computation bounds the whole half-line
+using its lower endpoint \(45\).
+
+For the direct reverse bound, \(1+\eta\) in
+\eqref{eq:group-pair-correction} is at least \(2+n(b_n-1)/m\).
+To see the reduction to integer comparisons, write each decreasing
+tail as a mixture of flat prefixes of length \(j\), with mixing
+weights \(j(\nu_j-\nu_{j+1})\). At fixed \(z\) the sum
+\(\sum_gY_g/(z+2Y_g)\) is concave in the tail. On a flat prefix the
+three numbers \(jY_g\) are the balanced integers of sum \(j+2\).
+The associated positive root divided by \(j\) decreases with \(j\).
+Here are the three comparisons. Write \(N=j+2\) and denote the root
+for counts of sum \(N\) by \(\xi_N\). Jensen gives \(\xi_N\le N/3\).
+At \(N=3h\), \(\xi_N=h\), and
+\((3h+1)/(3(3h-1))<h/(3h-2)\). At \(N=3h+1\), the positive roots
+for \(N,N+1\) solve \(x^2+(h+1)x-2h(h+1)=0\) and
+\(Q(x)=x^2+hx-2h(h+1)=0\), respectively. Put \(r=3h/(3h-1)\);
+then
+\[
+ Q(r\xi_N)=2h(h+1)(r^2-1)+r(h-r(h+1))\xi_N
+ \ge 2h/(3h-1)>0
+\]
+using \(\xi_N\le h+1/3\) with the negative coefficient.
+At \(N=3h+2\) direct substitution gives
+\(Q(3h(h+1)/(3h+1))=-2h(h+1)/(3h+1)^2<0\),
+while \(\xi_{N+1}=h+1\). Since \(Q\) is increasing on the positive
+axis, the comparisons give
+\(\xi_{N+1}/(N-1)<\xi_N/(N-2)\) in every case. The last prefix
+therefore supplies the stated guarantee. For \(m\ge22\) the compact certificate tests the
+stronger target \(7/9+(2/9)\min(A_{\rm upper},1/22)\), with a strict
+absolute margin \(10^{-6}\), over \(1/10\le b\le54\).
+It accepts \(432603\) boxes and excludes \(47\).
+For \(b\ge54,\ A\ge0.07\), the two estimates
+\eqref{eq:direct-large-gap} and \eqref{eq:direct-sharp-gap} give
+\(x_2-7y_2/9>1/33\), splitting at \(A=0.2\). For \(A\le0.07\), the
+common-axis bound gives a finite-head subtraction times \(b\) below
+\(1.04+0.425h\), while the gain from replacing the upper mean \(3\)
+by \(y_2\) times the target and \(b\) exceeds \(1.12(1+h)\). This
+follows by using \(g\ge79/300,\ \eta\le69/50\) in
+\eqref{eq:group-pair-correction} and the exact identity
+\[
+ b(3-y_2)=3\,\frac{(1+h)(1-u)+(h/b)(u-v)}
+                         {1+(1+h)/b+hu/b^2}.
+\]
+For \(b\le1/10\) the same quadratic displayed above works at \(c=79/100\).
+Hence all positive spectra beat the target
+\((2+n(b_n-1)/m)/3\) strictly once \(n\ge24\).
+The matched upper formula \eqref{eq:pairboundary} now proves
+\eqref{eq:finite-pair-selection} for \(n\ge45\) and all multiples of
+three from \(24\). The smaller divisible dimensions \(6,9,12,15,18,21\)
+have individual compact certificates and a two-parameter large-\(b\)
+endpoint. The nonmultiple dimensions below \(24\) use the rounded
+prefix \(m'\) to give the lower side of \eqref{eq:unrestricted-pair-bracket};
+at \(n=4\) use the published constant. For its upper side, apply
+\eqref{eq:pairboundary} and \(B_{n,2}\le4n/3\). The high-dimensional
+rounded lower bound follows from the flat-prefix calculation with
+terminal prefix \(m'\).
+
+For \eqref{eq:finite-pair-omission} argue by contradiction along increasing
+dimensions with a positive spectrum at or below the indicated boundary.
+The already proved limit and rigidity imply \(w_1,w_2\to1/2\).
+Take the two largest and the smallest \(c=w_n\) as three signal weights
+of total \(s\), with residual mass \(t=1-s>0\). Thus \(c\le t/(n-3)\).
+Write \(p=(P,h,h)\) for the balanced occupancy fractions and
+\(\theta=b_n/2\). Construct a symmetric three-row covariance by assigning
+one top weight \(v\) to the antisymmetric vector in rows two and three;
+let the eigenvalues on the symmetric plane be \(u,c\). For
+\(d=C_{11}\in[c,u]\) the other diagonals are \((s-d)/2\), and
+\(M_{23}=v(u+c-d),\ M_{12}=M_{13}=(uc+vd)/2\).
+Equalizing the two cross costs \(V=(p_i d_j+p_jd_i)/M_{ij}\) requires
+\[
+ h(s-d)(uc+vd)=v(u+c-d)\,[P(s-d)+2hd].
+\]
+At \(c=0,\ s=1,\ h=P=1/3\) the interior root is \(d=u/(2-u)\).
+It is simple there, and its derivative with respect to \(v=1-u\)
+at the symmetric pair is \(-8/9\). The implicit-function theorem
+continues this root, with bounded derivatives in a fixed neighborhood.
+Writing \(e_0\) for the three-weight second symmetric function, summing
+the equal costs times their minors gives
+\(e_0 V/s=1-h-(P-h)d/s\). At equal top weights and \(c=0\) it equals
+\(\theta\) by the balanced three-line equalizer. At \(c=0\) and unequal
+weights, assign the larger to \(v\) if \(P>h\) and the smaller if \(P<h\);
+the negative derivative makes the change favorable. Normalization by
+\(s\) and smooth dependence on \(c/s\) give
+\(e_0 V\ge s\theta-O(c)\).
+
+Fill the group-constant orthocomplements with the remaining eigenweights.
+If their total in group \(i\) is \(T_i\), its scaled noise diagonal \(u_i\)
+may be bounded by \((1+4/(N_i-1))T_i\). For even group size \(2q\),
+assign the \(q\) largest weights to pairwise antisymmetric coordinates
+and equalize their diagonal; put the rest in zero-mean real Fourier
+cosine--sine pairs on the symmetric subspace. The sum of paired weight
+gaps is at most \(T_i/(q+1)\). For odd size, use the even construction
+on all but one row, giving the smallest weight to the final
+constant-versus-singleton contrast. This gives the displayed bound
+at every size in the sequence. For a cross pair write
+\(B=p_i d_j+p_jd_i=V M_{ij}\). Its inverse trace divided by \(n\) is
+\[
+ \frac{B+p_j u_i+p_i u_j}
+      {M_{ij}+d_j u_i+d_i u_j+u_i u_j}.
+\]
+To exceed the proposed ratio it suffices that \(e_n\) times the numerator
+exceed \(\theta\) times the denominator. Using \(e_n\ge e_0+st\),
+their difference is at least
+\[
+ t(sB-\theta M_{ij})-O(c)M_{ij}
+  +(e_n p_j-\theta d_j)u_i+(e_n p_i-\theta d_i)u_j-\theta u_i u_j .
+\]
+Here \(B\to2/9,\ M_{ij}\to1/12,\ e_n\to1/4,\ d_i\to1/3\).
+The coefficient of \(t\) tends to \(1/6\), the two noise coefficients
+to \(-5/36\), and \(u_i+u_j\le(1+o(1))t,\ c=o(t)\).
+The net slack is at least \((1/36-o(1))t>0\). A same-group pair has
+a null signal direction and uniformly vanishing scaled noise, hence its
+scaled inverse trace diverges. This contradiction proves strictness for
+all sufficiently large \(n\); the matched boundary gives equality of the
+infimum.
+
+Finally, the five-row constant uses two distinct finite computations.
+Maximal-pivot frame charts give \(B_{5,2}=(9+\sqrt{17})/2\). For the
+positive reverse bound, a rational orthogonal template \(O\) certifies
+a spectral box by testing all ten pairs. If
+\(p_{rs}=\det(O_{I,\{r,s\}})^2\), then
+\[
+ R_I=\frac{\sum_{r<s}p_{rs}\lambda_r\lambda_s
+                              \sum_{j\ne r,s}\lambda_j}
+                {\sum_{r<s}p_{rs}\lambda_r\lambda_s}.
+\]
+This follows by Cauchy--Binet and logarithmic differentiation with
+\(\dot\lambda_j=\lambda_j^2\). Weighted least squares makes each
+payoff coordinatewise increasing, so a lower spectral corner controls
+the entire box. Analytic orientations and integer Householder templates
+cover \(1/3\le b\le21\) in thirteen slabs with \(157630\) independently
+replayed leaves. The unbounded \(b\ge21\) region has a separate
+three-group correction test in the two free tail coordinates. It uses
+a single weak-head axis on each of \(98\) rectangles; three additional
+rectangles are infeasible. Together these prove strict protection
+above \((11+\sqrt{17})/18\); \eqref{eq:pairboundary} supplies the
+matching upper limit. At seven and eight rows the certified frame
+values \((11+\sqrt{57})/2\) and \(7+\sqrt{13}\) give the matched
+boundaries. Their unrestricted direct reverse comparisons remain open.

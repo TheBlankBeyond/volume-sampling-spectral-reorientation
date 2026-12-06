@@ -1,0 +1,14 @@
+import VolumePaper.FixedEndTransfer
+import VolumePaper.FixedEndDesignBound
+import VolumePaper.FixedEndSortedPiles
+
+#print axioms VolumePaper.FixedEnd.finite_spike_transfer_ordered
+#print axioms VolumePaper.FixedEnd.finite_spike_transfer
+#print axioms VolumePaper.FixedEnd.finite_spike_geometric_lower
+#print axioms VolumePaper.FixedEnd.finite_spike_geometric_upper
+#print axioms VolumePaper.FixedEnd.extended_design_finite
+#print axioms VolumePaper.FixedEnd.feasible_kernel_word
+#print axioms VolumePaper.FixedEnd.uniform_regularized_frame_words
+#print axioms VolumePaper.FixedEnd.sorted_contrast_piles
+#print axioms VolumePaper.SpikeEnd.spikeCoefficient_positive
+

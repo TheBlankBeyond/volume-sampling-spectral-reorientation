@@ -1,0 +1,9 @@
+import VolumePaper.PairEndThreeTheorem
+
+#print axioms VolumePaper.PairEnd.DirectCover.compact_physical_direct_gap
+#print axioms VolumePaper.PairEnd.DirectCover.Suffix.compact_physical_suffix_bound
+#print axioms VolumePaper.PairEnd.original_compact_direct_separation
+#print axioms VolumePaper.PairEnd.original_unrestricted_pair_strict
+#print axioms VolumePaper.PairEnd.original_suffix_pair_floor
+#print axioms VolumePaper.PairEnd.original_direct_pair_rigidity
+#print axioms VolumePaper.PairEnd.physical_three_head_correction

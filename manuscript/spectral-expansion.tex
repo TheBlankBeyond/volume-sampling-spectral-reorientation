@@ -1,0 +1,104 @@
+\section{Separated heads and diffuse tails}\label{sec:separated}
+The following two laws describe positive spectra in different limiting regimes. The first keeps the number of selected columns fixed and specifies two large eigenvalues. The second lets that count grow and allows the reciprocal mass of the head to influence the normalizing volume mean.
+
+\begin{theorem}[Two escaping eigenvalues]\label{thm:two-spike}
+Fix \(k\ge2\). Along any sequence of positive ordered spectra with
+\[
+ S=\sum_{i>2}\lambda_i,\qquad
+ \lambda_2/S\longrightarrow\infty,\qquad \lambda_3/S\longrightarrow0,
+\]
+one has \(\rho_{n,k}(\lambda)\to 1-2/(k+1)^2\).
+\end{theorem}
+
+\begin{theorem}[Growing separated heads]\label{thm:head-bessel}
+Let \(S=\sum_{i>k}\lambda_i\), \(A=\lambda_{k+1}/S\), \(L=\lambda_k/S\), and let
+\(\beta_k\) be the saturated isotropic design constant. Suppose \(k\to\infty\),
+\(kA\to0\), and \(L/\beta_k\to\infty\). Put
+\[
+ h=\sum_{i\le k}S/\lambda_i,\qquad F_j(h)=\sum_{a\ge0}\frac{h^a}{a!(a+j)!}.
+\]
+Then \(x_k/S\sim1+\beta_k\) and
+\[
+ \rho_{n,k}(\lambda)\sim \frac{1+\beta_k}{k+1}\frac{F_0(h)}{F_1(h)}.
+\]
+The correction factor tends to \(1\) if \(h\to0\), and is asymptotic to \(\sqrt h\) if \(h\to\infty\).
+\end{theorem}
+
+The functions \(F_j(h)=h^{-j/2}I_j(2\sqrt h)\) are given by the power series for the modified Bessel functions. The ratio \(F_0/F_1\) depends on the head spectrum, while \(\beta_k\) describes the geometric choice of a basis.
+
+\subsection{The spectral normalization}
+\begin{proposition}[Finite spectral normalization]\label{prop:finite-spectral-normalization}
+For any positive spectrum with \(1\le k<n\), normalize \(S=1\) and write \(d_i=\lambda_i^{-1}\) on the head, \(h=\sum_{i\le k}d_i\), \(a_2=\sum_{i>k}\lambda_i^2\), and \(E_j=e_{k+j}(\lambda)/\prod_{i\le k}\lambda_i\). For \(j=0,1\),
+\begin{equation}\label{eq:bessel-finite-error}
+ 0\le 1-\frac{E_j}{F_j(h)}
+ \le \frac12\left(\frac{\sum_{i\le k} d_i^2}{h}+h a_2\right).
+\end{equation}
+The ratio \(F_0/F_1\) tends to \(1\) at \(h=0\) and \((F_0/F_1)/\sqrt h\to1\) as \(h\to\infty\).
+\end{proposition}
+\begin{proof}
+Expanding across the head and tail gives \(E_j=\sum_{a\ge0}e_a(d)e_{a+j}(\lambda_{k+1:n})\). Divided by \(h^a/[a!(a+j)!]\), each term is the product of the probabilities of no collision in two independent samples, of sizes \(a\) and \(a+j\), from the probability lists \((d_i/h)_{i\le k}\) and \((\lambda_i)_{i>k}\). This remains true for sample sizes greater than the list length. The union bound and \(\binom a2,\binom{a+j}2\le a(a+j)/2\) give \eqref{eq:bessel-finite-error}, since reindexing the series shows that the mean of \(a(a+j)\) under its normalized terms is \(h\).
+
+At zero both series have constant term one. For \(h>0\), let \(X\) be the integer-valued variable with masses \(h^a/[(a!)^2 F_0(h)]\) and put \(\mu=\E X\). Shifting the series gives \(\mu=hF_1/F_0\), \(\E X^2=h\) and \(\E X^3=h(\mu+1)\). Cauchy--Schwarz gives \(\mu^2\le h\) and \(h^2\le \mu h(\mu+1)\), using \(X^{1/2}\) and \(X^{3/2}\) for the second inequality. Hence \(\sqrt h-1\le\mu\le\sqrt h\). It follows that \(F_0/F_1\sim\sqrt h\) as \(h\to\infty\).
+\end{proof}
+
+Since \(\sum d_i^2/h\le1/L\) and \(h a_2\le kA/L\), both relative errors vanish under the hypotheses of Theorem~\ref{thm:head-bessel}. The exact identity \(y_k/S=(k+1)E_1/E_0\) gives the claimed spectral factor once the residual transfer is established.
+
+\subsection{A common weighted row pool}
+The argument uses the weighted upper resolvent of \cite[Proposition~2.6]{youssef}, paired here with a lower barrier on the head. The design loss uses the inverse trace objective of exact A-optimal design \cite{nikolovdesign}.
+Fix any orientation and write \(u_i\) for its head rows and \(v_i\) for the tail rows with their eigenvalue square roots included. Regard them as column vectors. Thus \(\sum u_i u_i^\top=I_k\), \(P=\sum v_i v_i^\top\) has trace one and norm \(A\), and the head and tail coordinate matrices are orthogonal. We claim that for every integer \(N>k\) there are nonnegative weights \(t_i\) on at most \(N\) indices such that, with \(s=\sqrt{k/N}\),
+\[
+ H=\sum t_i u_i u_i^\top\succeq N(1-s)I,\qquad
+ \left\|\sum t_i v_i v_i^\top\right\|\le\frac{(1+\sqrt{NA})^2}{1-s}.
+\]
+Here and below the matrix norm of a covariance is its largest eigenvalue. To prove the claim let \(e=(1-s)/(1+\sqrt{NA})\), start both weighted sums at zero, and maintain potentials \(\Phi_l=\tr(H-lI)^{-1}\le s\) and \(\Psi_v=\tr(P(vI-F)^{-1})\le e\), where \(F=\sum t_i v_i v_i^\top\) acts on the range of \(P\). Start at \(l=-k/s\) and \(v=1/e\); increase \(l\) by one and \(v\) by \(\Delta=A/(1-s-e)\) at each round. Before updating, put \(D=(H-(l+1)I)^{-1}\) and \(R=((v+\Delta)I-F)^{-1}\). The first inverse exists and is positive definite because \(\Phi_l\le s<1\).
+
+The rank-one inverse formula permits an update of row \(i\) whenever its inverse step size is positive and belongs to \([U_i,L_i]\), where
+\[
+ L_i=\frac{u_i^\top D^2u_i}{\Phi_{l+1}-\Phi_l}-u_i^\top D u_i,\qquad
+ U_i=\frac{v_i^\top RPRv_i}{\Psi_v-\Psi_{v+\Delta}}+v_i^\top Rv_i.
+\]
+The upper resolvent stays positive when \(v_i\ne0\), since then \(U_i>v_i^\top Rv_i\); if \(v_i=0\) the upper update is zero. To compare the sums let \(x_j=(\lambda_j(H)-l)^{-1}\), \(y_j=x_j/(1-x_j)\), and \(d=\sum x_jy_j=\Phi_{l+1}-\Phi_l\). Cauchy--Schwarz gives \(\sum y_j^2=d+\sum x_jy_j^2\ge d+d^2\). Hence \(\sum L_i\ge1-s\). The resolvent difference gives \(\Psi_v-\Psi_{v+\Delta}\ge\Delta\tr(PR^2)\), while \(\tr(PRPR)\le A\tr(PR^2)\). Consequently \(\sum U_i\le A/\Delta+e=1-s\). Some index has \(L_i\ge U_i\) and \(L_i>0\). In the equality case all scores with no strict improvement coincide, and \(\sum U_i>0\). The updated barriers follow by substitution into the rank-one inverse formula. After \(N\) rounds their locations give the claim; repeated indices contribute a single accumulated weight.
+
+Whiten the supported rows by taking \(\sqrt{Nt_i}H^{-1/2}u_i\) and adding zeros to make \(N\) rows. The resulting uniform law is isotropic. Choose a square basis with inverse trace at most \(B_{N,k}/N\le\beta_k\). Its indices are distinct with positive weights. In these scaled coordinates interpolating the head has squared inverse Frobenius norm at most \(\beta_k/\lambda_{\min}(H)\), and the noise covariance has norm at most \(N\|F\|\). Estimating the tail by zero costs one unit of trace. This proves, for every positive spectrum and every \(N>k\),
+\begin{equation}\label{eq:weighted-pool}
+ \frac{x_k}{S}\le 1+\frac{(1+\sqrt{NA})^2}{(1-\sqrt{k/N})^2}\,\beta_k .
+\end{equation}
+Choosing \(N=\lceil\sqrt{k/A}\rceil\) for all sufficiently large \(k\) makes the multiplier tend to one.
+
+\subsection{A protecting orientation}
+Still normalize \(S=1\). Fix \(G>1\), set \(N=\lfloor Gk\rfloor\), and choose an \(N\)-row Parseval frame of rank \(k\) with basis cost \(B\) arbitrarily close to \(B_{N,k}\). Use \(N\) groups with one unit signal per group; place the head in the group signals by this frame and assign \(N-k\) tail eigenvalues to the other signal directions. Distribute the remaining tail weights cyclically in decreasing order among the groups as contrast eigenvalues. The spread of group loads is at most \(A\). Their smallest load \(\eta\) satisfies \(N\eta=1+o(1)\) for fixed \(G\), because at most \((N-k)A=o(1)\) mass was removed and \(NA=o(1)\). Real Schur--Horn gives each group a positive-in-absolute-value signal with within-group noise diagonal equal to its load times the squared signal coordinate. Indeed one makes the diagonal zero for the spectrum consisting of the contrast eigenvalues and minus their sum; each signal entry is nonzero by positivity on the orthogonal complement.
+
+If fewer than \(k\) independent group signals are selected, the head posterior trace is at least \(L\). Otherwise each of the selected columns comes from a different group. Discarding complementary signal noise and lowering the head variances to \(L\) can only decrease head posterior covariance, by the least-squares characterization in each head direction. After dividing the observations by their signal entries, the noise variances are at least \(\eta\). If \(z_i\) are the eigenvalues of \(\eta (U_I^\top U_I)^{-1}\), the head cost is bounded below by
+\[
+ \sum_i\frac{z_i}{1+z_i/L}\ge\frac{\eta B}{1+\eta B/L}.
+\]
+This last bound also holds in the deficient case. Revealing the whole head gives at most \(k\) scalar tail observations, so the tail loss is at least \(1-kA\). The isotropic rounding bound \(B_{N,k}\ge(\sqrt N-\sqrt{k-1})^2\beta_k\) gives
+\[
+ \liminf\frac{x_k/S-1+kA}{\beta_k}\ge (1-G^{-1/2})^2,
+\]
+using \(B_{N,k}/N\le\beta_k\) and \(\beta_k/L\to0\). Send \(G\to\infty\) and combine with \eqref{eq:weighted-pool}. Together with \eqref{eq:bessel-finite-error} this proves Theorem~\ref{thm:head-bessel}.
+
+\subsection{The planar design and the two-spike law}
+For a finite isotropic law on \(\R^2\), let the loss of \(k\) observations be the trace of the inverse of the sum of their rank-one matrices, with value \(+\infty\) if singular. Repetition is allowed in this auxiliary design. Let \(\beta_{2,k}\) be the supremum of the best loss. We prove \(\beta_{2,k}=2k/(k^2-1)\).
+
+In a finite law, minimize the total mass of nonnegative reweightings that maintain second moment \(I_2\); an optimal extreme point has at most three active, linearly independent projectors. Dividing the masses by their sum and scaling the retained vectors by the square root of that sum preserves isotropy and can only increase the least loss. On these vectors \(v_i\) solve \(v_i^\top H v_i=1\) for a real symmetric \(H\). When there are two independent vectors, \(H\) can be chosen positive definite; for three it is uniquely determined and has trace one.
+
+Suppose \(H>0\). The unit vectors \(H^{1/2}v_i=(\cos\theta_i,\sin\theta_i)\) give unit doubled-angle vectors \(s_i=(\cos 2\theta_i,\sin 2\theta_i)\). Let \(p_i\) be the probabilities, \(u=\sum p_i s_i\), and \(z=\sum h_i s_i\) a sum with nonnegative integer counts of total \(k\). Direct inversion of the information matrix gives the loss \(2(k-u\cdot z)/(k^2-|z|^2)\). With \(\alpha=(k^2-1)/(2k)\), the desired bound follows from
+\[
+ |z-\alpha u|^2\le 1+\alpha^2|u|^2.
+\]
+This inequality precludes \(|z|=k\), since \(|u|<1\).
+
+If the target \(\alpha u\) lies in \(k\operatorname{conv}\{s_i\}\), write it as \(\sum t_i s_i\) with \(\sum t_i=k\). The fractional parts of the \(t_i\) sum to \(0,1\), or \(2\). In the second case, round a single floor up with probabilities equal to the fractional parts. In the third, round a single ceiling down with probabilities equal to one minus the fractional parts. In each nontrivial case the change is a unit random vector minus its mean, up to sign, so its expected squared length is at most one.
+
+For a triangle with target outside, the closest point is not a vertex. Indeed
+\[
+ (\alpha u-ks_i)\cdot(u-s_i)
+ =\alpha|u-s_i|^2+(\alpha-k)s_i\cdot(u-s_i)>0.
+\]
+The closest point is interior to an edge on the line \(z\cdot n=kd\), with \(n\) the unit outward normal and \(x=u\cdot n\le d\). Here \(\alpha x>kd\), so \(d<0\). Round along the chord. The spacing is \(2\sqrt{1-d^2}\), so the squared distance to the target is at most \((kd-\alpha x)^2+1-d^2\le1+\alpha^2|u|^2\); the last comparison follows from \((k^2-1)d(d-x)\le0\). With two points the same vertex test puts the perpendicular foot in the chord, and \(x=d\) gives the distance estimate for either normal.
+
+If \(H\) is indefinite, make a real congruence and change signs to write the vectors on its unit level set as \((\cosh t,\sinh t)\). In their projectors both diagonal entries are convex functions of the off-diagonal entry, since \(\cosh(2t)=\sqrt{1+\sinh^2(2t)}\). Replacing the middle projector by a convex combination of the extreme two with the same off-diagonal can only increase the covariance in Loewner order. If \(H\) is singular, use the representation \((1,t)\) and convexity of \(t^2\) instead. In original coordinates the new two-point law thus has second moment \(J\succeq I_2\). Whitening it and choosing the two-point design already established gives the bound in the original law: the original inverse trace inserts a factor \(J^{-1}\preceq I_2\) into the trace. Only directions from the original law are used.
+
+For equality choose doubled-angle unit vectors with mean zero; their half-angle vectors of length \(\sqrt2\) are isotropic, and the loss is \(2k/(k^2-|z|^2)\). For odd \(k\) take two equally weighted antipodes, whose signed counts differ by at least one. For even \(k\) take \((1,0)\) and \((-1/k,\pm\sqrt{1-1/k^2})\), giving them weights \(1/(k+1)\) and \(k/[2(k+1)]\) each for the last two. If the first point occurs \(h\ne1\) times, the first coordinate of \(z\) has magnitude at least one. If \(h=1\), the remaining counts have odd sum and the two coordinates give \(|z|^2\ge k^{-2}+1-k^{-2}=1\). The bound is attained by taking no first points and equal remaining counts. The fixed-rank transfer in Appendix~\ref{app:spike-transfer} now gives \(x_k/S\to1+2k/(k^2-1)\) and \(y_k/S\to(k+1)/(k-1)\), completing Theorem~\ref{thm:two-spike}.
+

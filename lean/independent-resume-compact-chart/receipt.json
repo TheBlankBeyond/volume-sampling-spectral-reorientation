@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.FixedEnd.chart_ratio_continuous",
+    "VolumePaper.FixedEnd.chart_attains_physical_infimum",
+    "VolumePaper.FixedEnd.chart_physical_dyadic_cap",
+    "VolumePaper.FixedEnd.chart_polynomial_superlevel_exact",
+    "VolumePaper.FixedEnd.chart_coefficient_sum_principal",
+    "VolumePaper.FixedEnd.chart_three_scale_limit",
+    "VolumePaper.FixedEnd.chart_three_scale_algebraic_middle",
+    "VolumePaper.FixedEnd.algebraic_vector_of_eliminated_fibers"
+  ],
+  "roots_found": 8,
+  "checked_declarations": 37686,
+  "export_bytes": 226468128,
+  "export_sha256": "9c09b1101e7c04de9d6886b4ec58bfbbe222853034363370a7c4542f2e0daf45",
+  "gzip_sha256": "38f4446f3d02bba7f9e606102b60c4fc4e6c3c18e9829414fb7f8ac6ee305bd1",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 35.46900000000096,
+  "nat_extension": true,
+  "string_extension": true
+}

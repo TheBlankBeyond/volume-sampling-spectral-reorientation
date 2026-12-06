@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.MultiEnd.finite_replication_aspect",
+    "VolumePaper.MultiEnd.infinite_replication_aspect",
+    "VolumePaper.MultiEnd.duplicate_covariance_debit",
+    "VolumePaper.MultiEnd.representative_covariance_budget",
+    "VolumePaper.MultiEnd.strong_inverse_cut",
+    "VolumePaper.MultiEnd.sharp_omission_scaling",
+    "VolumePaper.PairEnd.FiveSpectral.coreCheck_corner",
+    "VolumePaper.PairEnd.FiveSpectral.coreCheck_physical",
+    "VolumePaper.PairEnd.FiveSpectral.prefixCheck_sound",
+    "VolumePaper.PairEnd.FiveSpectral.fourCheck_sound",
+    "VolumePaper.PairEnd.FiveSpectral.tilt_relative_closed",
+    "VolumePaper.PairEnd.FiveSpectral.deletion_relative_closed",
+    "VolumePaper.PairEnd.FiveSpectral.checkFast_sound",
+    "VolumePaper.PairEnd.FiveSpectral.global_assembly"
+  ],
+  "roots_found": 14,
+  "checked_declarations": 41883,
+  "export_bytes": 306813988,
+  "export_sha256": "179ad38b4efb8a05699aeee5fd9e90c4decf7f8e2433c73062b8735dcba4eb7b",
+  "gzip_sha256": "a12bd2cc7254682658eeac8cc767c5646849573f0df4f9c974a690c2915258d1",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 233.84400000000096,
+  "nat_extension": true,
+  "string_extension": true
+}

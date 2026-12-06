@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.MultiEnd.physical_selected_rank_450",
+    "VolumePaper.MultiEnd.physical_thin_omission_1000",
+    "VolumePaper.MultiEnd.physical_finite_multilevel_inequalities"
+  ],
+  "roots_found": 3,
+  "checked_declarations": 60340,
+  "export_bytes": 449997081,
+  "export_sha256": "b7b385e198adb07fd62077296ed0b5de1ae718d464f79b7b93c36b1d6026395a",
+  "gzip_sha256": "0cc2bbaaa53bacd24277cf3d1c3980ad2c216e9a70b57a34caf3f6bb4d529ecd",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 48.5,
+  "nat_extension": true,
+  "string_extension": true
+}

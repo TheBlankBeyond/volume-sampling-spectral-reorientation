@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.MultiEnd.direct_comparison_piles",
+    "VolumePaper.MultiEnd.direct_comparison",
+    "VolumePaper.MultiEnd.global_direct_reserve_error",
+    "VolumePaper.MultiEnd.reserve_active_card",
+    "VolumePaper.MultiEnd.direct_blocks_error",
+    "VolumePaper.MultiEnd.physical_tail_plus_head",
+    "VolumePaper.FixedEnd.finite_spike_geometric_upper",
+    "VolumePaper.FixedEnd.orient_protective_groups",
+    "VolumePaper.FixedEnd.cumulative_quota_cuts",
+    "VolumePaper.FixedEnd.cut_axis_equivalence",
+    "VolumePaper.FixedEnd.uniform_regularized_frame_words",
+    "VolumePaper.CSSEnd.css_partial_pencil",
+    "VolumePaper.CSSEnd.css_partial_derivative",
+    "VolumePaper.CSSEnd.projection_volume_trace_control",
+    "VolumePaper.CSSEnd.css_partial_head_cost",
+    "VolumePaper.CSSEnd.positive_gram_projection",
+    "VolumePaper.CSSEnd.css_sharp_on_positive_gram",
+    "VolumePaper.CSSEnd.split_head_row_space",
+    "VolumePaper.CSSEnd.pair_completion",
+    "VolumePaper.PlanarSpikeEnd.even_planar_lower",
+    "VolumePaper.PlanarSpikeEnd.odd_planar_lower"
+  ],
+  "roots_found": 21,
+  "checked_declarations": 50412,
+  "export_bytes": 346974790,
+  "export_sha256": "828ecb91a94f957c283525b1c6db37b6f8c785e6f3848cc5754a3831421fbaee",
+  "gzip_sha256": "0f08cd4aa8d2992ab06f615ebc22900d95d3a88c744e76ba6ef3f28e95d7410e",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 36.92199999999866,
+  "nat_extension": true,
+  "string_extension": true
+}

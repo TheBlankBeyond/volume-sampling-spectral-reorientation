@@ -1,0 +1,8 @@
+import VolumePaper.GrowingHeadTheorem
+
+#print axioms VolumePaper.ExpansionSpectralMean.growing_separated_heads
+#print axioms VolumePaper.ExpansionSpectralMean.growing_head_physical_upper
+#print axioms VolumePaper.ExpansionSpectralMean.growing_head_normalized_liminf
+#print axioms VolumePaper.ExpansionSpectralMean.growing_head_weighted_pool
+#print axioms VolumePaper.ExpansionSpectralMean.weighted_pool_basis
+#print axioms VolumePaper.ExpansionSpectralMean.weighted_selected_residual

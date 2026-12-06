@@ -1,0 +1,235 @@
+\section{Exact pair games at positive two-level spectra}\label{sec:pairs}
+
+A size-two selection and a size-two omission can have different errors even
+when both reduce to the same planar frame. We compute these errors at every
+positive contrast when the dimension is a multiple of three. In other
+dimensions the same calculation gives bounds uniform in the contrast.
+
+Let \(P=UU^\top\), where \(U\in\mathbb R^{n\times 2}\) has orthonormal
+columns. For a pair \(J\), write \(P_J=P_{J,J}\). Define, for \(t>0\),
+\[
+ F_n(t)=\frac{2t+4/n}{t^2+4t/n+3/n^2},\qquad
+ Y_n(t)=\frac{(n-1)(nt+2)}{\binom n2t^2+2(n-1)t+1}.
+\]
+Consider two positive spectra up to an overall scale. For \(k=n-2\) use
+\(K^{-1}=tI+P\), and for \(k=2\) use \(K^{-1}=tI+(I-P)\).
+In each family \(K\) has \(k\) eigenvalues \(1/t\) and \(n-k\)
+eigenvalues \(1/(1+t)\). Varying \(P\) realizes the full prescribed orbit.
+
+\begin{theorem}[Two-level pair laws]\label{thm:pairs}
+For \(n\ge4\) and \(N=3\lfloor n/3\rfloor\), the two spectra above satisfy
+\[
+\begin{array}{c|c|c}
+ k& y_k&\text{bounds on }x_k\\ \hline
+ n-2&Y_n(t)& F_N(t)\le x_{n-2}\le F_n(t)\\[2pt]
+ 2&\displaystyle\frac{n-4}{1+t}+Y_n(t)&
+ F_N(t)\le\displaystyle x_2-\frac{n-4}{1+t}\le F_n(t).
+\end{array}
+\]
+The upper bound is attained if and only if \(3\mid n\).
+In that case all maximizing projectors come from the frame with equal row
+norms and \(n/3\) copies of each of the lines \(0,\pi/3,2\pi/3\), up to
+row signs, row permutations and a common orthogonal change of planar axes.
+\end{theorem}
+
+\begin{proof}
+Write the rows of \(U\) as \(\sqrt{r_i}(\cos\theta_i,\sin\theta_i)\)
+and set \(w_{ij}=\det(U_{\{i,j\},:})^2\).
+Cauchy--Binet and \(U^\top U=I_2\) give
+\[
+ \sum_{i<j}w_{ij}=1,\qquad \sum_{j\ne i}w_{ij}=r_i,\qquad\sum_i r_i=2.
+\]
+Indeed the second identity follows by summing the squared projections of
+the rows onto the vector perpendicular to row \(i\) with length
+\(\sqrt{r_i}\). Put \(S=\sum_i r_i^2\) and \(A=\sum_{i<j}w_{ij}^2\).
+We first establish the planar estimate
+\begin{equation}\label{eq:pairmoment}
+ 16 A\ \ge\ 12S/n+4(S-4/n)/n .
+\end{equation}
+For \(z_i=r_i e^{2\mathrm i\theta_i}\), Parseval gives \(\sum_i z_i=0\).
+Multiply all \(z_i\) by a common unit scalar so that the real and imaginary
+parts of the resulting vector are orthogonal, with squared norms \(X\ge Y\).
+Such a phase diagonalizes their real \(2\times2\) Gram matrix.
+Then \(X+Y=S\) and \(\left|\sum_i z_i^2\right|=X-Y\). Expanding
+\(\sin^4\theta=(3-4\cos 2\theta+\cos 4\theta)/8\) yields
+\[
+ 16A=3S^2-4\left|\sum_i r_i z_i\right|^2+(X-Y)^2 .
+\]
+Taking the inner products with \(r-(2/n)\mathbf1\) and using orthogonality
+gives \(\left|\sum_i r_i z_i\right|^2\le X(S-4/n)\).
+Hence \(16A\ge 4Y^2+16X/n\). Subtracting \(12S/n\) from the latter
+expression gives \(4[(S-4/n)/n+(Y-2/n)^2]\), as required.
+
+For the omission game the Schur complement of the selected coordinates is
+the inverse of the omitted principal block of \(K^{-1}\). On a pair
+\(J=\{i,j\}\) set
+\[
+ D_J=t^2+t(r_i+r_j)+w_{ij},\qquad
+ H_J=\operatorname{tr}(tI_2+P_J)^{-1}=(2t+r_i+r_j)/D_J .
+\]
+By the complementary-minor identity the volume weights of the selected
+complements are proportional to \(D_J\). Summing the numerators and
+denominators gives \(y_{n-2}=Y_n(t)\). Averaging with weights
+\(w_{ij}D_J\) gives
+\[
+ \min_J H_J\le
+ \frac{2t+S}{t^2+tS+A}\le
+ \frac{2t+S}{t^2+(t+3/(4n))S}\le F_n(t).
+\]
+The middle step uses \eqref{eq:pairmoment}. The last quotient decreases
+strictly with \(S\) for \(t>0\), and \(S\ge4/n\).
+
+For the selection game let \(I\) be the chosen pair and \(J=I^c\).
+The eigenvalues of \((I-P)_{J,J}\) are \(n-4\) copies of one and the two
+eigenvalues of \(U_I^\top U_I=I_2-U_J^\top U_J\), counting
+multiplicities. This follows from the singular values of \(U_J\).
+The inverse trace therefore equals \((n-4)/(1+t)+H_I\), and the
+volume weight is proportional to \((1+t)^{n-4}D_I\). This proves the
+two identities relating the games.
+
+When \(n=3q\), give each of the three stated lines \(q\) rows of squared
+norm \(2/n\). Their doubled angles have zero mean, so \(U^\top U=I_2\).
+Every cross-line pair has \(w_{ij}=3/n^2\), while a same-line pair has
+\(w_{ij}=0\). The numerator of \(H_J\) is constant, so the minimum is
+\(F_n(t)\). Conversely, equality forces \(S=4/n\), hence \(r_i=2/n\).
+Each pair of positive weight \(w_{ij}D_J\) must attain the minimum in
+the first average. Its squared minor must consequently be \(3/n^2\).
+Distinct lines then make angle \(\pi/3\) modulo reflection. Fixing the
+first line leaves only the directions \(\pm\pi/3\) modulo \(\pi\).
+The doubled-angle zero-sum condition forces all three multiplicities
+to agree. Compactness of the projector orbit gives strictness in the
+remaining dimensions.
+
+For general \(n\), append \(n-N\) zero rows to the optimal \(N\)-row
+frame. A cross-line pair has block eigenvalues \(1/N,3/N\).
+A pair with one appended row has eigenvalues \(0,2/N\), and a pair
+of appended rows has eigenvalues \(0,0\). Each gives at least the
+cross-line inverse trace. This proves the lower bounds.
+\end{proof}
+
+For \(3\mid n\), division by the two volume means gives
+\[
+ \begin{aligned}
+ 1-\frac{x_{n-2}}{y_{n-2}}
+ &=\frac{n-3}{(n-1)(nt+1)(nt+3)},\\
+ 1-\frac{x_2}{y_2}
+ &=\frac{Y_n(t)}{Y_n(t)+(n-4)/(1+t)}
+   \frac{n-3}{(n-1)(nt+1)(nt+3)} .
+ \end{aligned}
+\]
+The two ratios use the respective spectra specified above.
+
+\subsection{The singular boundary and its integer occupancies}
+
+Define the planar inverse-trace constant
+\[
+ B_{n,2}=\max_{U^\top U=I_2}\min_{|J|=2}
+             \operatorname{tr}(P_J^{-1})
+\]
+with payoff \(+\infty\) on singular blocks. Each frame contains a
+nonsingular pair by Cauchy--Binet. Each singular payoff diverges on approach
+through positive blocks, so the minimum is continuous on the compact frame
+space. For a fixed frame, its finitely many regularized payoffs increase to
+their extended values as \(t\downarrow0\). Each regularized minimum is at
+most the unregularized maximum. Testing at an optimizing frame gives
+the reverse limiting inequality. Thus \(\max_U\min_J H_J\to B_{n,2}\).
+We obtain the two boundary ratios
+\begin{equation}\label{eq:pairboundary}
+ \lim_{t\downarrow0}\frac{x_2}{y_2}
+   =\frac{n-4+B_{n,2}}{3(n-2)},\qquad
+ \lim_{t\downarrow0}\frac{x_{n-2}}{y_{n-2}}
+   =\frac{B_{n,2}}{2(n-1)} .
+\end{equation}
+In particular each right-hand side bounds the corresponding unrestricted
+\(C_{n,k}\) from above.
+
+The loss from unequal integer multiplicities can be bounded explicitly.
+Choose three counts \(N_g\ge1\) as equal as possible with sum \(n\), set
+\(p_g=N_g/n\), and let \(b_n>1\) solve
+\[
+ \sum_{g=1}^3\frac{p_g}{b_n-1+2p_g}=1.
+\]
+The left side decreases continuously from \(3/2\) to zero.
+Take a three-row Parseval frame with Gram matrix \(I_3-vv^\top\), where
+\(x_g=v_g^2>0\) and \(\sum_gx_g=1\). Replicate row \(g\) exactly
+\(N_g\) times, scaling each copy by \(N_g^{-1/2}\).
+For a pair taken from different groups, let \(\ell\) index the missing
+group and put \(L=\sum_g p_gx_g\). The determinant of the retained
+two-row core Gram matrix is \(x_\ell\). Direct inversion gives
+the inverse trace divided by \(n\) as
+\[
+ 1-2p_\ell+L/x_\ell .
+\]
+Taking \(x_g\) proportional to \(1/(b_n-1+2p_g)\) makes every such
+cost \(b_n\). Within-group pairs are singular. Together with the preceding
+moment bound, this proves
+\[
+             n b_n\ \le\ B_{n,2}\ \le\ 4n/3 .
+\]
+Equality in the upper bound forces \(S=4/n\). Indeed weighting the
+unregularized inverse traces by \(w_{ij}^2\) bounds their minimum by
+\(S/A\), and \eqref{eq:pairmoment} is strictly stronger than
+\(16A\ge12S/n\) if \(S>4/n\). At equality every nonsingular pair has
+inverse trace \(4n/3\). Its two row leverages sum to \(4/n\), so its
+squared minor is \(3/n^2\). The classification in the proof of
+Theorem~\ref{thm:pairs} applies also at the boundary.
+For counts \(h,h,\ell\) put \(z=n(b_n-1)\).
+Clearing denominators gives \(z^2+\ell z-2h\ell=0\).
+In particular \(B_{3q,2}=4q\). By \eqref{eq:pairboundary}, the boundary
+ratios for \(3\mid n\) are exactly \((7n-12)/[9(n-2)]\) and
+\(2n/[3(n-1)]\), respectively. For arbitrary \(n\), the bounds on \(B_{n,2}\)
+give the same limits \(7/9\) and \(2/3\) as \(n\to\infty\), since the
+fractions \(p_g\) tend to \(1/3\) and \(b_n\to4/3\).
+The spectral contrast limit in \eqref{eq:pairboundary} is taken first.
+Lower bounds for unrestricted infima require control of other spectra.
+
+\subsection{A spectral bound for a pair in an arbitrary matrix}
+
+\begin{theorem}\label{thm:pairtail}
+Let \(K\) be real positive definite of dimension \(n\ge3\), and put
+\(S_2=\sum_{i>2}\lambda_i\). Some pair \(I\) satisfies
+\[
+ R_I(K)\le \frac{7S_2+2\lambda_3}{3}.
+\]
+The bound consequently holds for \(x_2(\lambda)\).
+\end{theorem}
+
+\begin{proof}
+Normalize \(S_2=1\), put \(a=\lambda_3\) and write
+\(K=U\operatorname{diag}(\lambda_1,\lambda_2)U^\top+T\),
+where \(TU=0\), \(\operatorname{tr}T=1\) and \(0\preceq T\preceq aI\).
+Use the row notation of Theorem~\ref{thm:pairs}.
+For a nonsingular \(U_I\), the matrix \(U_I^{-\top}U^\top\) gives a
+coefficient matrix interpolating the leading two eigencoordinates from
+the selected pair. Its error bounds the least-squares residual from above.
+On expanding the tail error, the cross terms vanish by \(TU=0\), giving
+\[
+ R_I(K)\le 1+\operatorname{tr}(U_I^{-1}T_{I,I}U_I^{-\top}).
+\]
+For \(\delta=\theta_i-\theta_j\) the extra trace equals \(N_{ij}/D_{ij}\), with
+\[
+ N_{ij}=\frac{T_{ii}}{r_i}+\frac{T_{jj}}{r_j}
+       -\frac{2T_{ij}\cos\delta}{\sqrt{r_i r_j}},
+ \qquad D_{ij}=\sin^2\delta .
+\]
+Draw \(i,j\) independently with probabilities \(p_i=r_i/2\), omitting
+zero rows, and put \(f=2\sin^2\delta\). Since
+\(\sum p_i e^{2\mathrm i\theta_i}=0\), the probability law with density
+\(f\) relative to these draws has the same marginals. Some nonparallel
+pair satisfies \(N_{ij}/D_{ij}\le {\mathbb E}(fN)/{\mathbb E}(fD)\),
+by averaging with nonnegative weights \(fD\). Expanding the fourth
+power of the sine gives
+\[
+ {\mathbb E}(fD)=\big(3+|\textstyle\sum_i p_i e^{4\mathrm i\theta_i}|^2\big)/4 .
+\]
+For \(s=1,3\) let \(G_s\) be the Gram matrix of the rows
+\(\sqrt{r_i}(\cos(s\theta_i),\sin(s\theta_i))\).
+The identity \(4\sin^2\delta\cos\delta=\cos\delta-\cos 3\delta\) gives
+\[
+ {\mathbb E}(fN)=\sum_{r_i>0}T_{ii}
+   -\tfrac14\operatorname{tr}(TG_1)+\tfrac14\operatorname{tr}(TG_3)
+   \le 1+a/2 .
+\]
+Here \(TG_1=0\) and \(G_3\succeq0\) has trace two. The residual is at
+most \(1+(1+a/2)/(3/4)\). Restoring the scale proves the result.
+\end{proof}

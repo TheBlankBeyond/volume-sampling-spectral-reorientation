@@ -1,0 +1,32 @@
+import VolumePaper.CompletionAudit
+import VolumePaper.ExpansionFixed
+import VolumePaper.ExpansionMultilevel
+import VolumePaper.ExpansionPairs
+import VolumePaper.ExpansionSpectralMean
+import VolumePaper.ExpansionBessel
+import VolumePaper.ExpansionHeadFactor
+import VolumePaper.ExpansionSpectralLimit
+
+#print axioms VolumePaper.ExpansionFixed.weight_increment
+#print axioms VolumePaper.ExpansionFixed.split_weight
+#print axioms VolumePaper.ExpansionFixed.trace_inverse_tangent
+#print axioms VolumePaper.ExpansionFixed.repeated_inverse_square_sign
+#print axioms VolumePaper.ExpansionMultilevel.balanced_iff_design
+#print axioms VolumePaper.ExpansionMultilevel.unrestricted_upper_both_sides
+#print axioms VolumePaper.ExpansionMultilevel.design_growth_implies_unrestricted
+#print axioms VolumePaper.ExpansionMultilevel.normalized_exclusion_sum
+#print axioms VolumePaper.ExpansionPairs.direct_pair_ratio_upper
+#print axioms VolumePaper.ExpansionPairs.inverse_three_atom_cover
+#print axioms VolumePaper.ExpansionPairs.inverse_pair_mean
+#print axioms VolumePaper.ExpansionPairs.inverse_pair_elementary_orientations
+#print axioms VolumePaper.ExpansionSpectralMean.series_moment
+#print axioms VolumePaper.ExpansionSpectralMean.relative_series_error
+#print axioms VolumePaper.ExpansionSpectralMean.correction_zero
+#print axioms VolumePaper.ExpansionCollision.normalized_esp_collision
+#print axioms VolumePaper.ExpansionSpectralMean.head_tail_series_error
+#print axioms VolumePaper.ExpansionSpectralMean.series_moment_bracket
+#print axioms VolumePaper.ExpansionSpectralMean.correction_atTop
+#print axioms VolumePaper.ExpansionSpectralMean.finite_spectral_error
+#print axioms VolumePaper.ExpansionSpectralMean.physical_spectral_error
+#print axioms VolumePaper.ExpansionSpectralMean.physical_volume_mean_limit
+#print axioms VolumePaper.ExpansionSpectralMean.physical_separated_head_mean

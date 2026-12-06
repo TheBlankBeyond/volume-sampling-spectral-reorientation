@@ -1,0 +1,15 @@
+\subsection{Consequences for larger selection counts}
+\begin{corollary}\label{cor:three-head}
+At every real positive spectrum,
+\[
+ \rho_{n,k}\ge \frac{\max\{7/3,n/(n-k)\}}{k+1}\qquad(2\le k<n).
+\]
+For \(k\ge3\) one may replace \(7/3\) by \(117/50\), or by \(5/2\) if \(\lambda_k\ge14\sum_{i>k}\lambda_i\).
+\end{corollary}
+\begin{proof}
+Use the padding and adjacent symmetric-quotient comparison of Theorem~\ref{thm:universal}. The direct pair lower bound gives \(7/[3(k+1)]\), and the codimension term is already in that theorem. For the stronger coefficients peel all but the last three heads, normalize their common tail to mass one, and write \(b\) for the smallest retained head and \(A\) for the largest tail weight. If \(b\le14\), peel a further head. The direct pair finite orientation comparison gives at least \(39/50\) of the pair mean on this range: the small-\(b\) comparison is analytic and the compact interval has excess at least \(6666667/10^9\) over \(7/9\) times either mean upper envelope, in absolute residual units. Both envelopes are at most three. The compact and endpoint checks are given in the pair proof supplement \cite{paircompanion}. The padding comparison therefore gives \(117/[50(k+1)]\).
+
+If \(b\ge14\), lift a three-dimensional real Parseval frame on four groups as in the large-head pair construction, using the largest tail weight \(A\) on the null vector and dealing the remaining weights cyclically. For the four group loads \(Y_i=A+T_i\), one has \(1/4\le Y_i\le1\) and \(\sum_i Y_i=1+3A\). Use the root \(z\) of \(\sum_i Y_i/(z+2Y_i)=1\) and null squares proportional to \(1/(z+2Y_i)\). The rank-one inverse identity then gives the crossed correction \(\eta=1+z\) for every three distinct groups. The selected tail-noise matrix in head coordinates has smallest eigenvalue at least \(g=(1/4-A)_+\), since in signal-scaled coordinates the tail covariance is at least \(gI\) and the selected head frame has norm at most one. Jensen's inequality gives \(\eta\le3\). Evaluating the root equation at \(z=1/2\) gives a surplus at least \(3A/5\), and the magnitude of its derivative on \(z\ge1/2\) is at most one. Hence \(\eta\ge\eta_0=3/2+3A/5\).
+
+The exact head correction for finite variances subtracts at most \(((\eta-2g)^2+2g^2+A\eta)/b\) from \(1+\eta\): maximize the sum of squares at fixed trace and the common lower eigenvalue bound. This lower residual expression increases in \(\eta\le3\) when \(b\ge14\). At \(\eta_0\), its correction numerator is at most \(9/8+(201/25)A\), by substituting \(g=1/4-A\) on \([0,1/4]\) and \(g=0\) on \([1/4,1]\). Since \(3b/5\ge201/25\), the residual is at least \(5/2-9/(8b)\). A selection with repeated groups misses a head direction of variance at least \(b\). Finally deletion of the two larger heads bounds the three-column mean above by \(4(b+1/2)/(b+1)\). For \(b\ge14\), the residual bound is at least \((5/2)(b+1/2)/(b+1)\), and padding gives \(5/[2(k+1)]\).
+\end{proof}

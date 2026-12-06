@@ -1,0 +1,9 @@
+import VolumePaper.MultiEndSharpScaleTheorem
+
+#print axioms VolumePaper.MultiEnd.physical_sharp_scale
+#print axioms VolumePaper.MultiEnd.original_finite_selection_M4
+#print axioms VolumePaper.MultiEnd.original_infinite_selection_lower
+#print axioms VolumePaper.MultiEnd.original_finite_omission_M4
+#print axioms VolumePaper.MultiEnd.original_infinite_omission_lower
+#print axioms VolumePaper.MultiEnd.finite_aspect_coefficient_attained
+#print axioms VolumePaper.MultiEnd.physical_finite_multilevel_inequalities

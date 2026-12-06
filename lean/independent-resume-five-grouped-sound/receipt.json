@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.PairEnd.FiveGroupedAnalytic.physical_group_merits",
+    "VolumePaper.PairEnd.FiveGroupedAnalytic.pass_sound",
+    "VolumePaper.PairEnd.FiveGroupedAnalytic.accept_sound"
+  ],
+  "roots_found": 3,
+  "checked_declarations": 41485,
+  "export_bytes": 272342517,
+  "export_sha256": "e8205e4263f54805b44a44a383bd1a62ce273016e0dc577a494b847a2518eaf9",
+  "gzip_sha256": "ea9aa79ba9a28a63b9c2796d026a364df52b8be877595217f20b6f923b84db36",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 275.9849999999997,
+  "nat_extension": true,
+  "string_extension": true
+}

@@ -1,0 +1,221 @@
+\section{Unrestricted fixed-count limits}\label{sec:unrestricted-fixed}
+
+The two limits in Corollary~\ref{cor:fixed-matched} concern a prescribed ray. We now allow every eigenvalue to vary. The limiting games use the eigenvalues themselves for fixed selections and their reciprocals for fixed omissions. In both formulas the outer number of atoms can grow with the desired accuracy.
+
+For \(s>0\), \(a=(a_1,\ldots,a_r)>0\), write
+\[
+ D_j(a,s)=[z^j]\exp(sz)\prod_{i=1}^r(1+a_i z),\qquad
+ d_r=r(r+1)/2.
+\]
+A finite isotropic law in \(\R^r\) has support vectors \(v_i\), probabilities \(p_i>0\), and \(\sum p_iv_iv_i^\top=I_r\). In each of the following games take a supremum over such laws and then a minimum over \(l\) observations from the support, with repetitions. Write \(X\) for the \(l\times r\) matrix of observations. Define
+\[
+ \Gamma_l(D)=\sup\min\tr(D+X^\top X)^{-1},\qquad
+ g_l(W,s)=\sup\min\tr(sI_l+XWX^\top)^{-1}
+\]
+for positive definite diagonal \(D,W\). At \(r=0\) these values are \(0,l/s\), respectively.
+
+\begin{theorem}[Unrestricted limits]\label{thm:unrestricted-limits}
+For every fixed \(l\ge1\), both limits exist. With \(A=\diag(a)\), they are
+\begin{align}
+ \lim_{n\to\infty} C_{n,l}
+ &=\inf_{r,a,s}
+ \frac{s[1+\Gamma_l(sA^{-1})]D_l(a,s)}
+ {(l+1)D_{l+1}(a,s)},\label{eq:unrestricted-direct}\\
+ \lim_{n\to\infty} C_{n,n-l}
+ &=\inf_{r,a,s}g_l(A,s)\frac{D_l(a,s)}{D_{l-1}(a,s)}.
+ \label{eq:unrestricted-inverse}
+\end{align}
+In each formula \(r\) runs over all nonnegative integers and \(s\) may be set equal to one. The direct law needs at most \(d_r\) support points for \(r>0\); the inverse law needs at most \(d_r+1\) for a supremum. Each trial is realized in the dimension limit by \(r\) fixed eigenvalues above a flat remainder of mass \(s\), in direct or inverse coordinates, respectively.
+\end{theorem}
+
+\subsection{Compact templates and positive flat trials}
+We prove a common observation about rows of square-integrable size. Fix \(r>0\) and let the physical row matrix \(V\) have \(N\) rows with \(V^\top V=NI_r\). In either game minimize over \(l\) \emph{distinct} rows and maximize over these matrices. Denote this virtual finite value by \(G_N\), for fixed parameters and a fixed choice of payoff. In latent coordinates both payoffs have the form
+\[
+ b+\tr\left(D+\sum_j y_jy_j^\top\right)^{-1},
+ \quad (b,D,y)=
+ \begin{cases}
+ (0,D,v)&\text{for selections},\\
+ ((l-r)/s,sI_r,W^{1/2}v)&\text{for omissions}.
+ \end{cases}
+\]
+The second identity follows by matching the nonzero spectra of \(YY^\top\) and \(Y^\top Y\).
+
+Compact templates use \(q\le d_r+1\) row vectors \(u_i\) with \(\sum u_i u_i^\top=I_r\) and \(p_i\ge0\) with \(\sum p_i=1\). At \(p_i>0\) use \(v_i=u_i/\sqrt{p_i}\) any number of times. At \(p_i=0,u_i\ne0\) supply a \emph{single} observation on the ray \(u_i\), with amplitude tending to infinity. Discard \(p_i=u_i=0\). If \(E\) is the span of the selected transformed exceptional rays, the latent inverse trace is the trace of the inverse of the compression of \(D+\sum_{\rm ordinary}y_jy_j^\top\) to \(E^\perp\). This follows by block elimination with respect to \(E\oplus E^\perp\). It includes \(E=\R^r\), with zero trace.
+
+The maximum of the minimum over compact templates equals \(\lim_N G_N\) and the ordinary-law supremum. For the upper bound, write each physical row as \(v\), put \(b_v=(1+\|v\|^2)^{-1}\), \(z_v=\sqrt{b_v}v\), and give \((b_v,z_v)\) weight \(1/[N(1+r)b_v]\). These probability measures have compact support on \(b+\|z\|^2=1\), with moments \(\E b=1/(1+r)\), \(\E zz^\top=I_r/(1+r)\). Along a subsequence attaining the upper limit take a weak limit. Carath\'eodory's theorem represents its moment vector on at most \(d_r+1\) support points, since the trace constraint removes one affine dimension. For their weights \(\alpha_i\), take \(u_i=\sqrt{(1+r)\alpha_i}z_i,\ p_i=(1+r)\alpha_i b_i\). At this template choose a minimizing pattern with independent exceptional rays: a redundant ray can be replaced by an ordinary observation at no increase in cost. A neighborhood of an ordinary support point contains linearly many distinct physical rows, because each carries weight \(O(1/N)\) there. Each disjoint exceptional neighborhood supplies at least one. Shrinking the neighborhoods along a diagonal subsequence gives all required distinct rows. The independent exceptional span converges, and the least information eigenvalue on it tends to infinity. Block elimination proves the upper bound even for unequal divergence rates.
+
+Conversely replicate an ordinary Parseval row \(u_i/\sqrt{N_i}\) exactly \(N_i=p_iN+O(q)\) times, include each exceptional \(u_i\) once, and scale all rows by \(\sqrt N\). The counts sum to \(N\). Every one of finitely many row patterns converges to its stated score. This realizes every template, hence also the one extracted from maximizing frames. Finally give each exceptional type a small positive mass, renormalizing old masses and keeping \(u_i\) fixed. Repeated exceptional observations in the enlarged patterns only span the same ray and may be replaced by ordinary observations in the limit. Finiteness of the patterns gives equality with the ordinary-law supremum. In the direct game one further reduces its ordinary support: minimize \(\sum t_i=P\) subject to \(\sum t_iv_iv_i^\top=I_r,\ t_i\ge0\). An optimal basic solution uses at most \(d_r\) indices and \(0<P\le1\). Give its surviving vectors probabilities \(t_i/P\) and replace them by \(\sqrt P v_i\). Every surviving information matrix decreases, so its minimum cost can only increase.
+
+Appendix~\ref{app:spike-transfer} treats arbitrary diffuse direct backgrounds at fixed head rank. Here the flat realization admits estimates uniform over physical row choices, which we will need for the dimension cutoff. Put \(\sigma=s/(N-r)\), let \(U^\top U=I_r\) and \(V=\sqrt N\,U\). For omissions the true normalized inverse covariance on a block is \(N\sigma I_l+X(A-\sigma I)X^\top\). At fixed positive \(a,s\) this is within multiplicative factors tending effectively to one of \(sI_l+XAX^\top\), uniformly in \(X\). The physical ratio uses \(\max\min N^{-1}\tr\bigl(\bigl[(K^{-1})_{JJ}\bigr]^{-1}\bigr)\) multiplied by \(N e_l(w)/[(N-l+1)e_{l-1}(w)]\) for inverse spectrum \(w\). This gives \eqref{eq:unrestricted-inverse} for a fixed trial.
+
+For selections put \(B=A-\sigma I>0\) for large \(N\), \(T=(B^{-1}+(N\sigma)^{-1}X^\top X)^{-1}\). The selected Gram block after row scaling is \(N\sigma I+XBX^\top\). The head residual by least squares and Woodbury is
+\[
+ \tr\{A-AX^\top(N\sigma I+XBX^\top)^{-1}XA\}
+ =\tr\{AB^{-1}TB^{-1}A-\sigma AB^{-1}\}.
+\]
+Since \(0\preceq T\preceq B\), \(AB^{-1}=I+O_a(\sigma)\) and \(N\sigma/s=1+O_r(N^{-1})\), this equals \(s\,\tr(sA^{-1}+X^\top X)^{-1}+O_{a,s,r}(N^{-1})\), uniformly in the selected rows. For the last comparison sandwich both positive summands defining \(T^{-1}\) between \(1+O_{a,s,r}(N^{-1})\) multiples of \(A^{-1}+s^{-1}X^\top X\). The tail residual lies between \(s-l\sigma\) and \(s\), by the rank of the selected projection. On either side the finite elementary coefficients tend to \(D_j(a,s)\), since \(\binom{N-r}{j}\sigma^j\to s^j/j!\). These fixed trials give the upper limits in the theorem.
+
+\subsection{Escaping weights and diffuse mass}
+The finite-band arguments below control the two kinds of escape that appear in both limits. To see them in the means, normalize the mass after index \(l\) in the direct problem, or after index \(l-1\) in the inverse problem, to one. Pass to a subsequence on which all coordinates converge in \([0,\infty]\). Suppose \(h\) heads diverge. Remove these heads; the remaining total converges to a finite \(B\), the finite positive limits \(b_j\) are summable, and \(\tau=B-\sum b_j\ge0\). Taking a diagonal sequence \(j_n\to\infty\), \(j_n=o(n)\), ensures that the bounded entries up to \(j_n\) converge in total absolute difference to their limiting list on that prefix. Beyond \(j_n\) their maximum tends to zero by the bounded total and ordering; their mass tends to \(\tau\). After factoring the product of the \(h\) divergent weights, a fixed-degree coefficient \(e_j\) for \(j\ge h\) tends to
+\[
+ [z^{j-h}]\,e^{\tau z}\prod_i(1+b_i z).
+\]
+Terms missing any divergent weight have a factor tending to zero after normalization. For the retained prefix, the coefficient of degree \(a\ge1\) is Lipschitz in total absolute difference on a bounded-mass set, with constant \(B_0^{a-1}/(a-1)!\) for a common total bound \(B_0\), by coordinate interpolation. For the final dust the collision bound gives the exponential coefficients. The required denominator is positive: if \(\tau=0\), the unit normalized tail mass supplies a positive limiting atom beyond the normalization index. This extraction describes the means. The next two lower comparisons protect orientations against discarded spectral mass; an elementary coefficient limit alone cannot give either minimax formula.
+
+\subsection{Uniform reduction for direct spectra}
+Normalize the decreasing direct spectrum by \(\sum_{i>l}\lambda_i=1\); thus \(y_l\ge1\) by the projection lower bound. For \(0<\epsilon<1\), set
+\[
+ \theta=\frac{\epsilon}{16(l+1)},\quad J=\lceil1/\theta\rceil,\quad
+ r_0=l+1,\qquad r_{j+1}=l+1+\lceil l d_{r_j}/\theta^3\rceil,\quad R=r_J .
+\]
+Let \(I_R^+\) denote the right side of \eqref{eq:unrestricted-direct} restricted to \(r\le R\). We prove \(C_{n,l}\ge I_R^+-\epsilon\) for \(n\ge R+d_R\).
+
+First keep \(r\) positive head weights \(a\) and normalize a retained tail to mass one and maximum \(\delta\), in a retained dimension at least \(d=d_r\). For \(p>0\), \(dp<1,\ d\delta+l\delta/p<1\), the construction below gives
+\[
+ x_l\ge 1-l\delta+(1-dp)(1-d\delta-l\delta/p)\Gamma_l(A^{-1}).
+ \tag{*}\label{eq:signal-transfer}
+\]
+For a law of \(q\le d\) types replace its probabilities by \(\bar p_i=(1-qp)p_i+p\), keeping its Parseval rows \(u_i=\sqrt{p_i}v_i\) fixed. Place the \(r\) head eigenvectors in the group-signal space of dimension \(q\) using these rows. Complete that space with \(q-r\) arbitrary tail weights. Partition the rest at cumulative target proportions \(\bar p_i\) of the remaining mass, rounding each cut down to a partial sum. Each group receives mass \(t_i\ge(1-d\delta)\bar p_i-\delta\) and has one more coordinate than assigned tail weights.
+
+Use the binary tree from Theorem~\ref{thm:diffuse} on each group. After dividing each row by its positive group-signal entry, its signal row is \(u_i\). For \(h_i>0\) selected coordinates in this group its noise block dominates \(\ell_i\mathbf1\mathbf1^\top\), with \(\ell_i=(t_i-(h_i-1)\delta)/h_i\). Indeed the normalized matrix shifted by its largest group weight \(b_i\) times \(\mathbf1\mathbf1^\top\) has nonnegative entries, diagonal \(t_i+b_i\), and a nonnegative minimizer among vectors of sum one, as established in the binary-tree proof. Its quadratic form there is at least \((t_i+b_i)/h_i\). Subtract \(b_i\), rescale to general nonzero sums, and use positivity for sum zero. Extra group-signal noise is positive semidefinite. In the head least-squares problem the reduced noise uses only the sum of coefficients in each group. Minimizing these sums yields the lower bound \(\tr(A^{-1}+\sum u_iu_i^\top/\ell_i)^{-1}\), since the least-squares head loss with design \(Z\) and positive noise \(G\) is \(\tr(A^{-1}+Z^\top G^{-1}Z)^{-1}\). Here \(\ell_i\ge\bar p_i(1-d\delta-l\delta/p)/h_i\) and \(p_i/\bar p_i\le(1-dp)^{-1}\). Inversion reverses order, and the tail loses at most \(l\delta\) to projection. This proves (*).
+
+Among the \(J\) disjoint bands \((r_j,r_{j+1}]\) some band has mass at most \(\theta\). Retain its preceding \(r=r_j\) heads \(a\) and the far tail of mass \(S\) following its right endpoint \(b=r_{j+1}\). The far maximum is at most \(1/(b+1-l)\). Deleting the band gives a lower bound for \(x_l\): embed an optimizing retained block with zero rows and add the discarded eigenvalues in the unused eigenspace. A selection among padded rows may be filled using retained coordinates, and least-squares loss is increasing in each spectral weight at fixed eigenvectors.
+
+For \(S\ge\theta\) take \(\delta=\max_{\rm far}\lambda_i/S,\ p=\sqrt{l\delta/d_r}\). Then \(d_rp,l\delta/p,d_r\delta,l\delta\le\theta\). By (*) and scaling,
+\[
+ x_l\ge(1-3\theta)F_a(S),\qquad F_a(S)=S[1+\Gamma_l(SA^{-1})].
+\]
+Put \(Y_a(S)=(l+1)D_{l+1}(a,S)/D_l(a,S)\). Dropping mass \(b'\) reduces \(y_l\) by at most \((l+1)b'\), since the partial derivative of \(e_{l+1}/e_l\) is \((\widehat e_l^2-\widehat e_{l-1}\widehat e_{l+1})/e_l^2\in[0,1]\), with hats omitting that coordinate. Splitting a weight of size \(b'\) into two pieces of equal total increases this quotient: after removing positive factors the numerator of the difference is
+\[
+ \widehat e_{l-1}\widehat e_l-\widehat e_{l-2}\widehat e_{l+1}
+ + b'(\widehat e_{l-1}^2-\widehat e_{l-2}\widehat e_l)\ge0
+\]
+by Newton's inequalities (negative indices give zero). Repeated splitting gives the exponential dust factor since the mass of collisions in \(j\) draws without normalization is bounded by \(\binom j2\|\lambda\|_\infty S^{j-1}\). Thus \(Y_a(S)\ge y_l-(l+1)\theta\). It follows that \(I_R^+\le\rho/[(1-3\theta)(1-(l+1)\theta)]<\rho+\epsilon\), using \(0\le\rho\le1\).
+
+For \(S<\theta\), delete the band and the far tail. Let \(P_a\) be the supremum, over finite Parseval frames of rank \(r\), of the smallest pure head projection loss for \(l\) distinct rows of \(U A^{1/2}\). We need
+\[
+ \lim_{s\downarrow0}F_a(s)=P_a,\qquad
+ P_a\text{ is achieved on at most }d_r\text{ rows}\quad(r\ge l+1).
+\]
+Embedding any fixed pure frame into the positive flat trials proves the lower limit. For the other direction choose successively near-optimal laws compressed to \(d_r\) types and pass to a convergent subsequence of the padded Parseval rows \(u_i=\sqrt{p_i}v_i\). An optimal pure selection on the limiting frame can be taken independent: keep a basis for its span and complete to \(l\) using actual rows. These rows stay occupied and independent. Testing them in the nearby laws gives head loss at most \(\tr(A^{-1}+s^{-1}U_I^\top U_I)^{-1}\), since \(p_i\le1\). Woodbury gives convergence to the pure residual because \(U_IAU_I^\top\) stays invertible. This bounds the upper limit by the score of the limiting frame and proves both conclusions. Hence the original \(x_l\ge P_a\), by embedding that frame in \(n\) dimensions. The pure mean \(Y_a(0)\ge y_l-2(l+1)\theta>0\); sending \(s\downarrow0\) gives \(I_R^+\le P_a/Y_a(0)<\rho+\epsilon\), with slack uniform in the spectrum. Taking infima proves the direct lower comparison and, together with the flat trials, \eqref{eq:unrestricted-direct}.
+
+\subsection{Uniform reduction for inverse spectra}
+Write \(m=l\), let \(w_1\ge\cdots\ge w_n>0\) be the inverse eigenvalues, and normalize \(\sum_{i=m}^n w_i=1\). Set
+\[
+ d=\frac{e_m(w)}{e_{m-1}(w)},\qquad
+ P_n=\max_{L\sim\diag(w)}\min_{|J|=m}n^{-1}\tr(L_{JJ}^{-1}).
+\]
+Here \(L\sim\diag(w)\) means real orthogonal similarity. The physical ratio is \(P_nd\,n/(n-m+1)\). Moreover \(1/m\le d\le1\): extend every \((m-1)\)-set using total unused weight at least one, and for the upper bound mark an index at least \(m\) in each \(m\)-set. The flat no-atom trial in \eqref{eq:unrestricted-inverse} has value one. We may take \(m\ge2\), since Theorem~\ref{thm:universal} already gives the singleton case.
+
+We first give a dyadic construction for the inverse-noise block. At every order \(L=2^a\), for any \(t_1\ge\cdots\ge t_{L-1}\ge0\) of sum \(S'\) and maximum \(A'\), there is a real positive semidefinite matrix \(T\) with these eigenvalues on \(\mathbf1^\perp\), annihilating \(\mathbf1\), such that for rational \(0<f<1\)
+\[
+ LT_{ii}=S',\qquad LT_{ij}\ge-C_f A'-f S'\quad(i\ne j),
+ \qquad C_f=\lceil(30/f)^4\rceil .
+\]
+Indeed use the real characters of \((\mathbb Z/2)^a\), starting with the trivial character, doubling each subgroup by adjoining an ordered coset. For a coordinate difference nontrivial on the old subgroup of size \(M\), the signs on this coset form a balanced list, up to a global sign, with at most \(M\) such lists. A random permutation of the coset makes each list a uniform balanced ordering. For \(M\ge2\) conditioning independent fair signs on total zero costs at most \(M+1\) in probability. For any prefix of at most \(M\) signs its unconditioned two-sided tail at \(u\) is at most \(2e^{-u^2/(2M)}\) by the exponential moment bound. A union bound over lists and prefixes gives a permutation with every discrepancy at most \(5\sqrt{M\log(2+M)}\). If the difference is trivial on the old subgroup the preceding sign sum is \(M\), covering all possible losses in the new coset. Removing the initial constant shows that each prefix of \(j\) nonconstant characters has off-diagonal sign sum at least \(-1-5\sqrt{(j+1)\log(j+3)}\ge-C_f-fj\). For the latter estimate use \(\log(j+3)\le 2\sqrt{j+1}\), splitting at \(j+1=(20/f)^4\) (below the split use \(1+5\sqrt2(20/f)^3\le C_f\)). Assign descending eigenvalues to these columns. Summation by parts, using \(\sum j(t_j-t_{j+1})=S'\), gives the result. The diagonal is exact because all squared entries equal \(1/L\).
+
+For rational \(0<t<1/8\) put \(q=\delta=t,\ \eta=t^3/(100m^2)\), \(J=\lceil2/\eta\rceil\), and start with \(r_0=m-1\). At \(r=r_j\) write \(D=1+d_r\) and take
+\[
+ \gamma=\frac{t\delta}{4D(r+1)},\qquad e=\frac{t\delta^2}{4m^2},
+ \qquad f=e/8 .
+\]
+Choose an integer \(H\ge\max\{2/\gamma,\,2r/(t\delta\gamma),\,2/t\}\). Increase \(r_{j+1}>r\) until
+\[
+ A_*=(r_{j+1}-m+2)^{-1}\le\min\{e/(8HC_f),t/m^2\}.
+\]
+Stop at \(R=r_J\). Let \(I_R^-\) be the right side of \eqref{eq:unrestricted-inverse} restricted to ranks at most \(R\). For sufficiently large \(n\), depending effectively only on these parameters, some band \((r,r_{j+1}]\) has mass at most \(\eta\); the far tail beyond it has mass \(S\le1\) and maximum at most \(A_*\). Keep the first \(r\) inverse eigenvalues as \(W=\diag(w_1,\ldots,w_r)\), and test them with a virtual ridge \(s=S+\delta\). This positive extra mass covers the case \(S\to0\).
+
+We implement a near-optimal inverse template using only ordinary rows. In an optimal compact template of \(D'\le D\) occupied types put \(p'_i=(1-D'\gamma)p_i+\gamma\) and keep the Parseval rows \(u_i\) fixed. Every ordinary information is at most \(c=(1-D'\gamma)^{-1}\) times its former value. For an exceptional type dominate the new information by using a sufficiently large finite old amplitude and then send that amplitude to infinity. Multiple occurrences of the same exceptional ray have the same limiting span and redundant occurrences may be replaced by ordinary ones. From \((sI+cM)^{-1}\succeq c^{-1}(sI+M)^{-1}\), the latent trace loses at most \(D\gamma r/s\le t\), irrespective of the sizes of \(W\). This argument keeps the additive term \((m-r)/s\) unchanged, including when \(r>m\).
+
+Let \(N_0=\lfloor(1-q)n\rfloor\), let \(L\) be the largest power of two at most \(N_0/H\), and let \(h=\lfloor N_0/L\rfloor,\ N=hL\). For all sufficiently large \(n\) we have \(H\le h<2H\) and \(qn\le n-N\le 2tn\). Round \(hp'_i\) to integers \(h_i\) summing to \(h\), with errors at most one; all are positive. Put \(\tilde p_i=h_i/h\). Changing \(p'_i\) to \(\tilde p_i\) increases each information by a factor at most \((1-1/(H\gamma))^{-1}\), losing at most \(r/(sH\gamma)\le t\) in the latent trace.
+
+Place the entire band and the requisite number of smallest far weights in a reserve block of size \(n-N\). This is feasible for \(qn>R\) and \(N>r\). Equalize its diagonal by real Schur--Horn. Its diagonal times \(n\) is at most
+\[
+ n\eta/(n-N)+Sn/(n-r_{j+1})\le S+\delta=s
+\]
+once \(n\) is sufficiently large, because \(\eta/q<\delta/2\). If a chosen subset uses \(b\) reserve rows, arithmetic--harmonic mean gives at least \(b/s\) to its inverse trace divided by \(n\).
+
+There are \(h\) active blocks of size \(L\), of which \(h_i\) carry type \(i\). Use signal rows \(u_i/\sqrt{N\tilde p_i}\) on every physical coordinate of this type. They form the \(r\) orthonormal atom columns, all in the block-constant subspace. Use the smallest \(h-r\) active noise weights on its orthogonal complement within this subspace. In the \(N\)-scaled covariance, the norm of this contribution is at most \(NS/(N-h+1)\le2\) for \(L\ge2\): at least \(N-h+1\) active noise weights are as large as the largest of those used. Its entries have absolute value at most \(2/L\), by projection onto block constants. Give the remaining \(h(L-1)\) weights in decreasing cyclic order to the blocks. The \(h\) bin sums differ by at most \(A_*\) by telescoping, so each is at most \(S/h+A_*\). Apply the dyadic construction in each block. For large \(L\) with \(2/L\le e/4\), the resulting \(N\)-scaled noise has diagonal at most \(s+e\), off-diagonal at least \(-e\) within a type, and absolute off-diagonal at most \(e\) between types. Indeed \(h A_*\le e/4,\ h C_f A_*\le e/4\), and \(f(S+h A_*)\le e/4\). Distinct blocks of a common type only share the block-constant contribution.
+
+For \(g=m-b\) selected active rows let \(A_0=sI_g+\) their \(N\)-scaled signal covariance and \(A_1\) their true \(N\)-scaled covariance. The tangent inequality for the convex trace inverse is
+\[
+ \tr A_1^{-1}\ge \tr A_0^{-1}-\tr[A_0^{-2}(A_1-A_0)] .
+\]
+It also follows by expanding the inverse resolvent with a positive semidefinite quadratic remainder. Since \(\|A_0^{-2}\|\le s^{-2}\), the last trace is bounded above by \(m^2e/s^2\le t\). For the sign needed here, among selected rows of a common type the centered subspace has eigenvalue \(s^{-2}\) for \(A_0^{-2}\); its quadratic form on the group's unit mean is at most \(s^{-2}\). By permutation symmetry their difference divided by the group size is each off-diagonal, hence nonpositive. Thus only a lower bound on within-type noise off-diagonals is needed. Add \(b\) zero-signal observations to the comparator at cost \(b/s\). Replacing each dummy by an ordinary observation can only decrease this \(m\)-row cost in latent coordinates, so the completed comparator costs at least \(g_m(W,s)-2t\). Scaling back from \(N\) to \(n\), the reserve contributes \(b/s\ge(N/n)b/s\). We obtain
+\[
+ P_n\ge (1-2t)\bigl(g_m(W,s)-3t\bigr)
+\]
+(the bound is automatic if the right side is negative).
+
+It remains to compare the means uniformly in \(W\). Delete the band to form \(X_0\), and abbreviate \(D_j=D_j((w_1,\dots,w_r),s)\). Outside any \(j-1\) indices the mass of \(X_0\) is at least \(1-\eta\) for \(j\le m\). Consequently \(e_j(X_0)/e_{j-1}(X_0)\ge(1-\eta)/j\), and the same holds for \(D_j/D_{j-1}\), by splitting far weights and adding the phantom mass. Convolution gives \(e_j(w)\le e_j(X_0)\exp(j\eta/(1-\eta))\). The difference between the dust coefficients and the unsplit ones satisfies
+\[
+ 0\le D_j-e_j(X_0)\le\delta D_{j-1}
+       +\tfrac12 A_* S D_{j-2}.
+\]
+Indeed mark one phantom occurrence or one colliding pair of copies of an original far atom in the exponential series; the sum of the far squared weights is at most \(A_*S\). Set \(B=m\delta/(1-\eta)+m(m-1)A_*/[2(1-\eta)^2]\). Then
+\[
+ \frac{D_m/D_{m-1}}{d}
+ \le\frac{\exp((m-1)\eta/(1-\eta))}{1-B}.
+\]
+Choose \(t\) so small that \(B<1\) and
+\(2t+B+(m-1)\eta/(1-\eta)+3t<\epsilon\), using \(A_*\le t/m^2\).
+As \(0\le I_R^-\le1\), \(d\le1\), the bounds give the physical ratio at least
+\((1-2t)[(1-B)\exp(-(m-1)\eta/(1-\eta))I_R^- -3t]>I_R^--\epsilon\).
+All size conditions above hold past a computable integer: take the maximum over the \(J\) ranks of the thresholds for \(qn>R,\ N>r,\ 2/L\le e/4,\ n/(n-R)\le1+\delta/2,\ n-N\le2tn\). The last two size tests on \(L,n-N\) follow eventually from \(L>N_0/(2H)\) and \(n-N\le qn+1+n/H\). Thus the estimates hold for every spectrum in every sufficiently large dimension. Taking infima and using the flat trials proves \eqref{eq:unrestricted-inverse}. This proof compares the extremal constants without identifying a common prescribed payoff for nonflat inverse tails with the same limiting atoms and mass.
+
+\subsection{Algebraic approximations and dimension cutoffs}
+At fixed \(r,l\), both trial games are first-order definable over the real closed field using ordinary templates, their isotropy constraints and the finitely many integer multiplicity patterns. All ridges are positive and each inverse trace can be written with cofactors and a positive determinant. An infimum or supremum is defined by its bounding and approximation inequalities even if unattained. At \(s=1\) all remaining coefficients in the bounded-rank optimization are rational. Hence \(I_R^+\) and \(I_R^-\) are computable real algebraic numbers by real quantifier elimination.
+
+\begin{corollary}[Effective approximation]\label{cor:unrestricted-effective}
+For fixed \(l\) and positive rational error, one can compute a rank cutoff and a dimension threshold such that every subsequent \(C_{n,l}\), respectively \(C_{n,n-l}\), lies within the requested error of the corresponding bounded-rank algebraic infimum. Both limits and both infima over all \(n>l\) are computable reals, uniformly in \(l\).
+\end{corollary}
+\begin{proof}
+The preceding band arguments provide the lower threshold. For an effective upper threshold we use the same finite-dimensional thinning argument for either virtual game. For \(N\ge n>\max\{d_r,m\}\) (here \(m=l\)) we have
+\[
+ G_n\ge(1-d_r/n)G_N.
+\]
+Minimize \(\sum\theta_i\) subject to \(0\le\theta_i\le1\) and \(\sum\theta_i v_i v_i^\top=(n-d_r)I_r\) on any \(N\)-row frame with covariance sum \(NI_r\). The constant solution shows that the optimum is at most \(n-d_r\); an optimal extreme point has at most \(d_r\) fractional entries. At most \(n\) entries are positive. Retain their rows scaled by \(\sqrt{\theta_i}\) and pad to \(n\) rows with zeros. Any selected padding zeros may be paired with unused original indices, and attenuation only increases the cost, by the latent information order. Simultaneously dilate all retained rows by \(\sqrt{n/(n-d_r)}\). The virtual direct inverse trace decreases by a factor at worst \(1-d_r/n\), by ordering its positive ridge plus information. For the inverse trace with the additive latent shift use the \emph{row covariance} representation to get exactly the same factor, valid for either sign of \(m-r\).
+
+By quantifier elimination choose finite positive algebraic trial parameters within any specified margin of the bounded-rank infimum. Compute their limiting game \(G\). For any rational \(\zeta>0\) search for \(n\) with \(G_n/(1-d_r/n)<G+\zeta\), using finite real-algebraic decisions. The compact-template convergence proves termination, and the thinning bound controls all subsequent \(G_N\). The positive flat physical comparisons above are effective uniformly in row choices: all relative errors in the ridge and the fixed diagonal weights are rational functions of \(N\) with positive limiting denominators, and the finite elementary coefficients are products \(\prod_{h<j}(1-h/(N-r))s^j/j!\). Hence one can bound the physical ratio from above to the prescribed accuracy for every subsequent dimension. The case \(r=0\) is the constant spectrum. Combining the two sides, at a smaller working tolerance if needed, proves the modulus and computability of the limits.
+
+For each finite \(n,l\), the positive spectral minimax ratio is also first-order definable over the reals, so its infimum is real algebraic. Take the minimum of the computable finite prefix and the interval obtained for all subsequent dimensions (whose infimum is at most their limit). This brackets the infimum over dimensions to arbitrary accuracy.
+\end{proof}
+These procedures give no practical complexity bound. Algebraicity concerns the bounded-rank trials and individual finite-dimensional constants. Whether an unrestricted limit is algebraic or an outer optimum occurs at finite rank remains open.
+
+\subsection{Fixed dimension and singular spectral faces}\label{sec:flag-faces}
+The finite-dimensional algebraicity in Corollary~\ref{cor:unrestricted-effective} follows from definability on the positive locus alone. Describing its minimum on the boundary requires control of degenerating selected blocks. Normalize \(\lambda_{k+1}=1\), take \(u_i=1/\lambda_i\) for \(i\le k\), and \(t_i=\lambda_i\) for \(i>k\). The closed chart consists of sorted reciprocal heads and sorted tails in \([0,1]\) with \(t_{k+1}=1\).
+
+\begin{proposition}[Compact spectral chart]\label{prop:fixed-flag}
+At fixed \(n,k\), \(\rho_{n,k}\) extends continuously to this closed chart. Its minimum is \(C_{n,k}\); a minimizing sequence may use one common divergent weight, fixed positive algebraic weights and one common vanishing weight, with either outer group empty. For each positive rational tolerance there is a computable uniform cap on the adjacent eigenvalue ratios which changes the ratio by less than that tolerance.
+\end{proposition}
+\begin{proof}
+Write \(V\in O(n)\) with selectable vectors given by its columns in the eigenbasis. Let \(H\) be the rows with \(u_i=0\), and \(P\) the finite positive rows. For each \(k\)-set \(I\) minimize
+\[
+ \sum_{i\in P}\lambda_i\|V_{i,:}-V_{i,I}D\|_2^2
+ \quad\hbox{subject to}\quad V_{H,I}D=V_{H,:}
+\]
+over \(k\times n\) real matrices \(D\), using \(+\infty\) for infeasibility. At least one \(I\) is feasible since \(V_H\) has full row rank. Feasibility means \(V_{H,I}\) has full row rank. All feasible minima are attained by finite-dimensional least squares. Write \(f(V)\) for the minimum over \(I\), and \(x^*=\max_V f(V)\). In the positive chart the least-squares representation is exactly the residual in the introduction.
+
+For joint upper semicontinuity fix a minimizing \(I,D\) at the limit point. At nearby \(V'\), put \(X=V'_{H,I}\) and use \(D'=D+X^\top(XX^\top)^{-1}(V'_{H,:}-XD)\), omitting the correction for empty \(H\). Then \(D'\to D\) and all limiting hard rows are fitted exactly, including the ones with finite nearby weights. Other weights tend to their finite or zero limits. Compactness now gives existence of the orientation maximum and upper semicontinuity after optimization.
+
+For lower semicontinuity freeze \(V\) and replace hard constraints by finite weights \(M\), ignoring all zero rows. This penalized cost increases to the constrained cost for each \(I\): in the infeasible case the unweighted hard-row error is bounded below by a positive constant. In the feasible case choose minimizing coefficient columns orthogonal to the nullspace of \(V_{H\cup P,I}\). Bounded loss for \(M\ge1\) bounds their images under this fixed matrix, hence bounds the columns themselves. A subsequential limit fits the hard rows and attains no greater finite cost. Taking the minimum over finitely many \(I\) preserves the increasing limit. Given \(M\) and any \(0<\alpha<1\), every nearby spectrum dominates \(\alpha\) times this finite penalty objective. Pass to the lower limit, then \(M\to\infty,\alpha\uparrow1\), and freeze a maximizing \(V\). This proves continuity of \(x^*\). The argument uses upper semicontinuity jointly and lower semicontinuity only with the orientation frozen.
+
+For \(|J|=k,k+1\) put
+\[
+ P_J=\sum_{|B|=|J|}\det(V_{B,J})^2
+       \prod_{\substack{i\le k\\i\notin B}}u_i
+       \prod_{\substack{i>k\\i\in B}}t_i,\qquad
+ E_j=\sum_{|J|=j}P_J,\quad Q_I=\sum_{j\notin I}P_{I\cup\{j\}} .
+\]
+Cauchy--Binet shows on the interior that \(P_J=(\prod u_i)\det K_{JJ}\); the product here is over the \(k\) head indices. Summing the squared minors over \(J\) gives one for each \(B\) by orthogonality. Thus \(E_j\ge1\) by taking \(B\) the first \(j\) eigenindices; \(y^*=(k+1)E_{k+1}/E_k\) is positive continuous. At the boundary \(P_I>0\) exactly when the restriction of the selected columns to \(H\cup P\) has rank \(k\) and their restriction to \(H\) has full row rank: extend the independent hard rows to a row basis. Such an \(I\) has constrained cost \(Q_I/P_I\) by continuity in the spectrum at fixed \(V,I\), using the two preceding tests for that feasible set. There is an optimal \(I\) of this kind. Retain independent columns spanning the active part of a minimizing selection and complete to \(k\) independent active columns, which preserves every former fit. At least \(k+1\) active rows exist by normalization. Therefore the following polynomial predicate represents all superlevel sets, including singular faces:
+\[
+ \rho^*(u,t)\ge c
+ \quad\Longleftrightarrow\quad
+ \exists V\in O(n)\quad
+ E_kQ_I\ge c(k+1)E_{k+1}P_I\quad\hbox{for every }|I|=k .
+\]
+Here \(\rho^*=x^*/y^*\); inequalities at \(P_I=0\) hold automatically. The positive chart is dense. This proves the minimum assertion; real closed field transfer gives a minimizer with algebraic chart coordinates. Replace every zero head reciprocal and zero tail weight by a common \(\delta\downarrow0\). This realizes the three indicated scales.
+
+Finally use the polynomial predicate to test pairs of chart points within \(2^{-h}\) in max norm for a ratio difference at least the requested tolerance. Increase \(h\) until the test is negative, which occurs by uniform continuity. With fixed pivot \(\lambda_{k+1}=1\), clip each adjacent ratio to \(2^h\). Each chart coordinate is a product of adjacent inverse ratios: either it is unchanged or both products are at most \(2^{-h}\). This gives the claimed uniform cap.
+\end{proof}
+

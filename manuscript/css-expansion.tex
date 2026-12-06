@@ -1,0 +1,34 @@
+\section{A refined column subset bound}\label{sec:css}
+
+\begin{theorem}\label{thm:css-refinement}
+Let \(X\) be a real matrix with \(n\) columns and write \(\lambda_i\) for the eigenvalues of \(X^\top X\) in decreasing order. For \(2\le k<n\), put \(S=\sum_{i>k}\lambda_i\) and \(A=\lambda_{k+1}\). Some subset \(I\) of \(k\) columns satisfies
+\[
+ \|X-P_{X_{:,I}}X\|_F^2\le (k+1)S-\frac23(S-A).
+\]
+The number \(2/3\) is the largest coefficient valid uniformly over \(k\ge2\) and \(n>k\).
+\end{theorem}
+\begin{proof}
+If the rank is at most \(k\), take a spanning set and enlarge it to size \(k\).
+Otherwise use right singular coordinates for the columns, so that \(X^\top\) has rows \([UM,Z]\), up to a right isometry. Here \(U\) has \(k\) orthonormal columns, \(M\) is invertible, \(U^\top Z=0\), \(\|Z\|_F^2=S\) and \(\|Z\|^2=A\). We first choose \(s=k-2\) independent rows of \(U\).
+
+For each \(s\)-set \(H\), the determinant of \(U_H U_H^\top+tZ_H Z_H^\top\) is nonnegative and nondecreasing for \(t\ge0\). The sum over \(H\) equals \(e_s(UU^\top+tZZ^\top)\); at zero its value and derivative are \(\binom{k}{s}\) and \(S\binom{k}{s-1}\), respectively, by orthogonality. For every nonsingular block its derivative divided by its value is \(\|U_H^\dagger Z_H\|_F^2\). The singular blocks have nonnegative right derivative, so averaging over the nonsingular terms gives a set with \(d=\|U_H^\dagger Z_H\|_F^2\le sS/(k-s+1)\). For \(s=0\), take \(d=0\).
+
+Rotate \(U=[U_0,V]\) so that \(V\) has two columns and \(V_H=0\). Set \(D=(U_0)_H^{-1}Z_H\) and \(Z'=Z-U_0D\), with the corresponding empty-matrix conventions if \(s=0\). Then \(\|D\|_F^2=d\), \(V^\top Z'=0\), and
+\[
+ (Z')^\top Z'=Z^\top Z+D^\top D,\qquad
+ \|Z'\|_F^2=S+d,\qquad \|Z'\|^2\le A+d .
+\]
+Apply the two-row covariance estimate used for Theorem~\ref{thm:pairtail} to \(V\) and \(Z'(Z')^\top\). This estimate uses orthogonality and positive semidefiniteness alone, and gives a pair \(P\) with \(V_P\) invertible and
+\[
+ E=V_P^{-1}Z'_P,\qquad \|E\|_F^2\le \frac{4(S+d)+2(A+d)}3.
+\]
+The pair is disjoint from \(H\). The set \(I=H\cup P\) has size \(k\) and \(U_I\) is invertible. Solving \(U_IF=Z_I\) gives \(F\) with blocks \(D,E\). Interpolating the head from these rows matches it exactly, while the tail error is
+\[
+ \|Z-UF\|_F^2=S+\|F\|_F^2
+ \le \frac73 S+\frac23 A+3d
+ \le (k+1)S-\frac23(S-A).
+\]
+Orthogonal projection has at most the error of this interpolant.
+
+For sharpness set \(k=2\), take \(3\mid n\) with \(n>3\), and use the balanced replicated three-direction orientation from the matched pair theorem. With a flat tail and two equal diverging heads, its optimal residual tends to \((7S+2A)/3\) by that theorem and the volume mean limit. These quantifiers suffice for uniform sharpness since \(S>A\).
+\end{proof}

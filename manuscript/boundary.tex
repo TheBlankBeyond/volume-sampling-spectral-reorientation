@@ -1,0 +1,59 @@
+\section{The matched projector boundary}\label{sec:boundary}
+
+The inverse-Frobenius quantity below is \(t_F(d,d,n)^2\) in the notation of \cite[Eq.~(1)]{kospectral}, after transposing the frame. For \(n\ge d\), let
+\[
+ B_{n,d}=\sup_{U^\top U=I_d}\min_{\substack{|J|=d\\ \det U_J\ne0}}\|U_J^{-1}\|_F^2,\qquad B_d=B_{2d,d},
+\]
+where \(U\in\R^{n\times d}\). The set of nonsingular choices is nonempty by the column-rank condition. Write \(C_{n,k}\) for the positive-spectrum infimum defined above.
+
+\begin{proposition}\label{prop:boundary}
+For \(m=n-k\), take the inverse spectrum to have \(m\) entries \(1+t\) and \(k\) entries \(t\), \(t>0\). On this family
+\[
+ \lim_{t\downarrow0}\rho_{n,k}=\frac{B_{n,m}}{m(k+1)},\qquad
+ C_{n,k}\le\frac{B_{n,m}}{m(k+1)}.
+\]
+\end{proposition}
+\begin{proof}
+For a rank-\(m\) orthogonal projector \(Q=UU^\top\), the residual for complement \(J\) is \(\tr(tI+Q_{J,J})^{-1}\). Each block trace tends to its inverse trace or to infinity if the block is singular. A finite minimum commutes with this monotone limit. The maximization also commutes: each regularized maximum is at most the supremum of the limiting minimum, and its limit is at least the limiting value at each fixed \(Q\). The common mean is \((k+1)e_{m-1}(tI+Q)/e_m(tI+Q)\) by complementary symmetric polynomials. It tends to \(m(k+1)\).
+\end{proof}
+
+\begin{theorem}\label{thm:det4}
+Let \(n=d+k\) and \(s=\min(d,\lfloor(1+\sqrt{1+8k})/2\rfloor)\) when \(k\ge1\). Under the distribution proportional to \(\det(U_J)^4\), the mean squared inverse Frobenius norm is at most
+\[
+ \frac d3(k+s)(1+2/s).
+\]
+In particular \(B_d\le d^2/3+O(d^{3/2})\), and \(\limsup C_{n,k}\le1/3\) along any sequence on which both counts tend to infinity.
+\end{theorem}
+\begin{proof}
+For an \(n\times d\) real matrix \(X\) of full rank, form a symmetric unit tensor \(\psi\) on ordered \(d\)-tuples with entries proportional to the squared row determinants, zero on repeated labels. Let \(M\) flatten its first slot, and \(A=MM^\top\). Write \(a_{d,n}\) for the maximum of \(\|A\|\). It exists since right multiplication by an invertible matrix has no effect, so one may maximize over the compact Stiefel manifold.
+
+Put \(p_J=\det(U_J)^2\). By cofactors and Parsevality, \(\sum_{i\notin H}p_{H+i}=\det (UU^\top)_{H,H}\) for each \((d-1)\)-set \(H\). Cofactors give \(p_J F_J=\sum_{H\subset J,\, |H|=d-1}\det (UU^\top)_{H,H}\) on nonsingular \(J\), with \(F_J=\|U_J^{-1}\|_F^2\). Consequently \(\sum p_J^2 F_J=\sum_H(\det (UU^\top)_{H,H})^2\). Counting the \((d-1)!\) and \(d!\) orderings in the tensor shows that the sampling mean divided by \(dn\) is the Rayleigh quotient of \(A\) at \(n^{-1/2}\mathbf 1\), hence at most \(a_{d,n}\).
+
+For an extremizer let \(f\) be a real unit leading eigenvector, write \(a=a_{d,n}\), \(b=a_{d-1,n-1}\), \(q_i=A_{ii}\), and \(\pi_i=f_i^2\). The range of \(A\) lies in the space of evaluated quadratics \(\mathcal L=\{(x_i^\top Gx_i)_i : G=G^\top\}\), where \(x_i\) are the rows regarded as column vectors. This follows by cofactor expansion along the first slot. Put \(P=P_{\mathcal L}\) and \(D=\min(n,d(d+1)/2)\). For \(q_i>0\), fixing the first label to \(i\) and normalizing the tensor gives the corresponding rank-\((d-1)\) tensor of the other rows projected into \(x_i^\perp\). The reduced matrix of this tensor on its first slot, padded with zero at \(i\), has norm at most \(b\) and range in \(\mathcal L\cap e_i^\perp\). Its quadratic form at \(f\), denoted \(b_i\), is therefore at most \(b(1-\pi_i/P_{ii})\).
+
+Rescale row \(i\) by \(\exp(t/2)\), keeping \(f\) fixed. Its Rayleigh quotient has a maximum at \(t=0\). Differentiating the symmetric tensor quotient gives
+\[
+ daq_i=a\pi_i+(d-1)q_i b_i .
+\]
+Indeed the derivative on each tensor slot multiplies by the indicator that its label is \(i\). The denominator derivative is \(2dq_i\); half the numerator derivative is the sum of the first-slot contribution \(f_i(Af)_i\) and \(d-1\) identical contributions \(q_i b_i\). Zero rows are omitted from these sums, since \(q_i=\pi_i=P_{ii}=0\) there.
+
+It follows that \(a\le b(1-1/D)\). If \(a/b\le(d-1)/d\) this holds as \(D\ge d\). Otherwise put \(r_i=\pi_i/q_i\), \(L=1-da/((d-1)b)<0\), \(H=a/((d-1)b)>0\). The preceding inequalities give \(\pi_i/P_{ii}\le L+Hr_i\). All \(r_i\) and \(L+Hr_i\) are positive by this inequality, and \(\sum q_i r_i=1\). The function \(r/(L+Hr)\) is convex on this domain, so
+\[
+ D\ge\tr P\ge\sum_i q_i\,\frac{r_i}{L+Hr_i}\ge\frac1{L+H}=\frac1{1-a/b}.
+\]
+Iterate at fixed surplus \(k\), starting at \(a_{1,k+1}=1\). Up to rank \(s\) the factors \(1-1/D\) telescope to \((s+2)/(3s)\). The remaining factors telescope to \((k+s)/(k+d)\). Multiplying by \(dn\) gives the stated mean bound. For \(n=2d\), \(s\) grows on the scale \(\sqrt d\). If \(d,k\) both tend to infinity, then \(s\to\infty\) and \(s/k\to0\). Proposition~\ref{prop:boundary} gives the final assertion.
+\end{proof}
+
+The established cofactor benchmark is \(B_{n,d}\le d(n-d+1)\) \cite[Theorem~3.1]{avron}\cite[Theorem~5]{osinskysvd}. At balance, the fourth-power mean reduces the leading coefficient of that quadratic bound from \(1\) to \(1/3\). The bound for the best basis follows by taking a minimum beneath the sampling mean. Lower estimates for the sampling mean alone give no lower estimate for that minimum.
+
+Proposition~\ref{prop:boundary} gives \(B_d\ge d(d+1)C_{2d,d}\). By Theorem~\ref{thm:positive-lower-scale}, this yields \(B_d\ge d^{3/2}/2000\) for every \(d\ge1\). The balanced coefficient in that theorem sharpens the asymptotic lower bound to
+\[
+ \liminf_{d\to\infty}\frac{B_d}{d^{3/2}}
+ \ \ge\ \frac{3\sqrt3}{8\sqrt{2\log 2}}.
+\]
+The transfer at the sharper coefficient is given after Theorem~\ref{thm:positive-lower-scale}.
+
+\begin{conjecture}[Open]\label{conj:balanced}
+There is an absolute constant \(A\) such that \(B_d\le A d^{3/2}\) for every \(d\ge1\).
+\end{conjecture}
+Corollary~\ref{cor:multi-equivalence} gives the equivalent unrestricted asymptotic laws.

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.MultiEnd.gaussian_ridge_inverse_trace_hard_edge",
+    "VolumePaper.MultiEnd.gaussian_physical_minor_ridge_rate",
+    "VolumePaper.MultiEnd.orthogonal_haar_probability",
+    "VolumePaper.MultiEnd.orthogonal_haar_right"
+  ],
+  "roots_found": 4,
+  "checked_declarations": 58011,
+  "export_bytes": 405433897,
+  "export_sha256": "06dcb1526ee3bdc8f6e1fe20e8072aa17e334d8bda302b917efd95f7f6ac0bd7",
+  "gzip_sha256": "366b49bd26d5b4b9b8797edbe4f3137ce0c391c921a9abad505cfb4ef3baf64d",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 97.0,
+  "nat_extension": true,
+  "string_extension": true
+}

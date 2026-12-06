@@ -1,0 +1,369 @@
+import VolumePaper.FixedEndEffectiveAlgebraicity
+import VolumePaper.FixedEndEffectiveFinitePrefix
+import VolumePaper.FixedEndEffectiveFourNames
+import VolumePaper.FixedEndEffectiveRationalSearch
+
+import VolumePaper.FixedEndEffectiveAlgorithm
+import VolumePaper.FixedEndEffectiveAspect
+import VolumePaper.FixedEndEffectiveBoundedCuts
+import VolumePaper.FixedEndEffectiveCoefficients
+import VolumePaper.FixedEndEffectiveCuts
+import VolumePaper.FixedEndEffectiveDimension
+import VolumePaper.FixedEndEffectiveFlat
+import VolumePaper.FixedEndEffectiveInverseLower
+import VolumePaper.FixedEndEffectiveLowerOnset
+import VolumePaper.FixedEndEffectiveOnset
+import VolumePaper.FixedEndEffectiveOnsetPolynomial
+import VolumePaper.FixedEndEffectivePhysical
+import VolumePaper.FixedEndEffectivePhysicalBounds
+import VolumePaper.FixedEndEffectivePolynomials
+import VolumePaper.FixedEndEffectiveRanks
+import VolumePaper.FixedEndEffectiveTrialPolynomial
+import VolumePaper.FixedEndEffectiveDirect
+import VolumePaper.FixedEndEffectiveDirectLower
+import VolumePaper.FixedEndEffectiveFrame
+import VolumePaper.FixedEndEffectivePayoffs
+import VolumePaper.FixedEndEffectiveSearch
+import VolumePaper.FixedEndEffectiveThinning
+import VolumePaper.FixedEndInverseSortedProtection
+import VolumePaper.FixedEndInverseActiveAxes
+import VolumePaper.FixedEndInverseActiveEntries
+import VolumePaper.FixedEndInverseActiveOrbit
+import VolumePaper.FixedEndInverseActiveOrientation
+import VolumePaper.FixedEndInverseActiveProtection
+import VolumePaper.FixedEndInverseActiveSelection
+import VolumePaper.FixedEndInverseActiveSpectrum
+import VolumePaper.FixedEndInverseBinCounts
+import VolumePaper.FixedEndInverseBinTemplate
+import VolumePaper.FixedEndInverseCyclic
+import VolumePaper.FixedEndInverseNoiseBlock
+import VolumePaper.FixedEndInverseProtector
+import VolumePaper.FixedEndInverseWalshBounds
+import VolumePaper.FixedEndInverseWalshCube
+import VolumePaper.FixedEndInverseWalshDyadic
+import VolumePaper.FixedEndInverseWalshFrame
+import VolumePaper.FixedEndInverseWalshOrder
+import VolumePaper.FixedEndInverseWalshParameters
+import VolumePaper.FixedEndInverseWalshPrefix
+import VolumePaper.FixedEndInverseWalshSpace
+import VolumePaper.FixedEndInverseWalshSum
+import VolumePaper.FixedEndInverseWalshWeights
+import VolumePaper.FixedEndInverseAnchor
+import VolumePaper.FixedEndInverseClip
+import VolumePaper.FixedEndInverseDistinct
+import VolumePaper.FixedEndInverseGame
+import VolumePaper.FixedEndInverseRidge
+import VolumePaper.FixedEndInverseVirtualLower
+import VolumePaper.FixedEndInverseVirtualUpper
+import VolumePaper.FixedEndActualPacks
+import VolumePaper.FixedEndBandControls
+import VolumePaper.FixedEndBandMean
+import VolumePaper.FixedEndBandSplit
+import VolumePaper.FixedEndBands
+import VolumePaper.FixedEndBoundedLaws
+import VolumePaper.FixedEndChart
+import VolumePaper.FixedEndChartMinors
+import VolumePaper.FixedEndCompactLaw
+import VolumePaper.FixedEndDesignBound
+import VolumePaper.FixedEndDirectComparison
+import VolumePaper.FixedEndDirectInfimum
+import VolumePaper.FixedEndDirectLimit
+import VolumePaper.FixedEndDirectNormalization
+import VolumePaper.FixedEndDirectSymmetry
+import VolumePaper.FixedEndDirectTrial
+import VolumePaper.FixedEndDomain
+import VolumePaper.FixedEndDraws
+import VolumePaper.FixedEndDustOrder
+import VolumePaper.FixedEndEmbedding
+import VolumePaper.FixedEndEvent
+import VolumePaper.FixedEndFeasibleDesign
+import VolumePaper.FixedEndGame
+import VolumePaper.FixedEndGeometricLower
+import VolumePaper.FixedEndGeometricUpper
+import VolumePaper.FixedEndGroupedLimit
+import VolumePaper.FixedEndGroups
+import VolumePaper.FixedEndHomogeneity
+import VolumePaper.FixedEndLargeTail
+import VolumePaper.FixedEndLawLimit
+import VolumePaper.FixedEndNoise
+import VolumePaper.FixedEndOneSpike
+import VolumePaper.FixedEndPacking
+import VolumePaper.FixedEndPatternLimit
+import VolumePaper.FixedEndPatterns
+import VolumePaper.FixedEndPhysicalLaw
+import VolumePaper.FixedEndPhysicalUpper
+import VolumePaper.FixedEndPileCovariance
+import VolumePaper.FixedEndPileFloor
+import VolumePaper.FixedEndPileOrbit
+import VolumePaper.FixedEndPileSelection
+import VolumePaper.FixedEndPlanarGame
+import VolumePaper.FixedEndPlanarOpt
+import VolumePaper.FixedEndPlanarRounding
+import VolumePaper.FixedEndPlanarUpper
+import VolumePaper.FixedEndPosterior
+import VolumePaper.FixedEndProtectiveOrbit
+import VolumePaper.FixedEndPureDecoder
+import VolumePaper.FixedEndPurePadding
+import VolumePaper.FixedEndPureTransfer
+import VolumePaper.FixedEndRealGame
+import VolumePaper.FixedEndSelectedDesign
+import VolumePaper.FixedEndSignalBound
+import VolumePaper.FixedEndSignalTransfer
+import VolumePaper.FixedEndSmallTail
+import VolumePaper.FixedEndSortedPiles
+import VolumePaper.FixedEndSpectralRows
+import VolumePaper.FixedEndSupportGames
+import VolumePaper.FixedEndThinning
+import VolumePaper.FixedEndTransfer
+import VolumePaper.FixedEndTrialScale
+import VolumePaper.FixedEndTrialSeries
+import VolumePaper.FixedEndTuples
+import VolumePaper.FixedEndUniformDesign
+import VolumePaper.FixedEndWordLimit
+
+#print axioms VolumePaper.FixedEnd.actual_head_posterior
+#print axioms VolumePaper.FixedEnd.affordable_direct_band
+#print axioms VolumePaper.FixedEnd.attenuated_posterior_cost
+#print axioms VolumePaper.FixedEnd.band_deletion_physical_mean
+#print axioms VolumePaper.FixedEnd.bounded_isotropic_laws
+#print axioms VolumePaper.FixedEnd.bounded_rank_direct_comparison
+#print axioms VolumePaper.FixedEnd.box_moment_rounding
+#print axioms VolumePaper.FixedEnd.chart_coefficient_continuous
+#print axioms VolumePaper.FixedEnd.chart_coefficient_physical
+#print axioms VolumePaper.FixedEnd.chart_denominators
+#print axioms VolumePaper.FixedEnd.chart_mean_extension
+#print axioms VolumePaper.FixedEnd.chart_principal_continuous
+#print axioms VolumePaper.FixedEnd.chart_principal_physical
+#print axioms VolumePaper.FixedEnd.chart_principal_positive
+#print axioms VolumePaper.FixedEnd.clipped_coordinate
+#print axioms VolumePaper.FixedEnd.compact_isotropic_anchor
+#print axioms VolumePaper.FixedEnd.compact_observable_sublaw
+#print axioms VolumePaper.FixedEnd.cumulative_quota_cuts
+#print axioms VolumePaper.FixedEnd.cut_axis_equivalence
+#print axioms VolumePaper.FixedEnd.det_planar_affine
+#print axioms VolumePaper.FixedEnd.det_planar_rank_one
+#print axioms VolumePaper.FixedEnd.directInfimum_bounds
+#print axioms VolumePaper.FixedEnd.directInfimum_le_trial
+#print axioms VolumePaper.FixedEnd.directInfimum_mono
+#print axioms VolumePaper.FixedEnd.directTrial_reindex
+#print axioms VolumePaper.FixedEnd.direct_band_controls
+#print axioms VolumePaper.FixedEnd.direct_positive_flat_trial
+#print axioms VolumePaper.FixedEnd.direct_reindex
+#print axioms VolumePaper.FixedEnd.direct_support_game
+#print axioms VolumePaper.FixedEnd.direct_trial_scale
+#print axioms VolumePaper.FixedEnd.dust_dominates_physical_mean
+#print axioms VolumePaper.FixedEnd.extended_design_finite
+#print axioms VolumePaper.FixedEnd.extended_design_lower_witness
+#print axioms VolumePaper.FixedEnd.extended_design_nonneg
+#print axioms VolumePaper.FixedEnd.extended_design_real_of_bound
+#print axioms VolumePaper.FixedEnd.extended_design_word
+#print axioms VolumePaper.FixedEnd.feasible_kernel_word
+#print axioms VolumePaper.FixedEnd.finite_band_mean
+#print axioms VolumePaper.FixedEnd.finite_pattern_lower
+#print axioms VolumePaper.FixedEnd.finite_signal_transfer
+#print axioms VolumePaper.FixedEnd.finite_spike_geometric_lower
+#print axioms VolumePaper.FixedEnd.finite_spike_geometric_upper
+#print axioms VolumePaper.FixedEnd.finite_spike_transfer
+#print axioms VolumePaper.FixedEnd.finite_spike_transfer_ordered
+#print axioms VolumePaper.FixedEnd.grouped_law_geometric_lower
+#print axioms VolumePaper.FixedEnd.headProduct_order
+#print axioms VolumePaper.FixedEnd.independent_pair_expectation
+#print axioms VolumePaper.FixedEnd.integer_mass_thinning
+#print axioms VolumePaper.FixedEnd.inverse_support_game
+#print axioms VolumePaper.FixedEnd.large_tail_trial
+#print axioms VolumePaper.FixedEnd.law_signal_parseval
+#print axioms VolumePaper.FixedEnd.limiting_quiet_design_word
+#print axioms VolumePaper.FixedEnd.mass_after_initial
+#print axioms VolumePaper.FixedEnd.mem_initial_heads
+#print axioms VolumePaper.FixedEnd.normalized_noise_ceiling
+#print axioms VolumePaper.FixedEnd.normalized_noise_second_moment
+#print axioms VolumePaper.FixedEnd.normalized_physical_upper
+#print axioms VolumePaper.FixedEnd.normalized_row_law
+#print axioms VolumePaper.FixedEnd.normalized_row_precision
+#print axioms VolumePaper.FixedEnd.normalized_sorted_direct
+#print axioms VolumePaper.FixedEnd.one_spike_transfer
+#print axioms VolumePaper.FixedEnd.optimal_planar_covariance
+#print axioms VolumePaper.FixedEnd.orbit_of_group_matrices
+#print axioms VolumePaper.FixedEnd.orient_protective_groups
+#print axioms VolumePaper.FixedEnd.pack_initial_spectrum
+#print axioms VolumePaper.FixedEnd.pack_initial_spectrum_refined
+#print axioms VolumePaper.FixedEnd.padded_law_orientation
+#print axioms VolumePaper.FixedEnd.physical_band_split
+#print axioms VolumePaper.FixedEnd.physical_diagonal_residual
+#print axioms VolumePaper.FixedEnd.physical_embedded_group_lower
+#print axioms VolumePaper.FixedEnd.physical_good_event
+#print axioms VolumePaper.FixedEnd.physical_group_lower
+#print axioms VolumePaper.FixedEnd.physical_head_tail_split
+#print axioms VolumePaper.FixedEnd.physical_isotropic_anchor
+#print axioms VolumePaper.FixedEnd.physical_list_mean
+#print axioms VolumePaper.FixedEnd.physical_maximin_scale
+#print axioms VolumePaper.FixedEnd.physical_pile_covariance_floor
+#print axioms VolumePaper.FixedEnd.physical_posterior_bound
+#print axioms VolumePaper.FixedEnd.physical_protective_orbit
+#print axioms VolumePaper.FixedEnd.physical_protective_orbit_sharp
+#print axioms VolumePaper.FixedEnd.physical_pure_decoder_bound
+#print axioms VolumePaper.FixedEnd.physical_quiet_word
+#print axioms VolumePaper.FixedEnd.physical_residual_scale
+#print axioms VolumePaper.FixedEnd.physical_selected_pile_floor
+#print axioms VolumePaper.FixedEnd.physical_spike_upper
+#print axioms VolumePaper.FixedEnd.pile_information_weight
+#print axioms VolumePaper.FixedEnd.pile_pattern_limit
+#print axioms VolumePaper.FixedEnd.planarMoment_pos
+#print axioms VolumePaper.FixedEnd.planar_design_exact
+#print axioms VolumePaper.FixedEnd.planar_design_lower
+#print axioms VolumePaper.FixedEnd.planar_inverse_score
+#print axioms VolumePaper.FixedEnd.planar_rounding_determinant
+#print axioms VolumePaper.FixedEnd.planar_rounding_select
+#print axioms VolumePaper.FixedEnd.planar_three_words_upper
+#print axioms VolumePaper.FixedEnd.planar_two_design_exact
+#print axioms VolumePaper.FixedEnd.posterior_minimum
+#print axioms VolumePaper.FixedEnd.protected_repeated_posterior
+#print axioms VolumePaper.FixedEnd.protective_group_blocks
+#print axioms VolumePaper.FixedEnd.psd_pile_sum
+#print axioms VolumePaper.FixedEnd.realize_word_counts
+#print axioms VolumePaper.FixedEnd.rectangle_probability
+#print axioms VolumePaper.FixedEnd.repeated_physical_spike_upper
+#print axioms VolumePaper.FixedEnd.retained_mean_le_trial
+#print axioms VolumePaper.FixedEnd.scalar_design_exact
+#print axioms VolumePaper.FixedEnd.scaled_design_word
+#print axioms VolumePaper.FixedEnd.select_word_in_event
+#print axioms VolumePaper.FixedEnd.selected_pile_information
+#print axioms VolumePaper.FixedEnd.selected_pile_sum_floor
+#print axioms VolumePaper.FixedEnd.selected_pile_word
+#print axioms VolumePaper.FixedEnd.signal_pile_precision
+#print axioms VolumePaper.FixedEnd.signal_trace_scale
+#print axioms VolumePaper.FixedEnd.singular_information_diverges
+#print axioms VolumePaper.FixedEnd.small_tail_trial
+#print axioms VolumePaper.FixedEnd.sorted_contrast_piles
+#print axioms VolumePaper.FixedEnd.sorted_tail_le_mean
+#print axioms VolumePaper.FixedEnd.split_mass_after
+#print axioms VolumePaper.FixedEnd.sum_beyond_initial
+#print axioms VolumePaper.FixedEnd.support_dimension
+#print axioms VolumePaper.FixedEnd.support_rectangle_mass
+#print axioms VolumePaper.FixedEnd.tail_dimension_grows
+#print axioms VolumePaper.FixedEnd.thin_frame_rows
+#print axioms VolumePaper.FixedEnd.thin_isotropic_law
+#print axioms VolumePaper.FixedEnd.trial_coefficient_at_zero
+#print axioms VolumePaper.FixedEnd.trial_coefficient_continuous
+#print axioms VolumePaper.FixedEnd.trial_coefficient_positive
+#print axioms VolumePaper.FixedEnd.trial_coefficient_reciprocal
+#print axioms VolumePaper.FixedEnd.trial_coefficient_scale
+#print axioms VolumePaper.FixedEnd.trial_coefficient_unit
+#print axioms VolumePaper.FixedEnd.trial_head_product
+#print axioms VolumePaper.FixedEnd.uniform_physical_head_decoder
+#print axioms VolumePaper.FixedEnd.uniform_pure_head_transfer
+#print axioms VolumePaper.FixedEnd.uniform_regularized_frame_words
+#print axioms VolumePaper.FixedEnd.unrestricted_direct_limit
+#print axioms VolumePaper.FixedEnd.unrestricted_direct_lower
+#print axioms VolumePaper.FixedEnd.unrestricted_direct_trial_values
+#print axioms VolumePaper.FixedEnd.unrestricted_direct_upper
+#print axioms VolumePaper.FixedEnd.word_count_gram
+#print axioms VolumePaper.FixedEnd.zero_rank_design
+#print axioms VolumePaper.FixedEnd.zero_rank_trial
+#print axioms VolumePaper.FixedEnd.clipped_inverse_words
+#print axioms VolumePaper.FixedEnd.inverse_distinct_filling
+#print axioms VolumePaper.FixedEnd.inverse_game_real
+#print axioms VolumePaper.FixedEnd.inverse_game_word
+#print axioms VolumePaper.FixedEnd.inverse_rectangular_ridge
+#print axioms VolumePaper.FixedEnd.inverse_ridge_continuous
+#print axioms VolumePaper.FixedEnd.inverse_ridge_word
+#print axioms VolumePaper.FixedEnd.inverse_virtual_lower
+#print axioms VolumePaper.FixedEnd.inverse_virtual_uniform_upper
+#print axioms VolumePaper.FixedEnd.inverse_virtual_upper
+#print axioms VolumePaper.FixedEnd.limiting_continuous_word
+#print axioms VolumePaper.FixedEnd.block_prefix_sum
+#print axioms VolumePaper.FixedEnd.bounded_character_prefix
+#print axioms VolumePaper.FixedEnd.character_prefix_reindex
+#print axioms VolumePaper.FixedEnd.dyadic_character_prefix
+#print axioms VolumePaper.FixedEnd.dyadic_inverse_noise_block
+#print axioms VolumePaper.FixedEnd.field_block_discrepancy
+#print axioms VolumePaper.FixedEnd.field_character_order
+#print axioms VolumePaper.FixedEnd.field_discrepancy_parameters
+#print axioms VolumePaper.FixedEnd.finite_weighted_character_bound
+#print axioms VolumePaper.FixedEnd.inverse_active_axes
+#print axioms VolumePaper.FixedEnd.inverse_active_entries
+#print axioms VolumePaper.FixedEnd.inverse_active_orbit_of_contrasts
+#print axioms VolumePaper.FixedEnd.inverse_active_orientation
+#print axioms VolumePaper.FixedEnd.inverse_active_selected_cost
+#print axioms VolumePaper.FixedEnd.inverse_active_sorted_axes
+#print axioms VolumePaper.FixedEnd.inverse_active_uniform_protection
+#print axioms VolumePaper.FixedEnd.inverse_coarse_entry_bound
+#print axioms VolumePaper.FixedEnd.inverse_cyclic_contrast_loads
+#print axioms VolumePaper.FixedEnd.inverse_dyadic_protector
+#print axioms VolumePaper.FixedEnd.inverse_positive_bin_counts
+#print axioms VolumePaper.FixedEnd.inverse_segment_mass
+#print axioms VolumePaper.FixedEnd.inverse_template_on_bins
+#print axioms VolumePaper.FixedEnd.inverse_weighted_prefix_lower
+#print axioms VolumePaper.FixedEnd.inverse_word_attenuation_lower
+#print axioms VolumePaper.FixedEnd.join_cube_prefix
+#print axioms VolumePaper.FixedEnd.sign_character_sum
+#print axioms VolumePaper.FixedEnd.walsh_cross_add
+#print axioms VolumePaper.FixedEnd.walsh_frame
+#print axioms VolumePaper.FixedEnd.walsh_sign_add
+#print axioms VolumePaper.FixedEnd.walsh_sign_comm
+#print axioms VolumePaper.FixedEnd.walsh_sign_separates
+#print axioms VolumePaper.FixedEnd.walsh_sign_sq
+#print axioms VolumePaper.FixedEnd.inverse_sorted_active_protection
+#print axioms VolumePaper.FixedEnd.direct_positive_game_real
+#print axioms VolumePaper.FixedEnd.direct_ridge_bounds
+#print axioms VolumePaper.FixedEnd.direct_ridge_continuous
+#print axioms VolumePaper.FixedEnd.direct_thinned_word
+#print axioms VolumePaper.FixedEnd.direct_virtual_lower
+#print axioms VolumePaper.FixedEnd.direct_virtual_uniform_upper
+#print axioms VolumePaper.FixedEnd.direct_virtual_upper
+#print axioms VolumePaper.FixedEnd.finite_virtual_limits
+#print axioms VolumePaper.FixedEnd.finite_virtual_search
+#print axioms VolumePaper.FixedEnd.finite_virtual_thinning
+#print axioms VolumePaper.FixedEnd.inverse_thinned_word
+#print axioms VolumePaper.FixedEnd.thin_virtual_frame
+#print axioms VolumePaper.FixedEnd.all_dimension_prefix_bound
+#print axioms VolumePaper.FixedEnd.bounded_infimum_polynomial_cuts
+#print axioms VolumePaper.FixedEnd.bounded_physical_test_eventually
+#print axioms VolumePaper.FixedEnd.bounded_physical_test_sound
+#print axioms VolumePaper.FixedEnd.dimension_from_decision_spec
+#print axioms VolumePaper.FixedEnd.direct_polynomial_trial_iff
+#print axioms VolumePaper.FixedEnd.direct_score_polynomial_iff
+#print axioms VolumePaper.FixedEnd.effective_all_dimension_infima
+#print axioms VolumePaper.FixedEnd.effective_depth_eq
+#print axioms VolumePaper.FixedEnd.effective_dimension_test
+#print axioms VolumePaper.FixedEnd.effective_direct_flat_value
+#print axioms VolumePaper.FixedEnd.effective_direct_flat_word
+#print axioms VolumePaper.FixedEnd.effective_direct_physical_bound
+#print axioms VolumePaper.FixedEnd.effective_flat_coefficient
+#print axioms VolumePaper.FixedEnd.effective_inverse_flat_value
+#print axioms VolumePaper.FixedEnd.effective_inverse_lower
+#print axioms VolumePaper.FixedEnd.effective_inverse_physical_bound
+#print axioms VolumePaper.FixedEnd.effective_inverse_ranks_eq
+#print axioms VolumePaper.FixedEnd.effective_noise_den_eq
+#print axioms VolumePaper.FixedEnd.effective_physical_lower_cutoffs
+#print axioms VolumePaper.FixedEnd.effective_tail_den_eq
+#print axioms VolumePaper.FixedEnd.finite_game_polynomial_cuts
+#print axioms VolumePaper.FixedEnd.finite_value_word
+#print axioms VolumePaper.FixedEnd.first_accepted_dimension_spec
+#print axioms VolumePaper.FixedEnd.flat_coefficient_error_formula
+#print axioms VolumePaper.FixedEnd.frame_polynomial_iff
+#print axioms VolumePaper.FixedEnd.inverse_dyadic_aspect_at
+#print axioms VolumePaper.FixedEnd.inverse_polynomial_trial_iff
+#print axioms VolumePaper.FixedEnd.inverse_score_polynomial_iff
+#print axioms VolumePaper.FixedEnd.isotropic_polynomial_iff
+#print axioms VolumePaper.FixedEnd.normalized_frame_exists
+#print axioms VolumePaper.FixedEnd.normalized_unit_coefficient_eq
+#print axioms VolumePaper.FixedEnd.ordinary_game_polynomial_cuts
+#print axioms VolumePaper.FixedEnd.physical_onset_test_eventually
+#print axioms VolumePaper.FixedEnd.physical_onset_test_sound
+#print axioms VolumePaper.FixedEnd.polynomial_physical_test_iff
+#print axioms VolumePaper.FixedEnd.unit_coefficient_polynomial
+#print axioms VolumePaper.FixedEnd.unit_polynomial_trial_formulas
+#print axioms VolumePaper.FixedEnd.effective_unrestricted_limit_brackets
+#print axioms VolumePaper.FixedEnd.IntPolynomialSign.algebraic_of_upper_cut
+#print axioms VolumePaper.FixedEnd.bounded_infima_algebraic_of_eliminated_cuts
+#print axioms VolumePaper.FixedEnd.finite_physical_algebraic_of_eliminated_cut
+#print axioms VolumePaper.FixedEnd.finite_physical_lower_bound
+#print axioms VolumePaper.FixedEnd.finite_physical_polynomial_cuts
+#print axioms VolumePaper.FixedEnd.finite_physical_superlevel_iff
+#print axioms VolumePaper.FixedEnd.finite_prefix_cut
+#print axioms VolumePaper.FixedEnd.fixed_count_names_spec
+#print axioms VolumePaper.FixedEnd.grid_contains_target
+#print axioms VolumePaper.FixedEnd.physical_score_polynomial_iff
+#print axioms VolumePaper.FixedEnd.prefix_cut_decision_spec
+#print axioms VolumePaper.FixedEnd.rational_from_cuts_spec

@@ -1,0 +1,88 @@
+\section{Fixed selection and omission counts on the matched family}\label{sec:fixed}
+
+At fixed count \(d\), the two sides of the projector family have different
+normalizations. The dimension of the small block also sets the contrast
+scale at which the worst ratio can be approached.
+
+\begin{corollary}\label{cor:fixed-matched}
+Fix \(d\ge2\), let \(n\to\infty\), and use \(k\) equal high eigenvalues
+and \(n-k\) equal low eigenvalues with contrast \(1+1/t\), \(t>0\).
+Write \(\rho^{\rm om}_n(t)\) for \(k=n-d\) and
+\(\rho^{\rm sel}_n(t)\) for \(k=d\). Then
+\[
+ \lim_{n\to\infty}\inf_{t>0}\rho^{\rm om}_n(t)=\frac{\beta_d}{d},
+ \qquad
+ \lim_{n\to\infty}\inf_{t>0}\rho^{\rm sel}_n(t)=
+                   \frac{1+\beta_d}{1+d}.
+\]
+For either choice, a sequence \(t_n>0\) attains its corresponding
+limiting value if and only if \(nt_n\to0\). For \(d=2\) the two
+limits are \(2/3\) and \(7/9\), respectively.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:design-round} implies \(B_{n,d}/n\to\beta_d\).
+For \(q=n-d\ge d\), the complementary block identity in
+Theorem~\ref{thm:frame} gives \(B_{n,q}=q-d+B_{n,d}\), by taking
+the zero-ridge limit of the optimized traces. Apply
+Proposition~\ref{prop:matched-ray} to the two ranks and pass to the
+limit in \(n\). Moreover \(\beta_d>0\), as the law uniform on the
+scaled coordinate vectors \(\sqrt d\,e_i\) shows. Theorem~\ref{thm:det4}
+at fixed \(d\) gives \(\beta_d\le(d+2)/3<d\), since its parameter
+\(s=d\) for large \(n\).
+
+Let \(H_n(t)\) and \(Y_n(t)\) denote the optimized cost and mean for
+omitting \(d\). For any independent \(J\), the eigenvalues \(x_i\) of
+the unregularized block inverse give
+\(\sum_i x_i/(1+t x_i)\ge(\sum_i x_i)/(1+t\sum_i x_i)\).
+A singular block costs at least \(1/t\). Consequently
+\[
+  \frac{B_{n,d}}{1+tB_{n,d}}\le H_n(t)\le B_{n,d}.
+\]
+The scaled polynomial \(Z_n(u/n)\) from \eqref{eq:frame-z} converges,
+with all its derivatives in \(u\) on compact intervals, to
+\(\sum_{j=0}^d\binom dj u^j/j!\). If \(nt_n\to0\), this yields
+\(Y_n(t_n)/n\to d\), while the last display gives
+\(H_n(t_n)/n\to\beta_d\). The selection side adds
+\((n-2d)/(1+t_n)\) to both costs.
+
+To prove necessity, pass to any subsequence where \(nt_n\to u>0\),
+allowing \(u=+\infty\). If \(u=+\infty\), choose the orientation with
+the diagonal of \(Q\) constant \(d/n\), by Schur--Horn. On every
+\(d\)-block the arithmetic--harmonic mean gives
+\(R\ge d/(t_n+d/n)\), whereas \(Y_n\le d/t_n\). The ratio therefore
+tends to one, and adding the nonnegative complementary shift preserves
+this conclusion.
+
+Now suppose \(0<u<\infty\). Choose frames with
+\(w_n=b(U_n)/[d(n-d+1)]\to\beta_d/d\).
+For any one of their \(d\)-blocks let
+\(g(z)=R(z/n)/n,\ h_n(z)=Y_n(z/n)/n,\ v=g-w_n h_n\).
+The differential inequality in the proof of
+Proposition~\ref{prop:matched-ray} rescales to
+\[
+ v'+\left[g+w_n h_n+
+     \frac{1+(n-2d+2)z/n}{z(1+z/n)}\right]v
+ \ge w_n(1-w_n)h_n^2.
+\]
+We already have \(v\ge0\). On \([u/2,2u]\) the bracket is uniformly
+bounded above, since \(g,h_n\le d/z\). The right side is uniformly
+bounded below by a positive number, by polynomial convergence and
+\(0<\beta_d/d<1\). Integration from \(u/2\) up to \(nt_n\) gives
+\(v(nt_n)\ge c>0\) for large \(n\), uniformly over the blocks.
+Thus the omission ratio stays strictly above its endpoint.
+For selections, put \(h=\lim h_n(nt_n)>0\), which exists by polynomial
+convergence. Also \(h\le d\), because \(Y_n(t)\le Y_n(0)=d(n-d+1)\).
+Indeed \(Z_n(t)=e_d(tI_n+Q)\) is proportional to the
+\((n-d)\)-th derivative of \(t^{\,n-d}(1+t)^d\).
+Its zeros are all real and nonpositive, so its logarithmic derivative
+is decreasing. After the shift, the lower
+limit of the selection ratio is at least
+\[
+ \frac{1+(\beta_d/d)h+c}{1+h}>
+ \frac{1+(\beta_d/d)d}{1+d}.
+\]
+This rules out all positive accumulation points of \(nt_n\).
+Finally, Theorem~\ref{thm:pairs} on dimensions divisible by three
+gives \(B_{n,2}=4n/3\) by taking \(t\downarrow0\). Thus
+\(\beta_2=4/3\).
+\end{proof}

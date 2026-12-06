@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.FixedEnd.unrestricted_limits",
+    "VolumePaper.FixedEnd.unrestricted_direct_limit",
+    "VolumePaper.FixedEnd.unrestricted_inverse_limit",
+    "VolumePaper.FixedEnd.unrestricted_direct_lower",
+    "VolumePaper.FixedEnd.unrestricted_inverse_lower",
+    "VolumePaper.FixedEnd.direct_trial_set_unit_dust",
+    "VolumePaper.FixedEnd.inverse_trial_set_unit_dust",
+    "VolumePaper.FixedEnd.direct_support_game",
+    "VolumePaper.FixedEnd.inverse_support_game",
+    "VolumePaper.FixedEnd.direct_positive_flat_trial_original",
+    "VolumePaper.FixedEnd.inverse_positive_flat_trial",
+    "VolumePaper.FixedEnd.zero_rank_design",
+    "VolumePaper.FixedEnd.zero_rank_inverse_game"
+  ],
+  "roots_found": 13,
+  "checked_declarations": 52764,
+  "export_bytes": 368447323,
+  "export_sha256": "5a074228a86ff295aea301b28fb05bc9c378667ac0e89875959e0d67ea524df2",
+  "gzip_sha256": "55bdc345682d3a9ff9af2db3ff887a75f1f6d1b2ca8d5e57f359f7e17e5aa21a",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 59.51499999999942,
+  "nat_extension": true,
+  "string_extension": true
+}

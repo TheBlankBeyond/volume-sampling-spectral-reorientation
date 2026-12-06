@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.CSSEnd.refined_css_with_sharp_coefficient",
+    "VolumePaper.CSSEnd.refined_css_projection_bound",
+    "VolumePaper.CSSEnd.css_uniform_coefficient_sharp"
+  ],
+  "roots_found": 3,
+  "checked_declarations": 42315,
+  "export_bytes": 279493351,
+  "export_sha256": "6bcbd3eb3c18095bd511c045ee5f7d436b5aa10f7fbc23a11ccbc3477c45d523",
+  "gzip_sha256": "4805e273230a099790af48e815e480da153a1b2350c45cdc263674f2f2d79e0a",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 36.8279999999977,
+  "nat_extension": true,
+  "string_extension": true
+}

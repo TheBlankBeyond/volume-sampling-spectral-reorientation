@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.ExpansionFixed.weight_increment",
+    "VolumePaper.ExpansionFixed.split_weight",
+    "VolumePaper.ExpansionFixed.trace_inverse_tangent",
+    "VolumePaper.ExpansionFixed.repeated_inverse_square_sign",
+    "VolumePaper.ExpansionMultilevel.balanced_iff_design",
+    "VolumePaper.ExpansionMultilevel.unrestricted_upper_both_sides",
+    "VolumePaper.ExpansionMultilevel.design_growth_implies_unrestricted",
+    "VolumePaper.ExpansionMultilevel.normalized_exclusion_sum",
+    "VolumePaper.ExpansionPairs.direct_pair_ratio_upper",
+    "VolumePaper.ExpansionPairs.inverse_three_atom_cover",
+    "VolumePaper.ExpansionPairs.inverse_pair_mean",
+    "VolumePaper.ExpansionPairs.inverse_pair_elementary_orientations",
+    "VolumePaper.ExpansionSpectralMean.series_moment",
+    "VolumePaper.ExpansionSpectralMean.relative_series_error",
+    "VolumePaper.ExpansionSpectralMean.correction_zero",
+    "VolumePaper.ExpansionCollision.normalized_esp_collision",
+    "VolumePaper.ExpansionSpectralMean.head_tail_series_error",
+    "VolumePaper.ExpansionSpectralMean.series_moment_bracket",
+    "VolumePaper.ExpansionSpectralMean.correction_atTop",
+    "VolumePaper.ExpansionSpectralMean.finite_spectral_error",
+    "VolumePaper.ExpansionSpectralMean.physical_spectral_error",
+    "VolumePaper.ExpansionSpectralMean.physical_volume_mean_limit",
+    "VolumePaper.ExpansionSpectralMean.physical_separated_head_mean"
+  ],
+  "roots_found": 23,
+  "checked_declarations": 38404,
+  "export_bytes": 242294246,
+  "export_sha256": "e52d65ec8e632c317ff5b0e6e6c9b802d32b51f6cdb1e21bff0a6aaaa96aafc5",
+  "gzip_sha256": "6f485c7d51487cf47402d793cda3dcab1867e3349fb847ee6a2af1fee90157ca",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 20.213104899999962,
+  "nat_extension": true,
+  "string_extension": true
+}

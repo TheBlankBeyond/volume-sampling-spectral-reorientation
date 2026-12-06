@@ -1,0 +1,639 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1.13in]{geometry}
+\usepackage[hidelinks,pdfauthor={The Blank Beyond},pdfcreator={LaTeX}]{hyperref}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diagblock}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\erfc}{erfc}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{3em}
+\title{Supplementary proofs for volume sampling under spectral reorientation}
+\author{The Blank Beyond}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\part{Pair comparisons}
+Write \(m=n-2\), normalize the direct tail mass to one, and put \(b=\lambda_2\), \(A=\lambda_3\), and \(h=b/\lambda_1\). Part I supplies the finite-spectrum inputs to the proof of Theorems 5.2 and 5.4 and Corollary 5.6 of the article. The analytic treatment of the limiting and eventual families is in the article. The finite calculations below are used only to furnish orientations for the compact spectral domains.
+\section{The certificate argument}
+For each closed root box intersected with the ordered spectral domain, a split replaces a coordinate interval by two closed intervals with common endpoint. Their union is the original interval. A clipped region is retained only after an implication from the domain inequalities to the clipped bounds. A leaf either has incompatible domain inequalities or furnishes a protecting orientation. Consequently acceptance of all leaves implies the physical statement at every point of the root box by induction on the tree. Adjacent root slabs share endpoints. Integer endpoints and products are exact, with quotients enclosed by outward rounding. A determinant factor is canceled in the six-row test only when positivity on the admissible spectral domain allows division. The raw frame witness and the signed comparisons are supplied in the formal source. The relevant certificate entry points are listed in \textnormal{PROOF\_MAP.md}.
+
+The algebraic crux for the six-row test is that, with \(p_{rs}\) the square of the selected two-row wedge in columns \(r,s\),
+\[
+ R_I=\frac{\sum_{r<s}p_{rs}\lambda_r\lambda_s\sum_{\ell\ne r,s}\lambda_\ell}
+ {\sum_{r<s}p_{rs}\lambda_r\lambda_s}.
+\]
+The denominator is positive on the positive-spectrum domain by the rank of the two orthogonal rows and Cauchy--Binet. A common spectral factor may vanish at a bounding corner without vanishing at an admissible spectrum. Cancel it before evaluating that corner. Each row-pair lower bound is compared against an upper enclosure of the volume mean. Taking the minimum is valid because all row pairs of the \emph{same} orientation are tested. The rounded-count certificate keeps the true tail count in the mean and applies the integer floor at the padded count; padding supplies no extra spectral mass.
+\input{pair-analytic-merits}
+\input{pair-certificate-details}
+\input{five-frame-certificate}
+\subsection*{Assembly on the original positive spectrum}
+For \(n=5\) the compact tree and the large-head estimate give strictness after sorting and dividing the spectrum by its tail mass; both transformations preserve the ratio. The planar matched limit supplies the reverse inequality for the infimum. For \(n=6\) the ten certificate slabs cover the bounded head regime up to \(42\). The six-row assembly invokes the five-row strict comparison in the thin-last branch. For \(3\le m\le21\), the rounded count \(M=1+3\lceil(m-1)/3\rceil\) is handled by the five- and six-coordinate cases or the padded roots at \(7,10,13,16,19,22\). The padded head interval starts at \(1/10\); the head caps are \(42\) at \(7\), \(21\) at \(10,13,16,19\), and \(54\) at \(22\). The small-head analytic estimate handles the part below \(1/10\). The unbounded head estimate handles the complement of the relevant compact domain. For \(m\ge22\), use the onset certificate and the unbounded estimates in the article. None of these steps restricts the spectrum to the two-level family. That family is used only for the opposing bound at the boundary.
+
+\section{Rounded counts and exact direct residuals}
+\subsection*{Dimensional information in the endpoint and the volume mean}
+
+Normalize the tail sum to one, write $A,B,F$ for its three largest coordinates, and $h=b/\lambda_1$. In the Perron construction of the grouped construction of Section 5 of the article the common extra trace $\eta$ is at least $3c_n-1$. Indeed the common-axis construction of Section 5 of the article exhibits a core with every extra interpolation trace at least $1+n/(3m)=3c_n-1$; Collatz–Wielandt bounds the Perron root below by the minimum row ratio at this vector. This is solely a statement about the extra interpolation trace. The finite correction still has to be deducted.
+
+To bound the DPP mean from above on each box, freeze upper $b$ and lower $h$ (maximizing the two leading eigenvalues). Given the lower bounds $l_1,l_2$ on $A,B$, use $x=\max(l_1,l_2,1/m)$ and $j=\max(l_2,(1-x)/(m-1))$. A tail with first two entries $x,j$ and remaining entries all equal to $(1-x-j)/(m-2)$ is majorized by every admissible sorted tail in the box. The first prefix sum of an admissible tail exceeds $x$. Its first two entries sum to at least both $x+l_2$ and $x+(1-x)/(m-1)$, using the sorted order and the increasing affine map $x\mapsto x+(1-x)/(m-1)$. For longer prefixes, interpolate between the first two and the total by concavity of the cumulative sorted sum. If a third lower bound $l_3$ is specified, use $x=\max(l_1,l_2,l_3,1/m)$, $j=\max(l_2,l_3,(1-x)/(m-1))$, $z=\max(l_3,(1-x-j)/(m-2))$, and distribute $1-x-j-z$ uniformly over the $m-3$ other entries. The same prefix proof applies. Schur concavity of $e_3/e_2$ and of $e_2$ yields both the absolute mean cap and a valid cap on $u=e_2(\lambda_{3:n})$ in the relative comparison. The lower estimate on $u=(1-\sum\lambda_i^2)/2$ uses the upper bound $F$ on all entries following $B$. The proof and scalar comparisons extend to zero entries by continuity wherever their denominators are positive.
+
+The cyclic groups contain exactly $p$ tail weights each after excluding $A$. Let their sums be $T_1\ge T_2\ge T_3$. Since $T_i\le pB$, their common lower bound includes $1-A-2pB$. With $F$ available, every pair of groups contains at most one $B$, and its other $2p-1$ entries are at most $F$. This gives the further floor $1-A-B-(2p-1)F$. The cyclic differences satisfy $T_1-T_3\le B$ and $T_2-T_3\le F$ by telescoping. Thus every $T_i\ge(1-A-B-F)/3$. These inequalities strengthen both the product bound for the cubic Perron equation and the minimum eigenvalue bound for each two-dimensional correction matrix. They are exact at the flat tail when combined with the fixed bin counts. For all comparisons we retain the absolute DPP mean whenever that is stronger than the previous suffix Newton comparison.
+
+\subsection*{Fixed three-dimensional cores}
+
+An additional interval test covers spectra for which a single weak head axis chosen from the three angular gaps gives a poor scalar bound. Use a fixed nonzero integer vector $v$ with positive entries, an integer vector $w$ perpendicular to it, and $q=v\times w$. Normalize these as columns of the orthogonal matrix $(w,q,v)$, assigning the corresponding eigenvalues $\lambda_1,b,A$. Within each of the three groups use the same Schur–Horn diagonal balancing as in the common-axis construction of Section 5 of the article. For a pair meeting different groups $i,j$, let $X$ be the two-row submatrix of the first two normalized columns. It is invertible since the omitted component of $v$ is nonzero. If $u$ denotes the vector of entries $i,j$ of the normalized third column, then
+\[C=X^{-1}(Auu^T+\operatorname{diag}(T_i,T_j))X^{-T}.\]
+For $\Lambda=\operatorname{diag}(\lambda_1,b)$ and any $\alpha\ge A$ the exact correction estimate gives
+\[R\ \ge\ 1+\operatorname{tr}C-\operatorname{tr}\big((\Lambda+C)^{-1}(C^2+\alpha C)\big).\]
+The right side increases with $\Lambda$ for fixed $C$. It also equals
+\[1+\operatorname{tr}\big((\Lambda-\alpha I)-\Lambda(\Lambda-\alpha I)(\Lambda+C)^{-1}\big).\]
+Consequently it increases in $C$ provided $\Lambda\succeq\alpha I$, because $\Lambda(\Lambda-\alpha I)$ is positive semidefinite. First lower the heads to their box corners $b_{\min}/h_{\max},b_{\min}$. Use $\alpha=A_{\max}$ and require $b_{\min}\ge A_{\max}$. Then lower $C$ by replacing $A,T_i,T_j$ by lower bounds. These steps preserve the inequalities even when eigenvectors of the head and correction matrices differ.
+
+For the individual $T_i$ use all common floors just proved. Also put $r=1-A-B-F$. The descending list of the $m-3$ remaining weights contributes positions $2,5,\ldots$ to group one, $3,6,\ldots$ to group two, and $1,4,\ldots$ to group three. Summing triples after removing at most one or two entries bounded by $F$ yields
+\[T_1\ge B+\max(0,(r-F)/3),\quad
+T_2\ge F+\max(0,(r-2F)/3),\quad T_3\ge r/3.\]
+Also $T_1\ge(1-A)/3$, $T_2\ge(1-A-B)/3$. When $p=1$ the third bin has precisely the one remaining weight, so $T_3=r$.
+
+With $b,h$ set to their conservative head corners, let $t=C_{22}+hC_{11}$ and $d=\det C$. The lower bound at this explicitly reduced matrix equals
+\[1+\frac{(\operatorname{tr} C)b^2-\alpha bt+[b(1+h)-2\alpha h]d}{b^2+bt+hd}.\]
+The integer orthogonal columns make $C_{11},C_{22},d$ rational even when the orthogonal matrix uses irrational normalizations. For each candidate frame the checker clears a positive denominator for all three omitted groups and also checks $b_{\min}+1-A_{\max}-B_{\max}$ (with a nonnegative tail term) on repeated groups. A certificate needs only one candidate frame per spectral box. Its provenance or search heuristic has no effect on this final inequality. Integer core coefficients
+
+\subsection*{Verification and scope}
+
+The original four-variable run covers $n=21,24,27,30$ on the entire compact interval from $1/m$ to $21$. The five-variable run using the third tail coordinate certifies the same interval for $n=12,15,18$. At $n=12$ it accepted 1,275,688 boxes, with deepest subdivision 44. Combining these with the large-$b$ endpoint proves $C_{n,2}=c_n$ at all these dimensions. A separate exact-fraction arithmetic implementation checked every leaf at $n=15,18,21,24,27,30$. Full profiles, including unverifiable cases, were retained. A failed scalar envelope does not upper-bound the optimized payoff. Preregistered finite test · Four-variable results · Five-variable checker · Twelve-dimensional output · Exact rational replay
+
+The initial $8{,}000$ tests per dimension found 196, 34, 6 and 2 failures of the four-variable point envelope at $n=6,9,12,15$, respectively. The tests found none at $n=18$, where the rigorous four-variable partition nevertheless failed its stopping criterion. The five-variable check initially remained unresolved near $b=20.3,h=0,A=B=F=1/3$ for $n=6$ and $b=4,h=0,A,B,F\approx0.327$ for $n=9$. These are reasons to model the actual three grouped blocks and their different moments more closely. No positive-spectrum counterexample to the claimed upper envelope follows from these results. Point tests
+
+\subsection*{Joint variation of the remaining tail}
+
+There is a stronger optional fixed-core test when lower limits on the three $T_i$ cannot hold simultaneously. At fixed head and noise cap the displayed merit is concave in $C$ by operator convexity of inversion, since the inverse term is paired with a positive weight. Hence each cross-group merit is concave in all the remaining tail coordinates. For a chosen core it suffices to check their convex extreme points. Retain the lower spectral corners for $A,B,F$ in $C$, reduce the remaining tail sum coordinatewise by common scaling to $r=\max(0,1-A_{\max}-B_{\max}-F_{\max})$, and keep the upper cap $K=F_{\max}$. Every admissible remainder of length $L=m-3$ is decreasing, bounded by $K$, and now has sum $r$.
+
+Represent the ordered vector as $\sum_{j=1}^L d_j\mathbf1_{[j]}$ with $d_j\ge0$. The constraints become $\sum j d_j=r$ and $\sum d_j\le K$. Every vertex either has one nonzero coefficient $r/j\le K$, or has two nonzero coefficients at $p<q$ with the cap tight, namely $(qK-r)/(q-p)$ and $(r-pK)/(q-p)$. The zero-total case has only the zero vector. The checker sums each such profile into the three cyclic bins, rounding its contributions down before using Loewner monotonicity. A *single* chosen core must pass for every such vertex and all three omitted groups. Concavity then covers the entire box. Permitting a different core at different vertices without a further subdivision would not justify that conclusion. The optional NumPy step ranks candidate integer cores only. Each passing test recomputes the inequality by integer cross-multiplication.
+
+At $n=12$, the alternative fixed-core cover uses 422,373 leaves, every one independently re-evaluated with exact rational arithmetic. At $n=15,18,21,24,27,30$, a second compact certificate raises each target to $c_n+1/(9m\cdot10^7)$. On the large-$b$ interval the upper estimate on the mean in the endpoint derivation is strict. Its denominator was replaced by $1+2/R+1/(2R^2)$, whereas the exact positive-spectrum denominator has $u\le(m-1)/(2m)<1/2$ and $h>0$. The positive difference in that denominator saves more than was required by the endpoint certificate. Combining the two regions establishes finite positive-spectrum nonattainment in those dimensions. Twelve-dimensional fraction replay · Strict compact check · the section The unbounded head domain
+
+At $n=9$, the joint-variation argument certifies all 978,758 accepted compact boxes up to $b=42$, with deepest subdivision 35. Of these, 145,016 used the convex extreme-point certificate. The large-$b$ endpoint and the matched planar upper example give $C_{9,2}=17/21$. A second partition into nine $b$-slabs also passed. Its additional test subdivides the fourth tail eigenvalue. On each such subinterval the volume mean cap follows from the same finite water-filling argument with four lower thresholds. The remaining $m-4$ entries obey the same capped-simplex extreme-point argument, cyclically adding their masses starting with group one, after retaining the lower fourth tail weight in group three. Each of the subintervals selects its own single core for all its remaining vertices. A strictly raised compact target also passed at $n=12$, completing positive-spectrum nonattainment there. 
+
+\subsection*{Direct tests on six rows}
+
+At $n=6$ there are two rows per group. The three antisymmetric within-group coordinate vectors can carry precisely $B,F,1-A-B-F$; the three symmetric vectors carry the integer-normalized core on their span. For a fixed orthogonal eigenbasis $O$, put $p_{rs}=|\det O_{I,\{r,s\}}|^2$ for a selected pair $I$. Its exact residual is
+\[R_I=\frac{\sum_{r<s}p_{rs}\lambda_r\lambda_s(\sum_{\ell\ne r,s}\lambda_\ell)}
+                 {\sum_{r<s}p_{rs}\lambda_r\lambda_s}.\]
+Indeed differentiating $\det K_I$ under the spectral change $\lambda_j\mapsto\lambda_j e^{t\lambda_j}$ at zero gives $\det K_I\,\operatorname{tr}(K_I^{-1}(K^2)_I)$. The same derivative of its Cauchy–Binet expansion multiplies each summand by $\lambda_r+\lambda_s$. Subtract the resulting captured trace from $\sum\lambda_j$. Each payoff is nondecreasing in every eigenvalue by the variational formula as a minimum of nonnegative weighted least-squares objectives. Thus it is legitimate to lower all eigenvalues simultaneously to a box corner even when the surrogate tail mass drops below one. If both chosen rows are in the same group, all positive terms have the corresponding within-group eigenvalue as a common factor. Cancel that factor before testing a corner where the eigenvalue is zero. For cross-group pairs the upper two head directions already have rank two. The six distinct payoff types are checked by integer signs. The profile selector uses floating point to propose candidates before this test. Direct six-coordinate checker · Combined analytic and direct tests
+
+\textbf{Six-dimensional conclusion.} The mixed checker covered the full compact interval $1/4\le b\le42$ in nine slabs with 826,991 accepted spectral boxes and maximum depth 38. Each leaf protects every pair either by the analytic bounds above or by the exact six-row test. The independent two-parameter head endpoint covers all larger $b$. The replicated three-line construction gives the matching singular upper limit. Therefore $C_{6,2}=5/6$. This closes the final missing divisible-by-three dimension. Together with the large-dimension theorem and the one-omission endpoint at $n=3$,
+\[ C_{3q,2}=\frac{7(3q)-12}{9(3q-2)} \qquad(q\ge1). \]
+The value at $n=3$ is one; it is attained by every positive spectrum in a suitable orientation. At $n=6,9$, additional independent rational replays verified a compact ratio surplus of $1/360000000$ and $1/630000000$, respectively. The strict large-head comparison above thus gives positive-spectrum nonattainment at every multiple of three starting with six. All nine six-dimensional slabs · Strict six-dimensional replay · Strict nine-dimensional replay · the section The unbounded head domain
+
+\subsection*{Rounded dimension bound}
+
+For every $n\ge4$, put $m=n-2$ and $M=1+3\lceil(m-1)/3\rceil$. Then the certified bracket is
+\[\frac79+\frac{2}{9M}\ \le\ C_{n,2}\ \le\ \frac79+\frac{2}{9m}.\]
+For nonmultiples $5\le n\le23$, the compact integer checker holds the true tail length $m$ in the water-filled mean estimates and cyclic groups, while using the constant and trace floor for $M$. The floor follows from the flat-prefix mixture or by appending zero tail weights to length $M$. The independent two-coordinate Fraction test handles $b\ge21$ for each of these dimensions except $n=5$, where its sufficient cutoff is $42$. All 13 compact and endpoint checks passed. For $m\ge22$ the stronger balanced-cubic lower bound already implies the rounded floor. The upper side is the universal planar fourth-moment comparison at the separated-head boundary. The exact $n=5$ result further tightens this bracket. 
+
+\section{The five-dimensional positive-spectrum comparison}
+
+Define \(d_5=(11+\sqrt{17})/18\). The lower construction covers every positive spectrum in dimension five at subset size two. Combined with the independent planar upper certificate and the equal-tail separated-head limit, it proves
+\[
+ C_{5,2}=d_5,\qquad \rho_{5,2}(\lambda)>d_5\quad(\lambda>0).
+\]
+Here \(1+(B_{5,2}-2)/3=3d_5\). The precise identity uses complementary projectors: rank-three payoff equals \(B_{5,2}+1\) and the normalization is \(3(2+1)=9\), so \(d_5=(B_{5,2}+1)/9\). Frame audit · Boundary theorem
+
+Write the descending positive spectrum as \((a,b,A,B,F)\), after scaling so that \(A+B+F=1\), and put \(h=b/a\). Then \(b\ge1/3\). The comparator is the three-bin construction of the separated-head theorem. Its nonhead group masses are \(T=(B,F,0)\); the distinguished third eigenvalue is \(A\). Put \(y_i=A+T_i\) and let \(z>0\) solve
+\[
+ z^2(z+1+2A)=4y_1y_2y_3.
+\]
+Normalize the positive numbers \((z+2y_i)^{-1}\) to weights \(s_i\) of sum one. The core has kernel \(v_i=\sqrt{s_i}\); each distinct-group interpolant has trace \(\eta=1+z\). The flat-prefix simplex argument gives \(\eta\ge1+z_*/3=\eta_*\), \(z_*=(\sqrt{17}-1)/2\). Equivalently \(1+\eta_*=3d_5\). Interpolation construction · Flat-prefix bound
+
+\subsection*{Large second head}
+
+Let \(d\) be any nonconstant real triple. Write \(\bar d=\sum s_i d_i\) and \(V=\sum_{i<j}s_i s_j(d_i-d_j)^2\). Choose weak-head axis \(u_i=v_i(d_i-\bar d)/\sqrt V\), perpendicular to \(v\). If group \(\ell\) is omitted, solve for the two interpolation coefficients on its complement in the lifted representation. Their three-coordinate vector is \(w_i=v_i(d_i-d_\ell)/\sqrt V\): it has \(w_\ell=0\), and projecting to \(v^\perp\) gives \(u\). Thus the weak-head diagonal and the determinant of the noise form \(C_\ell\) are
+\[
+ t_\ell=\frac{A(\bar d-d_\ell)^2+\sum_i T_i s_i(d_i-d_\ell)^2}{V},
+ \qquad D_\ell=\frac{T_iT_j+A(s_iT_j+s_jT_i)}{s_\ell}
+\]
+for the remaining \(i,j\). The determinant follows from the determinant lemma for \(\mathrm{diag}(T_i,T_j)+A(v_i,v_j)(v_i,v_j)^t\), divided by the determinant \(s_\ell\) of the corresponding squared core minor. These formulas use real orthogonal axes.
+
+The finite-head correction multiplied by \(b\) is at most
+\[
+ (\eta+A)[h\eta+(1-h)t_\ell]-(1+h)D_\ell .
+\]
+Indeed the head inverse is bounded above by \(\operatorname{diag}(1/a,1/b)\); the correction is bounded by its pairing with \(C_\ell^2+A C_\ell\), and Cayley–Hamilton gives \(C_\ell^2=\eta C_\ell-D_\ell I\). The available gain is at least
+\[
+ R(\eta-\eta_*)+
+ (1+\eta_*)\frac{(1+h)(1-e_2(A,B,F))}{1+2/R+1/(2R^2)}
+ \qquad(b\ge R).
+\]
+This uses the elementary volume-mean estimate in the finite-head endpoint proof. Both sides are affine in \(h\); checking its endpoints suffices. On each tail-coordinate rectangle a single \(d\) must work for all three choices of \(\ell\) and both endpoints. Duplicate-group selections leave a head with residual at least \(b\), sufficient here. The rational checker covers \(R=21\) using 98 accepted rectangles and three order exclusions. A prior version using only \(d=(5,0,-4)\) used 159 accepted rectangles, four exclusions. The earlier trace-only endpoint test fails even at \(R=1000\); this is a failure of its relaxed sufficient condition. At a finite positive spectrum the volume-mean upper relaxation is strict because \(h>0\) and \(e_2<1/2\). Anisotropic checker · Receipt · Earlier failures · the section The unbounded head domain
+
+\subsection*{Compact interval}
+
+The certified cover divides \(1/3\le b\le21\) into the following rational slabs.
+
+The lower end of the compact domain is \(b=1/3\), forced by tail mass one and the order constraints. On the subintervals \(1/3\le b\le2/3\) and \(5/4\le b\le2\), the analytic tests are supplemented by rational Householder frames. Four slabs cover \(2/3\le b\le5/4\) with a separate reflection deck. The upper part of the domain extends to \(b=21\). The large-head argument covers \(b\ge21\).
+
+The actual fixed-point cuts for thirds are rounded down to multiples of \(10^{-9}\). The identical endpoint appears on both adjacent slabs, and the cover starts below the true \(1/3\). Each test compares to the rational *upper* isolant of \(d_5\). The Pell-type cubic sign in the root bracket routine verifies that the upper endpoint is strictly greater than \(d_5\). Root isolator
+
+For every chosen fixed orthogonal orientation \(O\), put \(p_{rs}=|\det O_{I,\{r,s\}}|^2\). The residual of a selected pair \(I\) equals
+\[
+ \frac{\sum_{r<s}p_{rs}\lambda_r\lambda_s\sum_{j\ne r,s}\lambda_j}
+      {\sum_{r<s}p_{rs}\lambda_r\lambda_s}.
+\]
+Each template is represented by products of integer matrices \(\|w\|^2 I-2ww^t\); their common scalar normalization cancels. For a spectral box, evaluate this residual at the coordinatewise lower spectrum \((b_{\rm lo}/h_{\rm hi},b_{\rm lo},A_{\rm lo},B_{\rm lo},F_{\rm lo})\), checking each denominator is positive. For a fixed selected pair the weighted least-squares expression is nondecreasing in every eigenvalue, so this gives a common lower bound on the box. The upper bound on the normalized volume mean uses \(b_{\rm hi},h_{\rm lo}\) and the least-majorizing normalized three-tail spectrum consistent with the lower order constraints. The target chosen by the checker is rounded upward. Floating-point values only rank candidate orientations; every winning orientation must protect all ten selected pairs by exact integer cross multiplication.
+
+The targeted deck was proposed by smoothed maximin optimization at nine representative spectra and then rounded as Householder normals. Its proof only depends on the published-here integer normals and the exhaustive subsequent exact checks; the optimization trajectory contributes no inequality. The preliminary 480-template test leaves two genuine gaps in its sufficient conditions, including \(b\approx0.991,h\approx0.0703\). The smaller optimized deck supplies explicit covering witnesses there. the section Rounded counts and exact direct residuals · Independent rational replay
+
+The final Fraction replay passed all thirteen compact slabs. It checked 33,594 direct rational-template leaves and 124,036 analytic leaves, 157,630 in total. Every direct leaf independently verified a strictly positive lower-corner denominator for all ten pairs. 
+
+\section{The unbounded head domain}
+
+In the normalization of the grouped construction of Section 5 of the article let \(\eta_*=(4m+2)/(3m)\), so that the target ratio is \((1+\eta_*)/3\). Fix \(b\ge R=42\). The three-group construction guarantees the common trace \(\eta\ge\eta_*\) by the arbitrary-tail balancing theorem for \(3\mid n\). In this case \(m=3p+1\) and each of the three bins has exactly p weights after removing the largest tail weight A. If B denotes the second largest, all bin totals satisfy
+\[
+ \max(0,(1-A-2B)/3,1-A-2pB)\ \le T_i\le\min(pB,(1-A+2B)/3).
+\]
+Use the lower bound g for each eigenvalue of each C, the corresponding cubic product bound to improve the lower endpoint \(\eta_0\), and Jensen to bound \(\eta\le\eta_1=1+(1+2A)/3\).
+
+Let \(t=b\operatorname{tr}(\Lambda^{-1}C)\) and \(d=\det C\). Since \((\Lambda+C)^{-1}\preceq\Lambda^{-1}\), the whole finite correction is at most \(\operatorname{tr}[\Lambda^{-1}(C^2+AC)]=[(\eta+A)t-(1+h)d]/b\). Using the common good angle, this gives the upper certificate \(\Gamma/b\) where
+\[
+ \Gamma=(\eta_1+A)\big((3+h)\eta_1/4-(1-h)g/2\big)-(1+h)g(\eta_0-g).
+\]
+Writing \(u=e_2(\text{tail}),v=e_3(\text{tail})\) on unit mass, one has \(v\le u,\ u\le1/2\) and
+\[
+ b(1-y/3)=\frac{(1+h)(1-u)+h(u-v)/b}{1+(1+h)/b+hu/b^2}
+ \ge\frac{(1+h)(1-u)}{1+2/R+1/(2R^2)} .
+\]
+Consequently it suffices to check
+\[
+ R(\eta_0-\eta_*)+(1+\eta_*)\frac{(1+h)(1-u)}{1+2/R+1/(2R^2)}
+ \ \ge\ \Gamma .
+\]
+Both sides are affine in h, so only the two endpoints need evaluation. Bound \(u\le(1-A^2-B^2-(1-A-B)^2/(m-2))/2\) by Cauchy and also \(u\le(m-1)/(2m)\). The script finite\_n\_head\_endpoint.py verifies the resulting two-parameter continuum using exact fractions. All nonempty spectral cells pass at \(R=42\) for \(n=6,9,\ldots,30\), with at most 52 accepted leaves per dimension. Repeated-group pairs cost at least $b$, exceeding all targets here. \(R=21\) failed the sufficient test in dimensions 6 and 9. A failed cell in that relaxation supplies no upper bound on the game.
+
+\section{The three-head comparison}
+
+For \(3\le k<n\), one has the fully uniform bound
+\[
+ \rho_{n,k}(\lambda)\ \ge\ \frac{117}{50(k+1)}.
+\]
+If \(b=\lambda_k/\sum_{i>k}\lambda_i\ge14\), the larger
+\(5/[2(k+1)]\) holds. The second claim requires separation from the *whole* tail, with no internal-scale restrictions. The dimension-independent coefficient \(117/50=2.34\) is slightly stronger than the \(7/3\) obtained from two chosen columns alone.
+
+Peel all but the last three leading eigenvalues as in Theorem 2.1 of the article. Normalize the tail mass after the resulting three heads to one. Write \(A\) for the largest tail weight and \(b\) for the smallest retained head. If \(b\le14\), peel one further head. The two-selection compact certificate verify\_seven\_ninths.py run as \(\textnormal{verify(14,6666667)}\) proves an absolute surplus of at least \(6,666,667/10^9\) over \(7/9\) against either of the mean normalizers, both at most three. This gives \(39/50\) on \(1/10\le b\le14\). The small-\(b\) analytic \(39/50\) endpoint in Section 5 of the article covers the remainder. The three-selection residual therefore exceeds \((3/4)(39/50)y_3\); propagation to \(k\) gives the stated bound. The two-selection endpoint of dimension three has exact ratio one. 
+
+For \(b\ge14\), use the four-group construction in the common-axis construction of Section 5 of the article, with the balancing parameter chosen to be its exact root \(z\) in \(\sum_i y_i/(z+2y_i)=1\). The four \(y_i=A+T_i\) have sum \(1+3A\), and lie in \([1/4,1]\) because the cyclic group totals \(T_i\) differ by at most \(A\). On a cross-group selection the correction matrix \(C\) has trace \(\eta=1+z\) and minimum eigenvalue at least \(g=(1/4-A)_+\). The trace equality follows by the rank-one inverse expansion upon substituting the equalizing weights; the eigenvalue floor follows from \(G\ge gI\) and \(\|X\|_{\mathrm{op}}\le1\) in the common-axis construction of Section 5 of the article. Jensen gives \(\eta\le1+(1+3A)/2\le3\). At \(z_0=1/2\),
+\[
+ \sum_i\frac{y_i}{z_0+2y_i}-1
+ =\sum_i\frac{y_i-1/4}{2(1/2+2y_i)}\ge3A/5.
+\]
+The absolute derivative for \(z\ge1/2\) is at most one, since each \(y/(z+2y)^2\le1/4\). Thus \(\eta\ge\eta_0=3/2+3A/5\).
+
+The exact finite-head correction is at most \((\operatorname{tr}C^2+A\eta)/b\). Its worst case at fixed trace and floor is bounded by \(((\eta-2g)^2+2g^2+A\eta)/b\), by convexity of squaring. The resulting residual lower bound increases in \(\eta\in[\eta_0,3]\) since its derivative is \(1-[2(\eta-2g)+A]/b>0\). At \(\eta_0\) the numerator of this correction is at most \(9/8+(201/25)A\). Indeed for \(A\le1/4\) it equals \(9/8+(57/10)A+(234/25)A^2\), bounded by the displayed linear function. For \(A\ge1/4\) it equals \(9/4+(33/10)A+(24/25)A^2\) and is dominated by that line at both endpoints \(1/4,1\), hence on the whole interval. Since \((3/5)b\ge201/25\) for \(b\ge14\), the residual is at least \(5/2-9/(8b)\). A repeated group has head residual at least \(b\), so satisfies the same lower bound.
+
+Finally \(y_3\le4(b+1/2)/(b+1)\) by deleting the two larger heads in the symmetric quotient and using \(e_2(\mathrm{tail})\le1/2\). For \(b\ge9\), \(5/2-9/(8b)\ge (5/2)(b+1/2)/(b+1)\). This proves \(\rho_{n,3}\ge5/8\) whenever \(b\ge14\), and hence the announced \(5/[2(k+1)]\) spectral comparison. A uniform \(5/8\) bound without the separation requirement is unresolved.
+
+The current compact checker has fixed \(b\)-cuts through 21 and appends a new cut only for requests above 21. Thus its recorded call with endpoint 14 actually certifies the superset \([1/10,21]\); the reported endpoint is the one requested. This strengthens coverage of the interval used here. The margin \(6,666,667/10^9>1/150\) makes the compact ratio strictly larger than \(39/50\) wherever needed. At codimension one the propagated ratio is one, and all intervening suffix problems are admissible as well. The independent Fraction code three\_selected\_margin\_replay.py recertifies the elementary inequalities on each accepted leaf of this stronger cover.
+
+The independent replay receipt reports all 130,407 accepted leaves checked, 30 excluded by ordering, and the source digests of both implementations.
+
+\part{Multilevel estimates}
+The symbols \(n,k,m,b\) are those of the article, with \(m=n-k\) and \(b=\min(k,m)\) throughout this part unless specified otherwise. When the adjacent symmetric quotient is normalized to one, the volume mean is \(k+1\). The finite estimates and localization below furnish the inputs to Theorem 8.3. The article proves the multilevel converse and the unrestricted order equivalence from those estimates and the physical finite comparison. The final sections give the associated coefficient comparison.
+\section{Finite lower bounds}
+\subsection*{A Gaussian lemma with an explicit ridge budget}
+
+Write \(h_t=\lceil3\sqrt t\rceil\), \(b=7/2\), \(a=9/10\). For every integer \(t\ge64\), take a real \(4t\)-by-\(t\) standard Gaussian \(G\). We will need either of the following simultaneous events, together with \(G^\top G\succeq atI\) and general position.
+
+\par\noindent\textbullet\quad For all \(s\le t\) and all \(s\)-row Gram matrices \(P=G_JG_J^\top\), one has \(\operatorname{tr}P^{-1}\ge(s-h_t)_+/[b(t-s+h_t)]\); the empty trace is zero.
+\par\noindent\textbullet\quad For all nested row sets \(E\subset J\), \(t\le |J|\le t+l,\ |E|\le l,\ l\le t/2\), restrict \(G_{J\setminus E}\) to an orthonormal basis of \(\ker G_E\). Its \(u\)-by-\(v\) matrix \(M\) has \(v=t-|E|,\ u-v\le l\), and \(\operatorname{tr}(M^\top M)^{-1}\ge(v-h_t)_+/[b(l+h_t)]\).
+
+For the second assertion condition first on the rows of \(E\), which leaves a standard Gaussian matrix in the restricted coordinates. Both assertions now concern the reciprocal squared distances of the columns of a tall Gaussian matrix to the spans of its other columns (transpose in the first assertion). Their sum equals the inverse Gram trace by Schur complementation. If fewer than \(h_t\) distances exceed the squared threshold \(b(u-v+h_t)\), at least \(v-h_t\) terms exceed or equal its reciprocal. For \(v<h_t\) the desired assertion is automatic. For any specified \(h_t\) columns, condition on all other columns and project onto their orthogonal complement. The \(h_t\) independent projected squared norms are \(\chi^2_{u-v+h_t}\) and dominate the original squared distances. The Chernoff bound at parameter \((1-1/b)/2\) gives failure probability at most
+\[
+ \exp[-h_t(u-v+h_t)(b-1-\log b)/2].
+\]
+There are at most \(3^{4t}2^t\) tests in either event, so its total failure probability is less than \(\exp(-t/2)\). Here \(9(b-1-\log b)/2-4\log3-\log2>1/2\). The Davidson–Szarek singular value estimate gives failure probability at most \(\exp[-(1-\sqrt a)^2t/2]\) for the whitening event. The two failure bounds sum to less than one already at \(t=64\). It suffices to choose one frame for each event separately. Davidson and Szarek, Theorem II.13 · Authors' corrigendum
+
+Whitening \(U=G(G^\top G)^{-1/2}\) in the second assertion gives a lower bound \(at(t-l-h_t)_+/[b(l+h_t)]\) for the inverse trace on \(\ker U_E\). Indeed the whitening map between the two null spaces has norm at most \(1/\sqrt{at}\). Congruence by this map multiplies the inverse trace by at least \(at\).
+
+Here is the new useful form of the first assertion: whenever \(q>0,\ d\ge0,\ Z=\operatorname{tr}(P+qdI)^{-1}\), and only a budget \(q Z\le B\) is available,
+\[
+             q(s-h_t-Bd)\ \le\ b B(t-s+h_t+Bd). \tag{1}
+\]
+To prove it let \(a_j=e_j(P^{-1})\), \(a_{s+1}=0\), and draw \(j\) with weights proportional to \(a_j(qd)^j\). Determinant-weighted inverse traces over deletions of \(j\) rows have mean \((j+1)a_{j+1}/a_j\) by counting cofactors. This mean is at least \((s-j-h_t)_+/[b(t-s+j+h_t)]\). Averaging gives \(EZ_j=Z\) for \(Z_j=(j+1)a_{j+1}/a_j\), and \(Ej=qd Z\), by the determinant generating polynomial. The positive-part ratio on the right is convex in \(j\) (the maximum of zero and a positive multiple of a shifted reciprocal minus one). Jensen, followed by \(qZ\le B\), gives (1), including a negative left side. This step retains the budget before solving the quadratic; converting first to a sum with a square-root ridge term incurs needless losses.
+
+\subsection*{Preliminary screens}
+
+Order the direct eigenvalues decreasingly and normalize \(e_{k+1}/e_k=1\). Set \(H=x_k,\ S=\sum_{i>k}\lambda_i,\ A=\lambda_{k+1}\) and \(W=\sum_{i>k}\lambda_i/(1+\lambda_i)\). Then \(1\le S\le H,\ 1/2\le W\le S\). The first inequality follows by marking a tail factor in every \((k+1)\)-fold product, the second by PCA. For \(W\) use \(\sum x/(1+x)\ge S/(1+S)\). In the product-weighted spectral \(k\)-set law the exclusion probability of \(i\) is at least \((1+\lambda_i)^{-1}\) by Newton log-concavity: the odds of inclusion are \(\lambda_i e_{k-1}(\widehat i)/e_k(\widehat i)\le\lambda_i\). The expected counts of missing heads and included tails coincide, so
+\[
+ \sum_{i\le k}(1+\lambda_i)^{-1}\le W,\qquad
+ \sum_{i\le k}1/\lambda_i\le(1+1/A)W. \tag{2}
+\]
+Balancing the inverse diagonal by real Schur–Horn on the \(k+1\) largest eigenvalues, isolating any others at zero, gives \((k+1)/H\le W+(W+1)/A\). On any active block of dimension at least \(k\), isolating additional coordinates at zero lets the selector spend all \(k\) coordinates on the active block without loss. Every score after restoring lowered eigenvalues is at least its score before restoration, by the least-squares variational characterization of each residual, valid through zero eigenvalues. In particular \(A\le4HS/k\) if \(k\ge2H^2\).
+
+\subsection*{Direct selection}
+
+Suppose \(k\ge M H^2,\ M=202500=450^2\). Put \(r=\lceil12100H^2\rceil,\ T=\lfloor k/8\rfloor,\ A_t=\lambda_{k+t}\) for existing tail positions. We first bound the tail mass through \(T\). Each prefix can use its own protective orientation. Put \(L=\sqrt{H/S}\ge1\). Drop the \(l\le(1+L)W\le2\sqrt{HS}\) heads below \(L\), cap every remaining head at \(L\), and retain only the \(t\) largest tail entries, each lowered to \(w=A_t\). These are valid reductions since \(A\le 4HS/k<1\). For \(256\sqrt{HS}\le t\le T\), the active dimension \(N=k-l+t\) exceeds \(k\). On it use the inverse covariance \(I/L+(1/w-1/L)VV^\top\), where \(V\) replicates every row of the first Gaussian Parseval frame \(g=\lfloor N/(4t)\rfloor\) times at scale \(1/\sqrt g\) and pads with zeros. In this orientation some subset has score at most \(H\). Among the \(t-l\) omitted coordinates let \(s\) be the number of distinct nonzero types. The remaining \(t-l-s\) null-projector eigenvalues each cost \(L\), so \(s\ge t-l-H/L\). Retain one representative per type; by principal inverse interlacing its inverse trace is still at most \(H\). Its inverse covariance is bounded above by \(I/L+P/q\) with \(q=agtw\). Thus \(q\operatorname{tr}(P+qI/L)^{-1}\le H\). Moreover \(q\ge(7/50)kw\), since \(gt\ge(k-l)/4-3t/4\ge 5k/32-l/4\) and \(l/k\le2/M\). By (1)
+\[
+ kw\le25H\frac{h_t+4\sqrt{HS}}{t-h_t-4\sqrt{HS}}
+ \le 100H/\sqrt t+167H\sqrt{HS}/t . \tag{3}
+\]
+For the second inequality use \(h_t+4\sqrt{HS}\le3\sqrt t+5\sqrt{HS}\le t/4\).
+
+For smaller indices the total mass is at most \(256\sqrt{HS}\,A\le1024H^2 S/k\). Summing (3) through \(\min(m,T)\) therefore accounts for at most
+\[
+ S\left[\frac{1024}{M}+\frac{71}{\sqrt M}+\frac{14\cdot167}{M}\right]<0.18 S .
+\]
+For the logarithm use \((1+\log T)\,H\sqrt{HS}/(kS)\le14/M\): with \(k\ge MH^2\) use monotonicity in \(k\) of \((1+\log(k/8))/k\), \(\log(M/8)<11\), \(2\log H/\sqrt H<2\). Thus \(m>T\) and the remaining mass \(S'\) exceeds \(0.82S\). Since \(T\ge k/9,\ T\ge256\sqrt{HS}\), (3) at \(T\) bounds the maximum \(A'\) of those remaining atoms by
+\[
+     rA'/S\le 300(12101)/M^{3/2}+1503(12101)/M^2<0.041. \tag{4}
+\]
+
+Cap heads at \(8H\), discard the \(l'\le9HS\) weaker heads, isolate \(k-r-l'\) of the strong heads as singleton coordinates, and discard the first \(T\) tail atoms. Each singleton must be picked to attain score \(\le H\). In the remaining block take \(4r\) group-constant signal modes, the \(r\) strong heads on the second Gaussian Parseval frame and \(3r\) of the retained tail atoms on its orthogonal complement. There are enough retained atoms by (4) and the mass bound. Allocate the remaining tail weights decreasingly in cyclic order to \(4r\) groups so totals differ by at most \(A'\), by summing consecutive differences. Every group's within-group noise total \(t_i\) satisfies
+\[
+ t_i\ge(S'-3rA')/(4r)-A'>0.133 S/r .
+\]
+Within each group with positive weights and total \(t_i\), Schur–Horn applied to the eigenvalues \((-t_i,\text{positive weights})\) produces a signal unit vector \(v\) and noise covariance \(N_i\) vanishing on \(v\) with \((N_i)_{jj}=t_i v_j^2\). Each \(v_j\ne0\) since the other eigenvalues are strictly positive. Inter-group signals are lifted using these unit vectors. Dropping the \(3r\) supplemental nonnegative signal weights weakens every payoff.
+
+A selection visiting fewer than \(r\) groups leaves a whole head direction unobserved, costing \(8H\). Otherwise at most \(r+l'\) observations are available, and at most \(l'\) groups are repeated. Grant all repeated groups as noiseless observations by restricting the head to their common null space; their within-group noises are then independent of every singleton group. Dividing each singleton measurement by its nonzero signal entry leaves variance \(t_i\). The free-observation estimate gives a lower bound for the \textbf{unregularized} inverse information trace
+\[
+ Z\ge(0.133S/r)\frac{ar(r-l'-h_r)}{b(l'+h_r)}
+ >\frac87H.
+\]
+Indeed \(h_r\le334H,\ l'+h_r\le343HS,\ r-l'-h_r\ge(1-343/12100)r\). The true ridge \(I/(8H)\) leaves a posterior trace at least \(Z/(1+Z/(8H))>H\), by summing eigenvalues (likewise by limits for singular information). This contradicts \(H\). Hence \(k<MH^2\), giving the selected-rank claim. The proof only uses the standard Schur posterior on the active subspace and explicit lower comparisons. The smaller cutoff \(T=k/8\) works because (3) controls the single largest surviving atom as well as the removed mass.
+
+\subsection*{Thin omissions}
+
+Assume \(k>16m\), write \(h=H/n\), and suppose \(h\sqrt m<1/1000\). At least \(d\ge W/2\) tails are \(\ge W/(2m)\), since smaller ones contribute at most \(W/2\) to \(W\). In the active block of all heads and these \(d\) tails, balancing the inverse diagonal gives \(H\ge(k+d)d/[(1+1/A)W+2md/W]\), since the diagonal of an inverse dominates the reciprocal diagonal. Using \(k/n>1/2,\ A\ge W/(2m),\ d\ge W/2,\ W\le m\) gives \(h\ge W/(16m)\). Put \(u=hW\le16mh^2<16/10^6\). The \(k+1\) screen and \(k/n>1/2\) now give \(A\le4h(W+1)\le12hW\).
+
+For \(256W\le t\le m\), put \(j=\lceil\sqrt{48ut}\rceil\). Discard heads below one (number \(l\le2W\)), and the \(j\) remaining heads with largest reciprocals. By (2) the other head reciprocals sum to at most \(2W\), and individually are at most \(2W/j\). Keep the first \(t\) tails at common \(w=A_t\); isolate all other coordinates at zero. The active size \(N=k-l-j+t\ge k\), and \(g_{\min}=\lfloor N/(4t)\rfloor\ge n/(6t)\) since \(k>16m\). Indeed \(t\ge128,\ u<16/10^6,\ l+j\le2W+1+\sqrt{48ut}<t\). Allocate \(4t\) group signals: on the span of their normalized group constants the \(t\) largest inverse entries \(1/w\) are assigned on the Gaussian Parseval frame, the other \(3t\) signal entries are retained head reciprocals. Put the remaining head reciprocals in decreasing cyclic order in \(4t\) groups. Choose group sizes as the assigned counts plus one, automatically differing by at most one. Assigned totals are at most \(W/(2t)+2W/j\). The real orthonormal sine/cosine basis perpendicular to the group constant has squared entries at most \(2/g_i\) for any group size \(g_i\). After covariances are rescaled on both sides by \(\sqrt{g_i}\) the within-group diagonal is consequently at most \(W/t+4W/j\).
+
+A score \(\le H\) omits \(t-l-j\) active rows. Let \(s\) be their number of distinct types and \(v=t-l-j-s\) their number of redundant copies. Rescaling each row and column by its group square root gives an inverse covariance whose inverse trace is at most \(B=6ht\), since its unscaled inverse trace is at least \(g_{\min}\) times the scaled inverse trace. The \(v\)-dimensional within-group contrast space is supported on at most \(2v\) rows. On it group-constant signals vanish. The trace of the compression to these contrasts is at most \(2v(W/t+4W/j)\); interlacing and arithmetic–harmonic means give
+\[
+ v\le 12u(1+4t/j)\le12u+\sqrt{48ut}.
+\]
+Taking one representative per group, the scaled inverse covariance is bounded by \(P/q+dI\), where \(q=atw,\ d=W/t+6W/j\). The \(3t\) bridge modes contribute at most \(2W/j\) in operator norm on these representatives. The within-group noise is diagonal there. Thus (1) proves
+\[
+ w_t\le(70/3)h\,F/(t-F),\qquad
+ F=t-s+h_t+Bd\le 2W+2+18u+(3+2\sqrt{48u}+\sqrt{27u})\sqrt t .
+\]
+Here \(Bd\le6u+\sqrt{27ut}\). Using \(W\ge1/2,\ u<16/10^6,\ t\ge256W\), we have \(F\le 7W+(16/5)\sqrt t\le t/3\). It follows that
+\[
+ w_t\le 245hW/t+112h/\sqrt t .
+\]
+Summation, including the case of an empty large-index range, yields
+\[
+ 1\le S/W\le 3072u+245h(1+\log m)+224h\sqrt m/W<1 .
+\]
+The last inequality uses \((1+\log m)/\sqrt m\le2,\ W\ge1/2,\ h\sqrt m<1/1000\). This contradiction proves the thin-omission estimate. Finally for \(k\le m\) the selection estimate gives at least \(1/[900\sqrt k]\). For \(m<k\le16m,\ k\ge9\), it gives at least \(1/[2000\sqrt m]\) since \(k/(k+1)\ge9/10\); for \(k\le8\) PCA suffices.
+
+
+\section{Localization of the direct and inverse spectra}
+
+Let \(d=n-k,\ b=\min(k,d)\to\infty\). Scale the given decreasing positive spectrum by \(e_{k+1}(\lambda)/e_k(\lambda)=1\). Equivalently its decreasing reciprocal spectrum \(w\) satisfies \(e_d(w)/e_{d-1}(w)=1\). For every fixed finite \(a\) there are constants depending only on \(a\) such that, along \textbf{every} sequence with \(\rho_{n,k}\le a/\sqrt b\),
+\[
+ 1\le \sum_{i>k}\lambda_i=O_a(1),\qquad
+ \lambda_{k+1}=O_a(1/\sqrt b),\qquad
+ \sum_{i\le k}(1+\lambda_i)^{-1}=O_a(1).                                  \tag{1}
+\]
+In particular each fixed bounded head threshold \(L\) has at most \(O_a(1+L)\) eigenvalues among the first \(k\) below it. For \(k\le d\), every \(t/k\to u\in(0,\infty)\), with the convention \(\lambda_{k+t}=0\) outside the list, satisfies
+\[
+ \limsup k\lambda_{k+t}\le a\sqrt{64H_{1+1/u}/(27u)}.
+\]
+For \(d\le k\), every \(d^{1/3}\le t\le d\) satisfies
+\[
+ \lambda_{k+t}\le (a+o(1))/(0.324\sqrt{dt}).
+\]
+The constant \(0.324\) can be replaced by \(\sup_{\gamma>1} f(\gamma)\) when \(k/d\to\infty\), with the notation of the section Uniform Haar protection with a small ridge. All statements are necessary for any bounded coefficient, which could be much larger than the proven universal lower coefficient. They do not assert existence of a spectrum with bounded coefficient as the count grows.
+
+\input{localization-details}
+\subsection*{Fugacity width is bounded at the sharp scale}
+
+Let \(\tau>0\) be the fugacity with \(\sum_i p_i(\tau)=k,\ p_i(t)=\lambda_i/(\lambda_i+t)\), and \(v(t)=\sum_i p_i(t)(1-p_i(t))\). Direct and inverse spectral inclusion imply \(k\le\sum_i p_i(1)\le k+1\). Consequently \(\tau\ge1\), and
+\[
+ |v(\tau)-v(1)|\le\int_1^\tau v(t)\,dt/t=\sum_i[p_i(1)-p_i(\tau)]\le1,
+\]
+since \(|d v/d\log t|\le v\) term by term. Also \(v(1)\le W+\sum_{i\le k}(1+\lambda_i)^{-1}\le2W\). Thus \(v(\tau)=O_a(1)\) whenever \(\rho\sqrt{\min(k,n-k)}\) is bounded. In particular \(v(\tau)\to\infty\) forces \(\sqrt{\min(k,n-k)}\,\rho\to\infty\), with no aspect or tail-shape assumption. For a fixed macroscopic deficit the separate entropy-scale width theorem addresses a different regime.
+
+\section{The square Wishart lower-tail exponent}
+\subsection*{An annealed moderate-deviation upper bound by fixed-size inverse minors}
+
+For an iid square \(r\)-row Gaussian matrix write \(T_r=\mathrm{tr}(GG^\top)^{-1}\). Each \(h\)-dimensional principal block of the inverse Gram has the inverse-square-Wishart law in dimension \(h\), by projecting the indicated \(h\) Gaussian rows orthogonally off the other \(r-h\) rows and taking their Schur complement. Conditional on the data the trace of a uniform principal \(h\)-block has mean \(hT_r/r\). Thus for \(a,\eta>0\),
+\[
+ \Pr(T_r\le a\sqrt r)
+ \le (1+\eta)\eta^{-1}\Pr(T_h\le (1+\eta)ah/\sqrt r). \tag{2}
+\]
+
+For clarity we derive the required one-sided fixed-scale log-gas bound. In \(h\) dimensions write \(z_i\) for singular values of the square Gaussian divided by \(\sqrt h\). The real Wishart density after passing to singular values is proportional to
+\(\exp[-h\sum z_i^2/2]\prod_{i<j}|z_i^2-z_j^2|\) on the positive orthant, up to permutations. Thus the rate energy in the squared variable \(x=z^2\) is
+\[
+ E(\mu)=\tfrac12\int x\,d\mu(x)-\tfrac12\iint\log|x-y|\,d\mu(x)d\mu(y).
+\]
+For fixed \(b>0\), \(\limsup h^{-2}\log\Pr(T_h\le b)\le-I(b)\), where \(I(b)=\inf_{\int x^{-1}d\mu\le b}E(\mu)-E(\mu_0)\) and \(\mu_0\) is the square Marchenko–Pastur law. Indeed \(T_h=\frac1h\sum z_i^{-2}\). With base measure \(e^{-z^2/2}dz\), the unnormalized density is \(\exp[-\sum_{i<j}\ell(z_i,z_j)]\), \(\ell(u,v)=(u^2+v^2)/2-\log|u^2-v^2|\). The kernel is bounded below and tends to infinity on the diagonal and when either variable tends to infinity. For the upper integral truncate it from above at any \(K\); summation over pairs differs from the empirical product integral times \(h^2/2\) by \(O(hK)\). The constraint is closed on probability measures on the one-point compactification with \(1/z^2=+\infty\) at zero and zero at infinity. The clipped kernels are continuous there; increasing \(K\) returns the constrained infimum by compactness. For the denominator a product-law Jensen lower bound using the quarter-circle singular-value density of \(\mu_0\) gives \(-E(\mu_0)\) in the \(h^{-2}\) log limit. This trial law has finite entropy relative to the base measure and finite logarithmic energy. Real Wishart density
+
+Here is the relevant constrained equilibrium, with all normalization factors. For \(u>0\) put \(s=u+2\), \(g=\sqrt{us}\), \(A=s-\sqrt{2s}\), \(B=s+\sqrt{2s}\), and \(\tau=ug\). The equilibrium probability for the external field \(V(x)=x+\tau/x\) has density
+\[
+ f_u(x)=\frac{x+u}{2\pi x^2}\sqrt{(B-x)(x-A)},\quad A<x<B.
+\]
+Its Cauchy transform is
+\[
+ m(z)=\tfrac12\left[1-\tau/z^2-(z+u)\sqrt{(z-A)(z-B)}/z^2\right],
+\]
+with the square root asymptotic to \(z\) at infinity. The apparent origin pole cancels since \(AB=g^2=us\) and \(\tau=ug\); \(m(z)=z^{-1}+O(z^{-2})\) at infinity. The boundary jump gives the displayed positive density. The effective field \(V(x)-2\int\log|x-y|f_u(y)dy\) is constant on \([A,B]\), increasing to the right and decreasing to the left: its derivative outside is \((x+u)\sqrt{(x-A)(x-B)}/x^2\) with the branch sign. These conditions prove energy minimization by the nonnegative logarithmic energy of a signed measure of total mass zero. For completeness that positivity follows by regularizing the Fourier representation of \(-\log|x-y|\): after multiplying by a zero-mass product the additive constants drop out and the integral becomes \(\int_0^\infty |\widehat\nu(t)|^2dt/t\ge0\), first by damping \(e^{-at}\) and then by finite-energy approximation. The \(u=0\) density is the usual square Marchenko–Pastur law.
+
+Expansion at zero gives
+\[
+ b(u)=\int x^{-1}f_u(x)\,dx=-m(0)=\tfrac12[(s+1)/g-1].
+\]
+This strictly decreases from infinity to zero: differentiating \((u+3)/\sqrt{u(u+2)}\) gives a negative numerator \(-2u-3\). At inverse mean \(b(u)\), minimizing the perturbed energy \(E+\tau\int x^{-1}/2\) proves that \(f_u\) realizes the constrained minimum. The usual two supporting-line inequalities at nearby budgets give \(I'(b)=-\tau(b)/2\). Moreover \(I(b)\to0\) at infinity, e.g. truncate the Marchenko–Pastur law away from zero and let the cutoff decrease, with logarithmic integrability. Since \(u\sim9/(8b^2)\) and \(g\sim3/(2b)\) at infinity, \(\tau\sim27/(16b^3)\); integration yields
+\[
+                      \lim_{b\to\infty} b^2 I(b)=27/64. \tag{3}
+\]
+
+Use \(h=\lfloor b\sqrt r/[(1+\eta)a]\rfloor\) in (2), first sending \(r\to\infty\), then \(b\to\infty\), then \(\eta\downarrow0\). This proves
+\[
+ \limsup_{r\to\infty}r^{-1}\log\Pr(T_r\le a\sqrt r)\le-27/(64a^2). \tag{4}
+\]
+A union bound over \(\binom Nr=\exp[(H+o(1))r]\) subsets gives the lower end of (1) for \(G\). Equation (4) is one-sided; the fixed-scale argument avoids asserting a moderate-deviation principle solely from a large-deviation principle at another speed.
+
+
+\section{Uniform Haar protection with a small ridge}
+
+Take \(N/R\to\gamma>1,\ u_R\to0\) with \(u_R\ge0\), and integral \(j_R=o(\sqrt R)\). Let \(U\) be real Haar \(N\)-by-\(R\) Parseval. With probability tending to one, simultaneously for \(R-j_R\le |J|\le R\),
+\[
+ \operatorname{tr}(N U_JU_J^\top+u_R I)^{-1}
+ \ \ge (f(\gamma)-\epsilon)\sqrt R,\qquad
+ f(\gamma)=(1-1/\gamma)\sqrt{\frac{27}{64H_\gamma}},
+ \quad H_\gamma=\gamma\log\gamma-(\gamma-1)\log(\gamma-1)
+\]
+for every \(\epsilon>0\). Only a lower bound is needed here. The square zero-ridge coefficient is sharp by the separate Haar oracle theorem. Uniformity includes arbitrary integer row deficits up to the specified cutoff. A compactness formulation also allows any vanishing upper bound on \(u_R\), by monotonicity of the inverse.
+
+\textbf{A one-block upper tail probability.} Let \(G\) be iid real standard Gaussian \(q\)-by-\(R\) with \(R-q=o(\sqrt R)\). Fix \(a>0,\ a_R\to a,\ z=o(1)\) with \(z\ge0\). Then
+\[
+ \limsup R^{-1}\log\Pr\{\operatorname{tr}(GG^\top+zI)^{-1}\le a_R\sqrt R\}
+ \ \le -27/(64a^2).
+\]
+The proof uses the fixed-scale constrained Wishart energy \(I\) and \(\lim_{c\to\infty}c^2 I(c)=27/64\) from the square Wishart calculation above. Put \(h=\lfloor c\sqrt R\rfloor\) for any fixed \(c>0\). On the small-trace event, a uniformly chosen \(h\)-coordinate principal block of the inverse has trace at most \((1+\eta)a_R h\sqrt R/q\) with conditional probability at least \(\eta/(1+\eta)\), by the conditional mean. By permutation invariance, use the first \(h\) rows. Write \(G_0\) for the remaining \(q-h\) rows. On the original event \(\operatorname{tr}(G_0G_0^\top+zI)^{-1}\le a_R\sqrt R\), by principal inverse interlacing. It suffices to bound the small inverse principal block and this latter event together, dropping other parts of the original event.
+
+Condition on \(G_0\) satisfying the trace bound. The inverse principal block is the inverse of \(zI+X P X^\top\) where \(X\) has \(h\) independent Gaussian rows and \(P=I-G_0^\top(G_0G_0^\top+zI)^{-1}G_0\). Its eigenvalues are \(h+R-q\) ones and the rest lie in \([0,1]\) and have sum at most \(z a_R\sqrt R=o(h)\). These statements include \(z=0\) at full row rank. Rotate feature coordinates to diagonalize \(P\); \(X\) remains iid. Use the first \(h\) unit eigenvalues to form a square real Wishart \(W\) of dimension \(h\).
+
+After division by \(h\), the full positive Schur matrix differs from \(W/h\) by a positive perturbation of rank \(o(h)\), a positive matrix of normalized empirical trace at most \(\delta\), and \(zI/h\), except on an event of probability superexponentially small at speed \(h^2\). To see this, floor the classification cutoff at \(\nu_R=\sqrt{z+1/\sqrt R}\to0\). The surplus unit directions and soft weights above \(\nu_R\) have count at most \(R-q+z a_R\sqrt R/\nu_R=o(h)\). The remaining weights \(v_i\le\nu_R\) contribute unscaled trace \(A=\sum_i v_i\chi_h^2\) with independent terms. At Laplace parameter \(1/(4\nu_R)\), \(\log E\exp[A/(4\nu_R)]\le h\sum_i v_i/(2\nu_R)=o(h^2/\nu_R)\). Thus \(\Pr(A>\delta h^2)\le\exp[-(\delta/4+o(1))h^2/\nu_R]\). The assertion is uniform in the conditioning matrices.
+
+For \(M>0\), set \(g_M(x)=\min(M,1/x)\), including at zero. It decreases from \(M\) to zero and is \(M^2\)-Lipschitz. The rank term alters the integral against the normalized empirical spectral measure by at most \(M\,o(h)/h\), by interlacing. For the trace term, eigenvalue monotonicity and the sum of the positive eigenvalue shifts give change at most \(M^2\delta\). Therefore the small inverse principal block event forces
+\[
+ \int g_M\,d\mu_{W/h} \le (1+\eta)ac+M^2\delta+o(1).
+\]
+Apply the bounded-test logarithmic-energy upper bound from its clipped-kernel proof, using the closed constrained set defined by this displayed inequality (an arbitrarily small fixed slack absorbs the \(o(1)\)). Send the slack and \(\delta\) down to zero at fixed \(M\), then \(M\to\infty\). The infimum of the lower-semicontinuous energy over these nested compact sublevel constraints tends to that over \(\int x^{-1}d\mu\le(1+\eta)ac\). The denominator uses the unconstrained quarter-circle trial as before. The superexponentially small tail contributes nothing on this scale. Thus the upper log probability divided by \(R\) is at most \(-c^2 I((1+\eta)ac)\). Send \(c\to\infty\) and then \(\eta\downarrow0\). The argument applies along every sequence \(q\), \(z\) and \(a_R\) under the stated assumptions, giving the corresponding uniform finite-range limsup by subsequence selection. A union bound over the \(N\) row choices now gives the raw Gaussian version with coefficient \(\sqrt{27/(64H_\gamma)}\), since the total count is \(\exp[(H_\gamma+o(1))R]\).
+
+\textbf{Whitening with no coefficient loss beyond the exact aspect factor.} Write a full iid \(N\)-by-\(R\) matrix as \(G=U Y^{1/2}\); \(Y\) has real Wishart law with \(N\) degrees and is independent of \(U\). If the claimed Haar failure has nonvanishing probability along a subsequence, choose a failing \(J\) by a deterministic rule depending only on \(U\). Write \(q=|J|,\ B=U_J U_J^\top>0,\ A=B^{-1}\). The rows of \(B^{-1/2}U_J\) are orthonormal, so conditional on \(U\) the matrix \(H=B^{-1/2}U_JYU_J^\top B^{-1/2}\) is standard Wishart of dimension \(q\) with \(N\) degrees. In particular \(E H^{-1}=I/(N-q-1)\), by the scalar inverse chi-square diagonal law and invariance. Define the raw ridge \(z=u_R(N-q-1)/N\). Then conditional on \(U\),
+\[
+ E\operatorname{tr}(G_JG_J^\top+zI)^{-1}
+ =E\operatorname{tr}[A(H+zA)^{-1}]
+ \le \frac{N}{N-q-1}\operatorname{tr}(N B+u_R I)^{-1}.
+\]
+Indeed \((X^{-1}+zA)^{-1}\) is operator concave in \(X>0\). For \(z>0\) this follows from \(T-T(X+T)^{-1}T\) with \(T=(zA)^{-1}\); \(z=0\) is linear. Jensen applied to \(X=H^{-1}\) gives the inequality. On the failing event the right-hand side is strictly below the raw critical coefficient times \(\sqrt R\), with fixed slack. Conditional Markov thus gives fixed positive probability of finding a raw failing subset with slightly smaller slack. This contradicts the raw simultaneous high-probability result at the \(q\)-dependent vanishing ridges. This proof never selects the Haar subset with knowledge of the independent whitening matrix.
+
+\textbf{A conditional tall version.} For \(e_R,j_R=o(\sqrt R)\), the same lower coefficient \(f(\gamma)\) applies simultaneously to all pairs of disjoint sets \(E,J\) of rows, \(|E|\le e_R,\ |J|=R-|E|+\ell\), \(0\le\ell\le j_R\), in the form
+\[
+ \operatorname{tr}\big[N V_J^\top V_J+u_R I_{R-|E|}\big]^{-1}
+ \ge(f(\gamma)-\epsilon)\sqrt R .
+\]
+Here \(V\) is the remaining frame restricted to an orthonormal basis of the kernel of the rows \(U_E\). Full row rank of \(U_E\) holds almost surely. Conditional on these rows and that kernel basis, \(V\) has orthonormal columns by Parseval and is Haar on its \(N-|E|\) remaining coordinates by orthogonal invariance. For any fixed \(J\), \(V_J^\top V_J\) has the same spectrum as a principal block of size \(R-|E|\) of a Haar rank-\(|J|\) projection in dimension \(N-|E|\): transpose the orthogonal matrix of which \(V_J\) is the rectangular compression. Thus the fixed-block probability bound just proved gives failure probability at most \(\exp[-(H_\gamma+c_\epsilon+o(1))R]\). Indeed the fixed-block parallel-sum/Markov comparison above bounds the Haar lower-tail probability by a constant times the raw fixed-block probability with the normalized failure threshold multiplied by \(N/(N-q-1)\) and an arbitrarily small fixed additional factor. The rate in the raw one-block bound then exceeds \(H_\gamma\) by a fixed amount. Replacing the scale \(N-|E|\) by \(N\) changes the threshold and ridge by \(1+o(1)\). The number of pairs is \(\exp[(H_\gamma+o(1))R]\), since the free sets have only \(\exp(o(R))\) possibilities. This proves the simultaneous claim, including any ridge bounded by the given vanishing sequence.
+
+\paragraph{Trace pairing.}
+For nonnegative matrices \(A,D\) of order \(m\), \(Z=\|A^{1/2}OD^{1/2}\|_F\) is \(\sqrt{\|A\|\|D\|}\)-Lipschitz in the Frobenius metric. Its second moment under Haar rotation is \(\operatorname{tr}(A)\operatorname{tr}(D)/m\) by isotropy. The variance estimate from orthogonal concentration is \(O(\|A\|\|D\|/m)\). Thus if the product of the two effective ranks \(\operatorname{tr}(A)/\|A\|\) and \(\operatorname{tr}(D)/\|D\|\) tends to infinity, the mean of \(Z\) is \(1-o(1)\) times its root mean square. The same concentration inequality gives a lower-tail probability for \(Z^2\) at a fixed relative deficit of at most \(2\exp(-c_\delta\,\operatorname{tr}(A)\operatorname{tr}(D)/(\|A\|\|D\|))\). This also applies to both components of the orthogonal group, by multiplying by a reflection commuting with \(D\). Apply the bound conditional on the eigenvalues of the fixed tested Gram block, before the union over row sets. This preserves independence from the deterministic group loads.
+\section{The direct complementary noise estimate}
+
+For every sequence of prescribed real positive spectra with \(k\to\infty,\ n\ge2k\),
+\[
+             \liminf\sqrt{k}\,\rho_{n,k}\ \ge\
+              f(2)=\frac{3\sqrt3}{16\sqrt{2\log2}}>0.2758 .
+\]
+On any sequence with bounded left-hand coefficient, normalize \(e_{k+1}/e_k=1\) and let \(S=\sum_{i>k}\lambda_i\). The stronger conclusion is \(\liminf\sqrt k\,\rho/S\ge f(2)\). For unrestricted sequences \(S\) can be replaced by \(\min(S,B)\) for any fixed positive \(B\). The comparison is with the optimal orientation for the given spectrum in its original dimension, before taking any dimension limit. The stronger compact-aspect entropy bound may be used in parallel. Haar oracle
+
+\textbf{Truncation and group construction.} It suffices to consider sequences with \(\sqrt k\,\rho\) bounded, so \(H=x_k=O(\sqrt k)\). At any \(\epsilon>0\) clip the tail eigenvalues at \(C_\epsilon/k\), losing at most \(\epsilon+o(1)\) trace, by the prefix argument in the section Localization of the direct and inverse spectra. Denote the retained trace by \(S'\); \(S\ge1,\ S=O(1)\). Let \(L=k^{1/8}\). Cap all head eigenvalues at \(L\), replacing the \(l=O(L)\) below \(L\) by zeros. There are \(r=k-l\) retained heads and \(N=2r\) groups. The \(l\) zero directions can be kept on unused singleton axes. Throwing them away does not change the lower comparison, and a selected zero row provides no information.
+
+In the group-signal subspace of dimension \(N\), put the heads along the columns of an \(N\)-by-\(r\) Haar frame \(U\); put the largest \(r=N-r\) clipped direct tail eigenvalues in its orthogonal complement in independent random internal orientation (the bridge). Their sum is \(S_B\). Deal the remaining tail eigenvalues cyclically in decreasing order to the \(N\) groups; write \(s_i\) for each group's total. Their sum is \(S_U=S'-S_B\), their range is at most the largest dealt atom \(A\), and \(rA\le S_B\). Empty lists are allowed and \(A=0\) when none remain. Each \(s_i\le S_U/N+A=O_\epsilon(1/k)\). In group \(i\) use one signal vector \(v_i\) orthogonal to noise modes carrying its dealt eigenvalues. Choose the orthonormal group coordinates by Schur–Horn so that noise covariance \(B_i\) obeys \((B_i)_{jj}=s_i(v_i)_j^2\); this is hollowing \(\mathrm{diag}(-s_i,\text{dealt eigenvalues})\). Each entry of \(v_i\) is nonzero if the group has positive noise (and the empty group is a one-coordinate group with \(v_i=1\)). Lifting the \(N\) group coordinates along \(v_i\) is an isometry. This constructs exactly the clipped and zeroed spectrum in the available \(n\) dimensions.
+
+Split the constructed matrix into two positive semidefinite matrices. Each has head variances \(L/2\). The first includes the whole bridge, the second the whole within-group noise. At every fixed selection, the squared projection residual of their sum is at least the sum of the two individual residuals, by minimizing the sum of two nonnegative quadratic reconstruction losses over common coefficients. Singularities of the separate matrices cause no issue in this variational formula.
+
+\textbf{Bridge contribution.} In the first matrix, repetitions of any group give the same signal coordinate. Lifting is isometric, so measuring the represented distinct groups gives exactly their \(N\)-dimensional residual; its minimum across at most \(k\) distinct measurements is bounded below by the minimum across exactly \(k\). A common test is thus at size \(k=r+l\), omitting \(r-l\). The compression and Haar trace-pairing proof of the multilevel oracle applies on these \(N\) coordinates with tail rank \(r\), test size \(r-l\), head floor \(L/2\), and clipped bridge weights. The possible null correction is \(lL/2=o(\sqrt r)\); the entropy is \((H_2+o(1))r\). If \(S_B\) stays bounded below, the clipped bridge has effective rank proportional to \(r\) and the proof gives a simultaneous contribution at least \((2 f(2)S_B-o(1))\sqrt r\), in Haar probability. If \(S_B\to0\) the same assertion with additive \(o(\sqrt r)\) follows from nonnegativity. Subsequence compactness covers oscillating masses.
+
+\textbf{Group contribution.} Consider only selected patterns of total original residual at most \(H\); all others exceed the target whenever deriving an upper budget by contradiction, or compare directly with the pattern attaining the minimum (the constructed orientation costs at most \(H\)). In the second matrix the leading latent coordinates have prior covariance \((L/2)I_r\). Their posterior trace lower bounds the residual, since the head coordinates are recovered isometrically from the full vector. A pattern visiting \(d_0\) distinct groups costs at least \((r-d_0)_+ L/2\). Thus \(E\), the groups visited more than once, has size \(e\le k-d_0\le l+2H/L=o(\sqrt r)\). Grant noiseless observations of the corresponding head rows and their group noise. Conditional on these rows the surviving head prior in kernel coordinates is \((L/2)I_{r-e}\). Only the singleton groups matter. Divide their observations by the nonzero signal coordinate; they have independent noise variances \(s_i\). Grant additional distinct noisy measurements, if needed, until their number \(q\) is at least \(r-e\). The resulting \(q=r-e+g\) has \(0\le g\le l\) since at most \(k\) total rows were originally observed, and \(q+e\le N\). All grants can only decrease the posterior trace.
+
+Let \(V_J\) be the \(q\) singleton rows of \(U\) restricted to an orthonormal basis of \(\ker U_E\), let \(M=V_J V_J^\top\), and \(D_J=\mathrm{diag}(s_i:i\in J)\). With positive noise the trace of the surviving posterior is
+\[
+ \operatorname{tr}\big[(2/L)I+V_J^\top D_J^{-1}V_J\big]^{-1}
+  =\operatorname{tr}\big[D_J(M+2D_J/L)^{-1}\big]-g L/2
+  \ge\operatorname{tr}\big[D_J(M+u/N)^{-1}\big]-gL/2
+\]
+where \(u=r^{-1/16}\) suffices for all sufficiently large \(r\) at fixed \(\epsilon\). Zero variances follow by decreasing a positive diagonal noise perturbation to zero, which converges to conditioning on the exact zero-noise observations (diagonalize their observation Gram or use the Moore–Penrose projection). The scalar-regularized lower bound on the right is continuous under this limit. The subtraction is \(o(\sqrt r)\).
+
+For fixed disjoint \(E,J\), condition on \(U_E\); the remaining kernel frame is Haar on \(N-e\) coordinates. The \(r-e\) positive eigenvalues of \(M\) obey the robust fixed-block lower bound by transposition, with rank \(q=r-e+g\) and block size \(r-e\). As in the section Uniform Haar protection with a small ridge, the bound \(\operatorname{tr}(M+u/N)^{-1}\ge N[f(2)-\delta]\sqrt r\) holds with fixed-block failure at most \(\exp[-(H_2+c_\delta+o(1))r]\). There are only \(\exp[(H_2+o(1))r]\) relevant pairs because \(e=o(\sqrt r)\). Conditional on its eigenvalues for this fixed pair, \(M\) is invariant under left rotation in the \(q\)-space, by Haar invariance on its test rows. The diagonal \(D_J\) is deterministic for fixed \(J\); it need not be independent of an adaptively selected subset. Use the square-root trace-pairing estimate above *before* a union over patterns. Whenever \(\operatorname{tr}D_J\) is bounded below, its effective rank is \(\Omega_\epsilon(r)\), and that of the other factor is at least \(c u\sqrt r\). Thus the relative pairing error is \(o_{\mathbb P}(1)\) uniformly on this class (or take each fixed positive accuracy successively).
+
+Cyclic balancing gives \(N\operatorname{tr}D_J/q\ge S_U-(N-q)A\ge S_U-S_B-o(1)\), since \(q=r+o(\sqrt r)\) and every entry is \(O_\epsilon(1/k)\). If \(S_U-S_B\) is bounded below by a positive constant, every tested diagonal meets the effective-rank requirement. Otherwise use nonnegativity and a subsequence argument. The group contribution is at least \((f(2)[S_U-S_B]_+-o(1))\sqrt r\). This and the bridge event hold simultaneously with probability tending to one; independence between their successes is unnecessary.
+
+The two contributions sum to at least \(f(2)(S_B+S_U)\sqrt r-o(\sqrt r)\), since \(2S_B+[S_U-S_B]_+\ge S_B+S_U\). Increase the clipped eigenvalues back to their prescribed values in the constructed orientation, using residual monotonicity. Let \(\epsilon\downarrow0\), divide by the known spectral mean \(k+1\), and use \(r/k\to1\). This proves the original all-dimension statement.
+
+\section{Direct protection at finite and diverging aspect}
+
+Let \(k\to\infty,\ m=n-k\ge k\). Put \(H_\gamma=\gamma\log\gamma-(\gamma-1)\log(\gamma-1)\) and
+\[
+ f(\gamma)=(1-1/\gamma)\sqrt{27/(64H_\gamma)},\qquad f_*=\max_{\gamma>1} f(\gamma)>0.32919 .
+\]
+For every sequence of prescribed positive real spectra, \(\liminf\sqrt k\,\rho_{n,k}\ge f_*\). If \(\sqrt k\,\rho\) is bounded, normalize \(e_{k+1}/e_k=1\) and write \(S=\sum_{i>k}\lambda_i\); the liminf of \(\sqrt k\,\rho/S\) is at least \(f_*\). At \(X=n/k\to X_0<\infty\) the last lower coefficient is at least
+\[
+          \frac{X_0}{X_0-1}\max_{h\in\mathbb N,\ h<X_0} f(X_0/h).
+\]
+The section Inverse protection at finite and diverging aspect proves the identical expression with \(X=n/(n-k)\) when \(n-k\le k\). Thus the lower envelope depends only on the smaller count and aspect, despite the distinct positive-spectrum games. At \(X=2\) the coefficient is about 0.552. The scalar maximum \(f_*\) is the best coefficient from replicating a fixed-aspect Haar frame at diverging aspect. The true deterministic minimax coefficient and matching upper exponent remain open.
+
+It suffices to consider bounded \(\sqrt{k}\rho\), by subsequences. As in the section The direct complementary noise estimate, clip the tail at \(C_\epsilon/k\) losing at most \(\epsilon+o(1)\) trace, cap the heads at \(L=k^{1/8}\), and replace the \(l=O(L)\) smaller heads by zeros. Let \(r=k-l\). Write \(w_j\) for the decreasing clipped tail and \(S'\) for its trace. All comparisons keep the prescribed eigenvectors when increasing eigenvalues back to their actual values.
+
+\subsection*{A finite core with equal noise on its coordinates}
+
+Choose a fixed integer \(h\ge1\) of copies per group and \(N/r\to\gamma>1\), with \(hN\le r+m\). Reserve \(B=N-r\) largest tail weights on the complementary bridge. Use the next \((h-1)N\) weights on contrast directions of \(N\) groups of \(h\) subtypes each. Their mass is \(S_C\). Write \(S_D\) for the remaining fine-scale mass, so \(S'=S_B+S_C+S_D\). In finite aspect one can instead drop a bounded number of unused smallest eigenvalues, losing \(o(1)\). On the normalized group constants use \(r\) heads along a Haar frame \(U\) in \(N\) dimensions, and \(B\) bridge axes in independent internal Haar orientation on \(U^\perp\).
+
+For \(h\ge2\), form \(h-1\) batches of size \(N\) by cyclically dealing the contrast eigenvalues. Their sums \(c_d\) differ by at most the largest clipped weight, hence by \(O_\epsilon(1/k)\). On batch \(d\), realize its eigenvalues as a positive covariance \(A_d\) on \(N\) dimensions with constant diagonal \(c_d/N\), by real Schur–Horn. Take any real orthogonal matrix of size \(h\) with constant first column and remaining contrast columns \(\phi_d\). On the subspace of contrast \(d\) across the groups put \(A_d\), independently of \(U\). The subspaces are orthogonal. After dividing each subtype measurement by its signal loading \(1/\sqrt h\), its contrast-noise variance is
+\[
+    (h/N)\sum_d\phi_d(a)^2c_d=S_C/N+O_{\epsilon,h}(1/k^2)
+\]
+for every group and subtype \(a\), since \(\sum_d\phi_d(a)^2=1-1/h\). No Hadamard matrix is required. The operator norm on any distinct subtypes is at most \(h C_\epsilon/k\) after division, even though their noises may be correlated. If \(h=1\) the contrast term vanishes.
+
+Deal all remaining weights cyclically among the \(hN\) subtypes. Lift each subtype to a unit local signal vector and local noise on its orthogonal complement by the Schur–Horn construction of the bridge proof. Any one physical observation divided by its nonzero local loading has local variance equal to the total \(s_{ia}\) of weights dealt there. The totals differ by at most \(A=w_{hN-r+1}\) (zero if no weights remain). After also dividing by \(1/\sqrt h\), each such variance is \(h s_{ia}\in S_D/N\pm hA\). Local noises are independent between subtypes. For fixed \(h\), all representative noise operators on one row per group are \(O_{\epsilon,h}(1/k)\).
+
+\subsection*{Simultaneous protection}
+
+Split the positive covariance into bridge-only and contrast-plus-local-noise components, each with head variance \(L/2\). At every fixed selection the residual of the sum dominates the sum of residuals by the least-squares variational formula. For the first component all physical copies of a group measure the same coordinate up to a nonzero multiple. Extending its distinct observed groups to \(k\) if necessary gives the bridge contribution \((\gamma f(\gamma)S_B/(\gamma-1)-o(1))\sqrt r\), from the rectangular bridge calculation.
+
+For the second component the minimizing physical pattern costs at most \(H=x_k=O(\sqrt k)\). At most \(e\le l+2H/L=o(\sqrt r)\) groups repeat, since any head direction unobserved by all the distinct group rows costs \(L/2\). On these groups \(E\), reveal for free the \(e\) head values, all local noises, and all \(he\) core subtype noises in those groups. This includes their actual measurements. The surviving head in \(\ker U_E\) has covariance \((L/2)I\). On singleton groups, after both divisions, observation noise has a deterministic positive semidefinite covariance \(D_J\) for each group/subtype pattern, independent of \(U\). Conditioning the core noise on the revelations subtracts on the singleton subtypes a positive matrix of rank at most \(he\), dominated by the original covariance there. Thus its trace loss is at most \(he\cdot h C_\epsilon/k=o(1)\), also with singular revealed covariances. Other groups' local noises are independent of the revealed quantities. If necessary grant distinct extra noisy measurements until the count \(q\) is at least \(r-e\), as in the bridge proof. Then \(q=r-e+j,\ 0\le j\le l\) and
+\[
+  \|D_J\|\le O_{\epsilon,h}(1/k),\qquad
+  (N/q)\operatorname{tr}D_J\ge S_C+S_D-NhA-o(1).                       \tag{1}
+\]
+
+With \(M=V_J V_J^\top\) the Gram of the remaining Haar row frame on \(\ker U_E\), the correlated-noise posterior identity is exactly the rectangular identity used for diagonal noise. It bounds the posterior trace below by \(\mathrm{tr}[D_J(M+u/N)^{-1}]-jL/2\), with \(u=r^{-1/16}\) and \(jL/2=o(\sqrt r)\). Positive semidefinite noise follows by decreasing positive regularization to zero, equivalently by conditioning on noiseless observations. The robust fixed-block inverse trace test for \(M\) uses only the \(\exp[(H_\gamma+o(1))r]\) choices of \(E,J\). For the trace pairing, conditional on \(U_E\), the eigenvectors of \(M\) are rotationally invariant on its \(q\) test rows, for each fixed \(E,J\). Whenever the right side of (1) stays positive, \(D_J\) and \((M+u/N)^{-1}\) have effective ranks at least \(c_{\epsilon,h}r\) and \(c u\sqrt r\). The square-root pairing estimate handles simultaneously both the row tests and all \(h^q\) subtype choices, since \(h\) is fixed. The number of physical replicas can grow arbitrarily: a single normalized local observation per subtype has invariant variance and there is no cross-subtype local correlation. If the right side is nonpositive in the limit, nonnegativity suffices. Combining both components gives the lower coefficient in units of \(\sqrt r\)
+\[
+         f(\gamma)[S'+S_B/(\gamma-1)-NhA]-o(1).                          \tag{2}
+\]
+
+\subsection*{Aspect and dimensions}
+
+For \(n/k\to X_0<\infty\), fix \(h<X_0\) and take \(N=\lfloor(r+m)/h\rfloor\). Set the unused fewer than \(h\) smallest tail weights to zero on unused axes, so \(A=0\). Then \(\gamma=X_0/h,\ S_B\ge(B/m)(S'-o(1))\), and \(B/[(\gamma-1)m]\to1/(X_0-1)\). Equation (2) gives the finite-aspect theorem. The scalar integer lemma in the section Inverse protection at finite and diverging aspect shows its envelope is at least \(f_*\) at every \(X_0\ge2\).
+
+For \(n/k\to\infty\), fix \(\gamma>1\), take \(N=\lfloor\gamma r\rfloor\). Given \(\delta>0\), some fixed dyadic \(h\ge4\) among finitely many choices depending only on \(\delta\) and the mass bound satisfies \(hNw_{hN-r+1}\le\delta\), allowing a subsequence with constant \(h\). Indeed the disjoint integer windows \((hN/2-r,hN-r]\) each contribute at least \((hN/2)w_{hN-r+1}\) to the bounded mass. After more than \(2S'/\delta\) trials at least one works. All windows eventually fit since \(n/k\to\infty\). Use (2), drop the nonnegative bridge bonus, send \(\epsilon,\delta\downarrow0\), then optimize over \(\gamma\). This proof establishes the uniform coefficient on actual finite spectra and uses no interchange of max and a singular limit.
+
+\section{Inverse protection at finite and diverging aspect}
+
+Let \(d=n-k\to\infty,\ k\ge d\), and scale \(\lambda\) so \(e_{k+1}/e_k=1\). Write \(S=\sum_{i>k}\lambda_i\), \(H_\gamma=\gamma\log\gamma-(\gamma-1)\log(\gamma-1)\), \(f(\gamma)=(1-1/\gamma)\sqrt{27/(64H_\gamma)}\), and \(f_*=\max_{\gamma>1}f(\gamma)\). For \textbf{every} sequence of real positive prescribed spectra with \(\sqrt d\,\rho\) bounded,
+\[
+ \liminf \frac{\sqrt d\,\rho_{n,k}}{S}\ \ge\ f_* \ \ge f(6)>0.32919.       \tag{1}
+\]
+Since \(S\ge1\), every sequence, without the boundedness condition, has \(\liminf\sqrt d\,\rho\ge f_*\); the same holds for \(C_{n,k}\) at every joint omission aspect. On \(n/d\to X<\infty\) the stronger coefficient in (1) is
+\[
+ \frac{X}{X-1}\max_{b\in\mathbb N,\ b<X} f(X/b).
+\]
+In particular at balanced aspect \(X=2\) it equals \(2f(2)=3\sqrt3/[8\sqrt{2\log2}]\). At \(n/d\to\infty\) one may choose any fixed \(\gamma>1\) and recover \(f_*\). These are lower bounds for maximum-over-orientations, minimum-over-subsets residuals. Sharpness for unrestricted worst frames remains open.
+
+\textbf{Grouped orientation.} By the section Localization of the direct and inverse spectra, on any bounded-coefficient sequence \(S\) is bounded, the decreasing inverse list \(w\) has \(d+O(1)\) values at least 2, \(\sum_{w_i<2}w_i=O(1)\), and \(\lambda_{k+t}\le C/\sqrt{dt}\) uniformly on \(d^{1/3}\le t\le d\), with \(\lambda_{k+1}=O(d^{-1/2})\). The strong inverse threshold \(d^{-1/8}\) therefore gives \(R=d+O(d^{1/8})\) strong axes, and all remaining axes have weak total \(S_w=O(1)\) and maximum \(u_w\le d^{-1/8}\).
+
+Set \(N=\lfloor n/b\rfloor\) at finite aspect, using any fixed integer \(1\le b<X\). At diverging aspect put \(b=\lfloor n/(\gamma R)\rfloor,\ N=\lfloor n/b\rfloor\). Then \(N/R\to\gamma>1\), equal to \(X/b\) in the finite case. Partition all \(n\) physical rows into \(N\) groups of sizes differing by at most one, giving \(a_N=N\lfloor n/N\rfloor/(k+1)\to X/(X-1)\), interpreted as one at infinite \(X\). On the normalized group constants assign the \(R\) strong axes following a real \(N\)-by-\(R\) Haar frame \(U\) and an independent right rotation \(O\in SO(R)\); assign \(N-R\) weak bridge axes to their orthogonal complement. Deal remaining weak eigenweights cyclically in decreasing order into the groups, and use real Fourier axes on their contrasts. Every one of the original eigenvalues is used. The construction and row scaling are exactly the finite group construction in the first omission bound.
+
+A low-cost omitted set has cost \(\le(k+1)h\) with \(h=O(d^{-1/2})\). After congruence scaling by \(\sqrt{N g_i}\) on physical rows in group \(i\) of size \(g_i\), its inverse trace is at most \(h/a_N\). If \(v\) rows are redundant within the same group, their contrast space yields \(v\le4(h/a_N)(S_w+Nu_w)=O(d^{3/8})\), by the diagonal Fourier bounds and reciprocal convexity as shown in the inverse construction in Section~\ref{sec:finite-localization-inputs}. The \(s=d-v\) distinct representatives at indices \(J\) thus have scaled inverse trace at most \(h/a_N\). Their covariance is at most
+\[
+ N U_J O W O^\top U_J^\top+D I,\qquad D=2S_w+3Nu_w=O(d^{7/8}),
+\]
+where \(W\) is diagonal with the actual \(R\) strong inverse eigenweights. Principal interlacing gives the correct direction after keeping only one row per group.
+
+\textbf{Capping the anisotropy while retaining its mass.} Fix \(0<\epsilon<1\). By localization the sum of the first \(\epsilon d\) original direct tail weights is \(O(\sqrt\epsilon)+o(1)\), by summing the displayed quantile and treating the first \(d^{1/3}\) indices with the maximum bound. All later tail weights are \(\le B_\epsilon/d\) for a constant \(B_\epsilon\) independent of \(d\). Let \(A=\min(W^{-1},(B_\epsilon/d) I)\), componentwise on the diagonal. The first \(d\) strong inverse axes correspond to precisely the original direct tail; any extra axes past those \(d\) add nonnegative entries. Consequently \(S-O(\sqrt\epsilon)-o(1)\le\operatorname{tr} A\le O_\epsilon(1)\). Replacing \(W\) by \(A^{-1}\) and \(D\) by \(D_*=d^{15/16}\) increases the covariance, making it sufficient to lower-bound the inverse trace after replacement.
+
+For completeness, set \(u=B_\epsilon d^{-1/16}\). The nonzero spectra of \(U_J O A^{-1} O^\top U_J^\top\) and \(A^{-1/2}O^\top U_J^\top U_J O A^{-1/2}\) agree including multiplicities away from zero. The exact trace identity and Loewner monotonicity therefore imply
+\[
+ \operatorname{tr}(N U_J O A^{-1} O^\top U_J^\top+D_*I_s)^{-1}
+ \ \ge \ \operatorname{tr}\big[O A O^\top(N U_J^\top U_J+uI_R)^{-1}\big]
+        -(R-s)/D_* .                                                       \tag{2}
+\]
+Indeed the exact right trace before bounding the ridge contains \(D_* O A O^\top\) in place of \(uI_R\). The rectangular correction is \(O(d^{3/8-15/16})=o(d^{-1/2})\). The identity still holds for singular row sets; the positive ridge keeps every inverse well-defined.
+
+\textbf{One right rotation protects every group subset.} With high probability over \(U\), all \(M_J=(N U_J^\top U_J+uI_R)^{-1}\) at \(|J|\le R\) have \(\operatorname{tr}M_J\ge(f(\gamma)-o(1))\sqrt R\). Apply the section Uniform Haar protection with a small ridge to square sets, then complete each smaller set to a square set by adding rows. We have \(\|M_J\|\le1/u\). Conditionally on \(U\), consider \(Z_J=\|A^{1/2}O^\top M_J^{1/2}\|_F\), a Lipschitz function for the Hilbert–Schmidt metric with Lipschitz constant at most \(\sqrt{B_\epsilon/(du)}\). Haar on \(SO(R)\) has \(EZ_J^2=\operatorname{tr}A\operatorname{tr}M_J/R\) by isotropy. Real orthogonal concentration gives both \({\rm Var}\,Z_J\le C B_\epsilon/(Rdu)\) and a lower tail at a fixed relative deviation from \(\sqrt{EZ_J^2}\) with failure probability at most \(C\exp(-c_\epsilon d^{3/2}u)\). For this apply the Lipschitz inequality about the mean, integrate both tails to bound variance and compare the mean to the square root of its second moment. We take \(\epsilon\) small enough that \(\operatorname{tr}A\) is bounded below, as \(S\ge1\). Since \(d^{1/2}u\to\infty\) and \(N=O(d)\), the failure is \(o(1)\) even after summing over all \(2^N\) subsets. Only the orthogonal concentration inequality is imported here. Meckes, Theorem 5.17
+
+Choose such \(U,O\). Inequality (2) yields \(h/a_N\ge (1-o(1))\operatorname{tr}A\, f(\gamma)/\sqrt d-o(1/\sqrt d)\), first at any fixed concentration tolerance and then sending that tolerance to zero. Taking the game budget \(h=\rho\) is legal because the optimizing orientation gives an upper bound on the best subset cost in every one of these test orientations. Send \(\epsilon\downarrow0\) to recover all of \(S\) and the coefficient \(a_N f(\gamma)\).
+
+\textbf{Integer replication loses no universal coefficient.} A maximizer \(g\) of \(f\) exceeds 3, by the one-turn derivative criterion in the projection comparison and \(f(6)>f(3)\). Its stationarity gives \(H'_g/H_g=2/[g(g-1)]\). If \(1<X\le g\), choose \(b=1\), giving \(X f(X)/(X-1)=\sqrt{27/(64H_X)}\ge f(g)\). Otherwise set \(b=\lfloor X/g\rfloor\ge1,\ t=X-gb\in[0,g)\). Concavity of \(H\) yields
+\[
+ H_{X/b}/H_g\le 1+\frac{2t}{b g(g-1)}.
+\]
+Squaring \(X f(X/b)/(X-1)\ge f(g)\) and using that bound reduces to the nonnegativity of
+\[
+ P=bg(t+g-1)[2gb(g-1)+(2g-1)t-g+1]-2t(g-1)(X-1)^2.
+\]
+As a polynomial in \(b-1\), its leading coefficient is \(2g^2(g-1)^2>0\). The linear coefficient is a concave quadratic on \(0\le t\le g\), with endpoints \(g(g-1)^2(4g-1)\) and \(g(2g-1)(2g^2-2g+1)\). The constant coefficient has second derivative \(-2(2g^2-7g+4+6(g-1)t)<0\) for \(g\ge3\) and has endpoints \(g(g-1)^2(2g-1)\) and \(g(2g-1)^2\). Both lower-degree coefficients are therefore positive throughout. This proves the claimed universal bound, with a strict integer-margin gain at every finite limiting aspect. It does not prove \(f_*\) is the sharp coefficient for arbitrary deterministic orientations.
+
+The concentration step is valid on one connected orthogonal component; right multiplication by a fixed diagonal sign commuting with \(A\) would give the same observable on the other component. All constructed spectral orientations are real.
+
+\section{Comparison with deterministic design coefficients}
+
+Let \(B_*=\liminf_{d\to\infty}\beta_d/\sqrt d\), possibly \(+\infty\). For either thin side take any positive-spectrum sequence with smaller count \(b\to\infty,\ n/b\to\infty\). Then
+\[
+ \liminf\sqrt b\,\rho\ \ge\
+ \begin{cases} B_*/2,&b=m\text{ (omissions)},\\ B_*/26,&b=k\text{ (selections)}. \end{cases}               \tag{1}
+\]
+For the omission inequality the proof below gives a sharper shape-sensitive tail maximum. On any schedule \(n_d/d\to\infty\) indexed by *every integer* \(d\), the liminf of the scaled unrestricted spectral infima on either side is at most \(B_*\) by the matched two-level upper construction. On a sparse schedule covering only some counts \(d_i\), the same upper comparison is to \(\liminf_i\beta_{d_i}/\sqrt{d_i}\); the lower bounds in (1) still hold. This is a comparison of \textbf{leading lower limits}, not of upper limits or exact pointwise coefficients. When the coefficient \(B_*\) is infinite, (1) says no bounded scaled subsequence is possible. For finite \(B_*\) the prior unconditional universal floor should also be retained.
+
+\textbf{Reserve and one partially observed deterministic frame.} Pass to a subsequence with \(\sqrt b\,\rho\to a<\infty\) and scale \(e_{k+1}/e_k=1\). Put \(v_j=\lambda_{k+j}\), \(S=\sum v_j\), and \(V=\sum_{i\le k}(1+\lambda_i)^{-1}=O_a(1)\). Isolate the \(l\) head eigenvalues below \(b^{-1/8}\). Their number is bounded; pass to a constant value. They give \(l\) deterministic holes in the spectral count law, implying \(\liminf S\ge l+1\) by the adjacent-mass formula. Reserve the next weakest \(p=\lceil k b^{-1/8}\rceil\) head eigenvalues in a single block with equal inverse diagonal. Its inverse trace before division by \(p\) is at most \((1+b^{1/8})V\), so omitting a single coordinate there costs \(\gtrsim_a k b^{-1/4}\), exceeding the total budget \(H=(a+o(1))(k+1)/\sqrt b\). The remaining \(k'=k-l-p=(1-o(1))k\) large heads all have eigenvalues at least \(L\gtrsim_a p\), since at least \(p\) head terms contributing to \(V\) have eigenvalue at most \(\lambda_{k'}\). In particular \(L/\sqrt b\to\infty\).
+
+Fix \(s/b\to z>0\) with \(s\le m\), keep the first \(s\) tail modes, and isolate every other tail mode as a singleton. The active \(k'+s\) physical coordinates admit the inverse group construction with just one hard \(N\)-by-\(s\) Parseval frame, where \(s<N\le k'+s\). Its designated inverse weights are at most \(w=1/v_s\); head weights have sum \(O_a(1)\) and maximum \(1/L\). Write \(a_0=N\lfloor(k'+s)/N\rfloor\) and \(D=O_a(1+N/L)\). At least \(s-l\) active rows must be omitted. Keep exactly this many and perform the same group scaling. If \(N=O_z(b)\) and \(a_0\asymp k\), repetitions are impossible since their cost would require \(1\le O(H/a_0)(1+N/L)=o(1)\). On the distinct representatives the scaled inequality gives
+\[
+ \operatorname{tr}\big[U_JU_J^\top+(D/Nw)I\big]^{-1}
+       \le NwH/a_0 .
+\]
+The ridge times this bound is \(DH/a_0=o(1)\). Removing it therefore multiplies the bound by only \(1+o(1)\), uniformly even for very small \(v_s\); the test itself guarantees independent rows. Determinant-weighted partial completion at \(|J|=s-l\) now gives
+\[
+ (1+o(1))(l+1)\,\frac{wH}{a_0}
+       \ge \frac{B_{N,s}}N-\frac{l(N-2s+l+1)}N
+       \ge \frac{\xi_{N,s}}N\,\beta_s-O_l(1).                              \tag{2}
+\]
+The term subtracted is bounded also when \(N<2s\). Set \(B'<B_*\) positive and finite, so eventually \(\beta_s\ge B'\sqrt s\). Such \(B'\) exist by the Haar lower bound. They may be arbitrarily large when \(B_*=\infty\).
+
+\textbf{Omission-thin case.} For \(b=m,\ k/m\to\infty\), choose \(N=\lfloor Gs\rfloor\) for any fixed \(G>1\). Then \(a_0/k\to1,\ \xi_{N,s}/N\ge (1-1/\sqrt G)^2-o(1)\). Sending \(G\to\infty\) in (2) gives for every \(s/b\to z\in(0,1]\)
+\[
+ \limsup b v_s\le \frac{a(l+1)}{B'\sqrt z}.
+\]
+Integrate on \(z\in[\epsilon,1]\) by bounded convergence in the upper-limit form, using the bounded quantile at \(\epsilon\). The discarded first \(\epsilon b\) atoms contribute \(O_a(\sqrt\epsilon)+o(1)\) by the section Localization of the direct and inverse spectra. Hence \(\limsup S\le 2a(l+1)/B'\), and \(S\ge l+1-o(1)\) proves (1) after \(B'\uparrow B_*\). More sharply, along a chosen subsequence the plateau constraint bounds \(\limsup \sqrt{bs}\,v_s\) by \(a(l+1)/B'\) for every macroscopic rank. With asymptotically uniform tail \(m v_m/S\to1\), (2) at \(s=m\) gives \(a\ge B_*\). The matched two-level upper realizes coincidence of lower limits within the class admitting uniformly flat tails, on any schedule covering every count.
+
+\textbf{Selection-thin case.} Here \(b=k,\ m/k\to\infty\). At \(s/k\to z>0\) choose \(N=k'+s\) so \(a_0=N\) and \(\xi_{N,s}/N\ge(1-\sqrt{z/(1+z)})^2-o(1)\). Equation (2) gives
+\[
+ \limsup k v_s\le \frac{a(l+1)}{B'} F(z),\qquad
+ F(z)=\frac{(\sqrt{1+z}+\sqrt z)^2}{\sqrt z}.
+\]
+Write \(u=1/4,\ C(u)=\int_0^u F(z)\,dz=2\sqrt u+\tfrac43u^{3/2}+\tfrac43[(1+u)^{3/2}-1]\). The same small-prefix bound and integration give \(\limsup T_{\lfloor uk\rfloor}\le a(l+1)C(u)/B'\).
+
+Use the direct shield with \(g=2(l+1)\) blocks, \(t=\lfloor k'/g\rfloor\), put the at most \(g-1\) leftover heads into the reserve, and \(h=\lfloor Gt\rfloor,\ G=5/2,\ N=gh\). Isolate the first \(\lfloor uk\rfloor\) tail weights. Use the \textbf{smallest} \(N-gt=O(k)\) tail weights for the complementary axes; their sum is \(o(1)\) since \(m/k\to\infty\) and \(S=O_a(1)\). Deal the others cyclically. For their least group sum \(\eta\),
+\[
+ \liminf N\eta\ \ge (l+1)[1-(a/B')\{C(u)+G F(u)\}].
+\]
+If the right member is nonpositive it already supplies the desired conclusion. Otherwise all pile sums are positive. Because \(D_0,L\gg H\), the direct finite bound implies \((g-l)\eta B_{h,t}\le(1+o(1))H\) by undoing the scalar ridge. Use \(B_{h,t}\ge\xi_{h,t}\beta_t\), \(t/k\to1/g\), and \((g-l)(l+1)/g^{3/2}\ge1/\sqrt2\). Rearrangement gives
+\[
+ a/B'\ \ge\big[C(1/4)+\tfrac52 F(1/4)+\sqrt2/(1-\sqrt{2/5})^2\big]^{-1}
+       > 1/26 .
+\]
+The last comparison already follows from \(C(1/4)<1.7,\ F(1/4)<5.24,\ \sqrt2/(1-\sqrt{2/5})^2<10.49\), verified by squaring positive sides. Let \(B'\uparrow B_*\). This proof compares arbitrary multilevel spectra directly with the deterministic adversarial coefficient, independently of whether its square-root upper order is true.
+
+\subsection*{All joint aspects, with absolute loss}
+
+For \textbf{every} positive-spectrum sequence with \(b\to\infty\), (1) extends with \(B_*/12\) on the omission side \(m\le k\) and \(B_*/33\) on the selection side \(k\le m\). In particular the infimum over all dimensions and arbitrary multilevel spectra has square-root lower-limit coefficient within an absolute factor 33 of \(B_*\). Unlike an order-only equivalence, the comparison holds with these same numerical constants regardless of the size of \(B_*\).
+
+For \(m\le k\), use (2) on \(s/m\to z\in(0,1]\). Write \(n_0=k'+s\), \(h=\max(1,\lfloor n_0/(4s)\rfloor)\), \(N=\lfloor n_0/h\rfloor\). Then \(N=O(s)\) and \(a_0/n_0\to1\) since \(N h\ge n_0-h\), \(h/n_0=O(1/s)\). On \(n_0/s\ge4\) we have \(N/s\ge4-o(1)\), hence \((a_0/k)(\xi_{N,s}/N)\ge 1/4-o(1)\). On \(n_0/s<4\), \(h=1\) and along any convergent aspect \(n_0/s\to x\in[2,4]\) the product's lower limit is at least
+\[
+ \frac{x}{x-1}(1-1/\sqrt{x})^2
+       =\frac{\sqrt{x}-1}{\sqrt{x}+1}\ge 3-2\sqrt2.
+\]
+Thus the integrated quantile proof loses at most \(1/(3-2\sqrt2)\) in its pointwise coefficient, giving \(a/B_*\ge(3-2\sqrt2)/2>1/12\) when \(B_*<\infty\), with the same divergence conclusion when it is infinite.
+
+For \(k\le m\), the plateau proof through \(z=1/4\) did not use thin aspect. For the diffuse part use \(G=9/4\). Bound the \(N-r\) auxiliary weights in aggregate by \((N-r)v_{\lfloor k/4\rfloor+1}\) even at finite aspect. This replaces \(G F(1/4)\) by \((2G-1)F(1/4)\). If fewer than \(N-r+N\) tail weights remain, their entire residual mass is at most \((2N-r)v_{\lfloor k/4\rfloor+1}\), which is exactly the case where the resulting lower bracket need not be positive; when that bracket is positive all the required allocations exist. Repeating the scalar comparison gives
+\[
+ a/B'\ge [C(1/4)+(7/2)F(1/4)+9\sqrt2]^{-1}>1/33 .
+\]
+This proves the all-aspect assertion with the same subsequence conventions as (1). At fixed selection count \(k\to\infty\) the original \(c_k=\inf_{n>k}C_{n,k}\) also has \(\liminf\sqrt k\,c_k\ge B_*/33\): any bounded scaled near-minimizer has \(b\to\infty\) by the finite uniform bounds, and \(\sqrt k\ge\sqrt b\). Together with the matched boundary upper this gives
+\[
+ \boxed{\quad \max(f_*,B_*/33)\le\liminf_k\sqrt k\,c_k\le B_* .\quad}
+\]
+The stronger sharp endpoint equivalence at \(f_*\) is a separate consequence of finite direct protection.
+
+\section{The common coefficient endpoint}
+
+Let \(b=\min(k,n-k)\to\infty\) and normalize \(e_{k+1}/e_k=1\). Write \(T_s=\sum_{j=1}^s\lambda_{k+j}\) for \(s\le m=n-k\), \(S=T_m\). Define
+\[
+ A(X)=\frac{X}{X-1}\max_{h\in\mathbb N,\,h<X} f(X/h),\qquad
+ A(\infty)=f_*=\max_{\gamma>1} f(\gamma).
+\]
+The finite-aspect comparison in the section Inverse protection at finite and diverging aspect is strict at every \(2\le X<\infty\): for \(X\le g\) use \(1>1-1/g\) at the maximizing \(g\); for \(X\ge g\) the last squared-polynomial inequality is strict. In particular, \textbf{if any} sequence actually has \(\sqrt b\,\rho\to f_*\), then
+\[
+ n/b\to\infty,\quad S\to1,\quad \sum_{i\le k}1/\lambda_i\to0 .
+\]
+Finite-aspect compactness and the section Direct protection at finite and diverging aspect give the first two conclusions. The neighboring-count identity for the critical spectral law gives the last one by the equality analysis in the section Localization of the direct and inverse spectra. These necessary assertions could be vacuous if the true deterministic coefficient is strictly larger.
+
+\textbf{Selection-thin shape.} If \(k\le m\) along such a sequence, then for every fixed \(c>0\),
+\[
+                 \sum_{j\le\lfloor ck\rfloor}\lambda_{k+j}\longrightarrow0 .
+\]
+In fact on any bounded-coefficient sequence with \(m/k\to\infty\), any fixed \(\gamma>1\), and \(r=k-O(k^{1/8})\), (2) of the section Direct protection at finite and diverging aspect retains the favorable term from the bridge. Its mass is the largest \(N-r=(\gamma-1+o(1))k\) *clipped* direct tail eigenweights, losing at most an arbitrary \(\epsilon+o(1)\) relative to the corresponding untruncated prefix. Replacing this cutoff by \(\lfloor(\gamma-1)k\rfloor\) costs \(o(1)\) using \(\lambda_{k+\lfloor(\gamma-1)k/2\rfloor}=O_\gamma(1/k)\). Thus
+\[
+ \liminf\left[\sqrt k\,\rho -
+       f(\gamma)\left(S+\frac{T_{\lfloor(\gamma-1)k\rfloor}}{\gamma-1}\right)\right]\ge0 .
+\]
+Taking \(\gamma=g\) a maximizer and \(S\to1\) forces the indicated prefix mass to vanish. Every larger fixed multiple follows from monotonicity of the tail averages. Hence all of the normalized diffuse tail mass escapes beyond every fixed multiple of the selection count. In particular \(k\lambda_{k+\lfloor c k\rfloor}\to0\). This conclusion concerns mass concentration; it does not require every individual tail eigenvalue to be \(o(1/k)\).
+
+\textbf{Omission-thin shape.} If \(m\le k\) instead, \(k/m\to\infty\), and \(\sqrt m\,\rho\to f_*\), then for every \(0<v\le1\),
+\[
+  \limsup T_{\lfloor vm\rfloor}\le\sqrt v .
+\]
+The following profile test applies more generally to any bounded-coefficient sequence. Consider \(s/b\to v>0\) finite, with \(s\le m\), put \(b'=\min(s,k)\), and take a subsequence where \(X'=(k+s)/b'\to X'_0\in[2,\infty]\). If \(T_s\to\theta'>0\), then
+\[
+ \liminf\left(\sqrt b\,\rho-A(X'_0)\sqrt{b/b'}\,T_s\right)\ge0.              \tag{1}
+\]
+To prove this, protect the prescribed prefix of \(k+s\) eigenvalues at its own optimal orientation, and retain the original suffix as singletons. Selecting any suffix coordinate can be replaced by a previously unselected prefix coordinate, since each prefix conditional marginal saving is at least \(\lambda_{k+s}\), which is at least the singleton cost. Hence the global optimal-orientation residual \(x_k\) dominates that of the prefix (and actually also the unused suffix trace). In the notation of the spectral law the head probabilities and their limiting law \(H\) are exactly unchanged by restricting the original list at fugacity one. The prefix tail success probabilities have maximum \(o(1)\) and sum tending to \(\theta'>0\). After subsequence extraction its ESP quotient \(E'=e_{k+1}/e_k\) therefore tends to \(\Pr(\mathrm{Pois}(\theta')-H=1)/\Pr(\mathrm{Pois}(\theta')-H=0)\), strictly positive and finite. Consequently its normalized coefficient \(\sqrt{b'}\,x'_k/[(k+1)E']\) is bounded, so the mass-weighted joint theorem applies there. Its normalized tail is \(T_s/E'\); cancelling \(E'\) and multiplying by \(\sqrt{b/b'}\) proves (1). When \(T_s\to0\) the displayed bound is automatic. At \(s=\lfloor vm\rfloor\), \(b=m,\ k/m\to\infty\), (1) yields the claimed shape restriction. It permits nonflat tail eigenvalues.
+
+None of these tests supplies a spectrum reaching \(f_*\): they identify restrictions on candidates at the particular endpoint actually proved as a lower bound. The full profile test (1) also constrains scales above that endpoint, without a conjectural equality assumption.
+
+\end{document}
+

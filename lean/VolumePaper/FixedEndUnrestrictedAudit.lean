@@ -1,0 +1,15 @@
+import VolumePaper.FixedEndUnrestrictedTheorem
+
+#print axioms VolumePaper.FixedEnd.unrestricted_limits
+#print axioms VolumePaper.FixedEnd.unrestricted_direct_limit
+#print axioms VolumePaper.FixedEnd.unrestricted_inverse_limit
+#print axioms VolumePaper.FixedEnd.unrestricted_direct_lower
+#print axioms VolumePaper.FixedEnd.unrestricted_inverse_lower
+#print axioms VolumePaper.FixedEnd.direct_trial_set_unit_dust
+#print axioms VolumePaper.FixedEnd.inverse_trial_set_unit_dust
+#print axioms VolumePaper.FixedEnd.direct_support_game
+#print axioms VolumePaper.FixedEnd.inverse_support_game
+#print axioms VolumePaper.FixedEnd.direct_positive_flat_trial_original
+#print axioms VolumePaper.FixedEnd.inverse_positive_flat_trial
+#print axioms VolumePaper.FixedEnd.zero_rank_design
+#print axioms VolumePaper.FixedEnd.zero_rank_inverse_game

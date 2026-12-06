@@ -1,0 +1,95 @@
+\subsection*{Exact leaf predicates and replay}
+On a box with variables \(b,h,A,B,F\), let \(u=e_2(\nu)\) and \(v=e_3(\nu)\), where \(\nu\) is the ordered tail of mass one. The direct mean is
+\[
+ y_2=3\,\frac{b^2+(1+h)bu+hv}{b^2+(1+h)b+hu}.
+\]
+The bounds on \(u,v\) in the tests are obtained from the power sums \(s_j=\sum_i\nu_i^j\), via \(u=(1-s_2)/2,\ v=(1-3s_2+2s_3)/6\), or by bounding the quotient itself using water filling. Given decreasing lower constraints on successive leading tail coordinates, the water-filled vector is the constant vector with constrained entries lifted to their required lower bounds and the free water level lowered to maintain total mass one. Its prefix sums are bounded above by those of every feasible sorted vector, by the lower-coordinate constraints and concavity of prefix sums. The elementary symmetric quotient is Schur concave (see Theorem 2.1 of the article), so this replacement supplies a mean upper bound. The mean is also increasing in either head, so one may evaluate with upper \(b\) and lower \(h\), taking the continuous extension when \(h=0\). Positive denominators are required before cross multiplication. The production evaluation is integer-valued with grid \(S_0=10^9\); multiplication and division in each endpoint expression round toward the endpoint being enclosed.
+
+\paragraph{Domain clipping and coverage.}
+In the five-coordinate and padded trees the actual point has \(0<h\le1\), \(b\ge A\ge B\ge F\ge0\), and the ordered tail has mass one. In a padded box let \(N=d+3\) bound the actual tail length; integer endpoints below are in units of \(S_0\). The new upper endpoints are
+\[
+ I=\min(A_+,b_+,S_0-B_--F_-),\quad
+ J=\min(B_+,I,S_0-A_--F_-),\quad
+ K_F=\min(F_+,J,S_0-A_--B_-).
+\]
+The new lower endpoints are
+\[
+\begin{aligned}
+ A_-^{\rm new}&=\max(A_-,B_-,F_-,\lfloor S_0/N\rfloor,S_0-(N-1)J),\\
+ B_-^{\rm new}&=\max(B_-,F_-,\lfloor(S_0-I)/(N-1)\rfloor),\\
+ F_-^{\rm new}&=\max(F_-,\lfloor(S_0-I-J)/(N-2)\rfloor).
+\end{aligned}
+\]
+These follow from the order, the sum on the first three coordinates, and the upper bound on the number of remaining coordinates. The special five-coordinate rule is obtained by using exact tail length three and its mass equality. The four-variable onset box uses the first two order and mass constraints. Each split keeps both closed children. For an ordinary midpoint take the integer floor of the average of the endpoints. A fractional cut uses its recorded integer location and the same closed-child rule. Thus a reversed coordinate interval certifies an empty feasible box, and clipped children are sound even if one contains no feasible spectrum.
+\paragraph{Five-coordinate templates.}
+A template must be present in the indexed deck. It gives a product of reflections \(I-2zz^\top/(z^\top z)\) for nonzero integer vectors \(z\). For each of the ten row pairs, use its exact squared wedges and form the denominator and shifted numerator of the residual displayed above, using coordinate lower endpoints for the spectral entries. This gives a lower bound by monotonicity of the least-squares residual in the diagonal spectral weights. In the direct check the denominator must be positive at that lower corner. Test the lower-corner residual against the corresponding upper mean, using the rational target \(7561552812809/9000000000000>(11+\sqrt{17})/18\). More explicitly, write the upper mean as \(P/Q\), with \(Q>0\), put \(L=S_0 h_+^{\rm int}\), and let \(X=L\lambda^-\) at the lower endpoint. For each positively scaled integer wedge row \(w_{rs}\), require
+\[
+ \sum_{r<s} w_{rs}X_rX_s>0,\qquad
+ \sum_{r<s} w_{rs}X_rX_s
+    [9000000000000\,Q(\textstyle\sum_iX_i-X_r-X_s)-7561552812809\,P L]\ge0 .
+\]
+This is precisely multiplication by the positive common denominators. The rational isolation is obtained by squaring \(18(7561552812809/9000000000000)-11>0\) and comparing with \(17\). Cached rows are linked to the reflection deck by exact coefficient identities, not by floating point approximations. The alternative analytic leaves use the prefix, four-row, Soules, deletion, tilted pair, fixed-core or grouped merits. For an absolute merit the tests separately enclose \(y_2\) from above and the orientation payoff from below. For relative deletion and tilt they compare the lower gain and the upper relative correction before dividing, under the sign conditions in the corresponding deletion or tilt formulas. The tests use a single witness for all pairs on a given leaf.
+
+\paragraph{Mean envelope for the analytic five-row tags.}
+In physical units let \(l_A=A_-\), \(l_B=B_-\); when the third-coordinate flag is set, replace both by their maxima with \(F_-\). Set \(x=\max(l_A,l_B,1/3)\), \(j=\max(l_B,(1-x)/2)\), and \(r=1-x-j\). As in the water-filling argument this gives upper moments \(U=e_2(x,j,r)\), \(V_3=e_3(x,j,r)\) and an absolute quotient bound. Let \(F_c=F_+\) with the third-coordinate flag, and \(F_c=B_+\) otherwise. A lower moment is
+\[
+ \underline u=\max\left(0,(1-A_+)/2,
+     [1-A_+^2-B_+^2-F_c(1-A_--B_-)]/2\right).
+\]
+Indeed each squared tail entry is at most \(A_+\) times that entry, and separately the last squared entry is at most \(F_c(1-A_--B_-)\). The relative mean enclosure is
+\[
+ 3\frac{b_++U}{1+b_+}\frac{1+2L/3}{1+L},
+ \qquad L=\frac{h_-(1+\underline u/b_+)}{1+b_+}.
+\]
+It bounds \(y_2(b+U)/(b+u)\) above by Newton's inequality, hence also bounds \(y_2\) itself. The common absolute payoff target can therefore use the smaller of the two enclosures. For the absolute deletion and tilt tags the auxiliary moment witness must be no greater than \(\underline u\). For relative deletion and tilt the common correction \((1+2L/3)/(1+L)\) is tested against the respective merit, using the endpoint ratio in the preceding paragraph. Each interval guard is evaluated on the clipped receiving box.
+
+\paragraph{Six-coordinate leaves.}
+The six frame rows are arranged in three groups of two, with common core columns on the symmetric directions and opposite contrast columns. Check that the three integer core columns have strictly positive square norms and pairwise zero inner products. With lower bounds \(b_-,A_-,B_-,F_-\), upper \(h_+\), and upper bounds \(A_+,B_+,F_+\), use
+\[
+ \lambda^-=(b_-/h_+,\,b_-,\,A_-,\,B_-,\,F_-,\,\max(0,1-A_+-B_+-F_+)).
+\]
+Require \(h_+>0\). For a pair inside a group, use the same corner but cancel its contrast eigenvalue in both numerator and denominator. In the shifted numerator the residual spectral sum still omits the two wedge indices. Equivalently set the canceled coordinate's \(\lambda\) factor to one for wedge products involving that coordinate while leaving its residual-sum contribution absent. The positive-coefficient wedge weights are scaled to integers by the common product of column norm squares. A positive row divisor may be applied to both signs. The six representative pairs are \((0,3),(1,4),(2,5),(0,1),(0,2),(1,2)\); row sign changes and group symmetry give the others. With target payoff \(K/S_0\), acceptance requires a positive denominator and nonnegative shifted numerator for each representative, as well as a water-filled mean bound at most \((K/S_0)/(5/6+1/360000000)\). For the thin-last leaf the integer test \(1000(S_0-A_-^{\rm int}-B_-^{\rm int}-F_-^{\rm int})\le S_0\) bounds the last coordinate by \(1/1000\); the thin-last comparison uses the strict five-row bound. In detail, let \(q=\lambda_6\) and let \(x',y'\) be the five-coordinate prefix values. By the projection and mean comparisons \(x_2\ge x'> (21/25)y'\), \(y_2\le y'+3q\), and \(y'\ge 1-q\). Since \((21/25-5/6)(1-q)>(5/6)3q\) for \(0\le q\le1/1000\), this proves the strict six-row target. The remaining ordinary and water leaves reuse the grouped analytic comparison. The exact six-row entry points are \textnormal{sixCachedUse}, \textnormal{sixCachedSigns} and \textnormal{actual\_six\_forest}.
+
+\paragraph{Padded fixed-core leaves.}
+Write \(N=d+3\) for the target rounded tail count used by the verifier and let \(g\) be the certified lower cyclic load (the integer value \textnormal{fiveFloor}. In grid units this is the maximum of
+\[
+ 0,\quad
+ \left\lfloor\frac{S_0-A_+-2B_+}{3}\right\rfloor,\quad
+ S_0-A_+-2pB_+,\quad
+ \left\lfloor\frac{S_0-A_+-B_+-F_+}{3}\right\rfloor,\quad
+ S_0-A_+-B_+-(2p-1)F_+
+\]
+with \(p=\lfloor(N+1)/3\rfloor\). The first two nontrivial bounds use the largest entry after removing \(A\): cyclic loading gives discrepancy at most that entry, and each other bin uses at most \(p\) items. For the third bound, write the cyclic loads after removing \(A\) as \(q_0\ge q_1\ge q_2\). Interlacing the summands gives \(q_0-q_2\le B\) and \(q_1-q_2\le F\), so \(3q_2\ge1-A-B-F\). For the last bound, there are at most \(2p\) items outside any bin. Only one can exceed \(F\), and that one is at most \(B\). If that item lies inside the bin, the outside sum is at most \(2pF\le B+(2p-1)F\). These bounds are rounded down and remain valid on the whole box). The three entrywise lower loads in the fixed-corner check are \(\max(B_-,g),\max(F_-,g),g\), with the load \(g\) in the same grid units. The first two follow because those bins contain the second and third tail entries, respectively, and each bin contains at least the floor \(g\). Substituting these smaller loads into the fixed-core covariance gives the required lower payoff. Within-group pairs are tested by the separate lower bound \(b_-+\mathrm{miss}\). Across groups use the pair corresponding to each omitted group; its first two core columns must have nonzero minor. In the integer convention of \textnormal{integralCoreCorner}, with the core row coefficients \(n,c,e,d_0\) (the determinant coefficient is \(d_0\)), put
+\[
+ D=n b_-^2 S_0+b_-(eS_0+h_+c)+h_+d_0 .
+\]
+Here \(c,e,d_0\) are evaluated at the lower load corner, and all arguments are integer representatives. The two tests are \(D>0\) and
+\[
+ (K-S_0)D\le (c+e)b_-^2S_0
+   -A_+b_-(eS_0+h_+c)+[b_-(S_0+h_+)-2A_+h_+]d_0.
+\]
+To compute those coefficients, write the three core columns as \(w,p,v\) with squared norms \(W,P,N_0\). If the retained groups are \(i,j\) and their lower loads are \(U,V\), put
+\[
+\begin{aligned}
+ n&=N_0(w_ip_j-w_jp_i)^2,\\
+ c&=W\{A_-(p_jv_i-p_iv_j)^2+N_0(p_j^2U+p_i^2V)\},\\
+ e&=P\{A_-(w_iv_j-w_jv_i)^2+N_0(w_j^2U+w_i^2V)\},\\
+ d_0&=WP\{N_0UV+A_-(v_i^2V+v_j^2U)\}.
+\end{aligned}
+\]
+Indeed the noise on the retained groups has covariance \(\operatorname{diag}(U,V)/S_0+(A_-/S_0)\widehat v_{ij}\widehat v_{ij}^{\top}\), where \(\widehat v=v/\sqrt{N_0}\). Conjugate by the inverse retained two-head core with normalized columns \(w/\sqrt W,p/\sqrt P\); its diagonals are \(c/(nS_0)\) and \(e/(nS_0)\) and its determinant is \(d_0/(nS_0^2)\), by the adjugate formula. The five-dimensional core tag uses the same test with loads \((B_-,F_-,0)\) and separate guard \(K\le b_-+F_-\).
+These are the denominator and shifted-numerator tests for the two-by-two covariance merit. They follow by multiplying the trace formula by its positive denominator, using the lower corner for the retained covariance and the upper \(A_+\) in the loss term. The underlying correction is \(F(H,Q,a)=\operatorname{tr}Q-\operatorname{tr}((H+Q)^{-1}(Q^2+aQ))\), where \(H\) is the diagonal head matrix and \(a\) the tail cap. The majorization \(E\preceq AQ\) in the physical residual gives \(R_I\ge 1+F(H,Q,A)\). At the lower head corner \(H_-\), the matrix \(H_-^2-aH_-\) is positive semidefinite since \(a\le b_-\). Cyclicity and \(Q=(H_-+Q)-H_-\) give \(F(H_-,Q,a)=\operatorname{tr}(H_--aI)-\operatorname{tr}((H_-+Q)^{-1}(H_-^2-aH_-))\), which increases in \(Q\) and is concave in \(Q\) by operator convexity of the inverse. At fixed \(Q\), the original formula increases in \(H\), by inverse monotonicity and \(Q^2+aQ\succeq0\), and decreases with the cap \(a\). Thus all three substitutions are valid: lower the head and covariance and raise the cap. This also proves the convex-hull transfer in the vertex case for the exact surrogate tested by the forest.
+The budget \(K\) is the minimum of the integral absolute and relative mean bounds with the checked margin. The mean guard and \(K\le b_-+\mathrm{miss}\) are also tested. In the capped vertex case, the remainder is a decreasing vector with entries in \([0,F_+]\) of prescribed sum. Its ordered cube before the sum restriction is the simplex of step vectors (including the zero vector); intersecting with the sum hyperplane produces vertices at step vectors of the required sum or intersections of edges with that hyperplane. Test every such vertex on the two sides of the required sum. The same core is used at all vertices. The payoff as a function of the cyclic loads is concave by its weighted least-squares representation, so success on these vertices implies success on their convex hull. In integer units a vertex with step heights at cap \(F_+\) and moment residual \(R\) has \(d_i=iF_+-R\). Check \(i=j\) when \(d_i=0\), and \(i<j\) when \(d_i<0<d_j\). The step-vector mixture weights are \(d_j/(d_j-d_i)\) and \(-d_i/(d_j-d_i)\). If \(P_i(k)\) counts the first \(i\) positions in bin \(k\), its additional bin load is enclosed from below by \(\lfloor(d_jP_i(k)-d_iP_j(k))/(j-i)\rfloor\), or \(F_+P_i(k)\) for \(i=j\). This is the finite vertex test, with five possible step indices \(0,\ldots,4\). A cached sign board must equal the signs recomputed from its frame and endpoints.
+
+\paragraph{The onset cap and the absolute slack.}
+For a rounded count \(N\ge22\), the coefficient to be tested is bounded by
+\[
+ \frac79+\frac29\min(A_+,1/22)
+\]
+when comparing with the stronger leaf target in Section 5. The second entry of the minimum uses \(1/N\le1/22\); the first uses the parallel exact-family target, whose correction is at most \(A\) because the normalized terminal prefix has length \(m\) and \(A\ge1/m\). In the integer test put \(c=\min(A_+^{\rm int},\lceil S_0/22\rceil)\); rescale each of the two original mean bounds. If \(T\) is its integer \(7/9\)-target with the original offset \(4500000\), form \(\lceil\operatorname{up}[(7S_0+2c)(T-4500000)/S_0]/7\rceil+1000\). Here \(\operatorname{up}\) is the ceiling used by integer grid multiplication. The positive \(1000/S_0\) gives the strict margin. Reapply the analytic mark at the new absolute and relative targets. The onset forest disallows the four-row mark. This is the computation in \textnormal{finiteTarget}, \textnormal{Onset.pass}, and \textnormal{Onset.check}. In the rounded case \(1/N\le A\) follows from \(\sum\nu_i=1\) and the actual tail length at most \(N\), so both arms of the minimum dominate the correction being proved. The ten adjacent root slabs span \(1/10\le b\le54\).
+
+In the five-row grouped cubic, the shortcut \(z\ge(\sqrt{17}-1)/6>520517604/S_0\) is the terminal flat-prefix bound in the five-dimensional comparison below. The alternative product test puts \(Y_i\) between a common lower and upper endpoint and bounds the sum from below. At the minimal feasible sum the product is minimized by pushing two coordinates toward their opposite endpoints, subject to the remaining coordinate staying in the same interval. Indeed the product of two entries of fixed sum is minimized by increasing their difference, and the product is nondecreasing in each nonnegative entry. For lower and upper box endpoints \(l,u\) and smallest permitted sum \(w\), the tested extreme entries are \(\max(l,w-2u)\), \(\min(u,w-2l)\), and their remainder in \(w\). Their product, rounded down, supplies the right side of the cubic inequality. This test and the fixed-star comparison are alternatives; all other guards, including the repeated-group test, still have to pass.
+
+\paragraph{Generation and reproduction.}
+The search subdivides the prescribed domains, proposes an indexed witness from the appropriate finite deck, and retains a leaf only when its exact inequalities succeed. If none succeeds the search subdivides or fails; there is no provisional acceptance. For reproduction the frozen trees, split points, deck entries and integer witnesses in the generated Lean sources are inputs. There is no need to repeat the search. Check the package hashes, use the pinned toolchain and Mathlib revision, and from the formal source directory run \textnormal{lake build +VolumePaper.PairEndFinalAudit:olean}. This invokes the exact endpoint predicates, transfers, forest joins, and physical comparison roots. The audit module prints the axioms of the two final declarations. See the package proof map for the root filenames and raw six-row manifest. This reproduction command is supplied for readers; the trees were not replayed during this editorial update.
+

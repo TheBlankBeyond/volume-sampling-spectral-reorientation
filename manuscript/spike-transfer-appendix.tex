@@ -1,0 +1,38 @@
+\section{The finite-spike design transfer}\label{app:spike-transfer}
+For finite isotropic probability laws on \(\R^r\), define \(\Gamma_{r,k}(D)\) as the supremum of the least trace of \((D+\sum_{j=1}^k v_jv_j^\top)^{-1}\) over tuples from the support, with repetitions allowed and score \(+\infty\) when the regularized matrix is singular.
+\begin{proposition}[Transfer for finitely many spikes]\label{prop:spike-transfer}
+Let \(r,k\ge1\) be fixed. Put \(S=\sum_{i>r}\lambda_i\), let \(\lambda_{r+1}/S\to0\), and suppose \(D_n=\diag(S/\lambda_i)_{i=1}^r\to D\succeq0\) with \(\dim\ker D\le k\). Then
+\begin{align}
+ x_k/S &\longrightarrow 1+\Gamma_{r,k}(D),\label{eq:spike-x}\\
+ y_k/S &\longrightarrow
+ (k+1)\frac{\sum_{j=0}^r e_j(D)/(k+1-r+j)!}
+                {\sum_{j=0}^r e_j(D)/(k-r+j)!},\label{eq:spike-y}
+\end{align}
+where a reciprocal factorial at a negative integer denotes zero. The denominator is positive by the kernel hypothesis.
+\end{proposition}
+
+\subsection*{The design problem}
+The optimal mass thinning argument in Section~\ref{sec:separated} extends to any \(r\), retaining at most \(r(r+1)/2\) active points. The design value is finite: if \(M\) is the information from \(k\) independent draws, the expected determinant of \(D+M\) is
+\(\sum_{j=0}^{\min(k,r)} (k)_j e_{r-j}(D)>0\), where \((k)_j=k!/(k-j)!\). Indeed the expected squared determinant of \(j\) independent isotropic rows on any \(j\) axes is \(j!\), by expanding the two determinant factors. The same expansion with \(D+tI\), differentiated at zero, bounds the expected adjugate trace. The ratio of these two expectations bounds the least inverse trace, as singular adjugate traces are nonnegative. This upper bound depends only on \(r,k,D\).
+
+Any compactly supported isotropic law also has a tuple of loss at most \(\Gamma_{r,k}(D)\). Take empirical approximations whose covariances tend to \(I\) and whiten them. The selected tuples have inverse trace uniformly bounded and thus uniformly positive least eigenvalue after adding \(D\). A convergent subsequence of the unwhitened tuples lies in the compact support, and whitening tends to the identity there.
+
+\subsection*{Upper comparison}
+Normalize \(S=1\), and write \(U\) for the top \(r\) eigenvectors and \(T\) for the tail covariance, with \(\tr T=1\), \(TU=0\), and \(0\preceq T\preceq AI\) for \(A=\lambda_{r+1}\). For a tuple with spike rows \(X\) and tail Gram block \(G\), its spike posterior trace is the minimum over coefficient matrices \(B\) of
+\[
+ \tr\{(I-B^\top X)D_n^{-1}(I-X^\top B)+B^\top GB\}.
+\]
+This follows by least squares on the head eigenbasis. It is increasing in \(G\) and invariant under simultaneous invertible diagonal rescaling of the rows and their measurement covariance. For \(G=cI\) with \(c>0\), the minimum is \(\tr[(D_n+c^{-1}X^\top X)^{-1}]\) by completing the square. The remaining residual is at most one.
+
+For \(\epsilon>0\), use \(t_i=T_{ii}+\epsilon\|u_i\|^2>0\), where \(u_i\) is row \(i\), and put mass \(p_i=t_i/(1+r\epsilon)\) on \(z_i=\sqrt{1+r\epsilon}\,u_i/\sqrt{t_i}\). These laws are isotropic and supported on a common compact set. From any sequence of orientations pass to a weakly convergent subsequence. Its limit is isotropic, so the design problem on that support gives a tuple of score at most \(\Gamma_{r,k}(D)\). For each small \(\delta>0\) choose open product neighborhoods on which the score is at most \(\Gamma_{r,k}(D)+\delta\) and the least eigenvalue of the information with \(D\) added is bounded away from zero. The product probabilities on the subsequence have positive lower limit, including when neighborhoods repeat.
+
+Under independent index draws the mean of \(|T_{ij}|^2/(t_it_j)\) is \(\tr(T^2)/(1+r\epsilon)^2\le A/(1+r\epsilon)^2\). Thus some tuple in the open event has normalized off-diagonal noise entries at most \(\delta\) in magnitude, by the union bound over distinct positions. The normalized diagonal is at most one. Hence the normalized noise block is bounded above by \(cI\) for \(c=1+(k-1)\delta\). If two positions use the same physical coordinate, combine their coefficients and enlarge the resulting distinct set to size \(k\). With \(M=\sum z_i z_i^\top\) along this tuple, the upper formula uses information \(D_n+M/[c(1+r\epsilon)]\). This tends uniformly on the chosen product to its \(D\) counterpart. The latter matrix is at least \((D+M)/[c(1+r\epsilon)]\). Applying this to extremizing orientations, and then taking \(\delta,\epsilon\downarrow0\), proves the upper limit in \eqref{eq:spike-x}.
+
+\subsection*{Lower comparison}
+Fix a finite isotropic law with positive masses \(p_i\), and put \(u_i=\sqrt{p_i}v_i\). On the subspace of group signals, put the head eigenvectors along the Parseval frame with rows \(u_i\), and assign the remaining signal directions tail eigenvalues. Greedily cut the remaining tail weights at the cumulative proportions \(p_i\); the group loads \(t_i\) tend to \(p_i\) and each group gets one contrast axis per assigned weight. This uses exactly the prescribed spectrum since each group also has one signal axis.
+
+Use the nested binary construction of Theorem~\ref{thm:diffuse} within each group, so that after division by signal entries the within-group noise \(G_i\) has constant diagonal \(t_i\). With the group maximum \(A_i\), \(G_i+A_i\mathbf1\mathbf1^\top\) is a nonnegative sum of nested all-ones blocks. Its quadratic minimization on coefficients summing to one admits a nonnegative minimizer, as in the proof of that theorem. For \(h_i\ge1\) chosen coordinates in this group the minimum is at least \((t_i+A_i)/h_i\) before subtracting \(A_i\), by the diagonal and nonnegative entries. Thus \(G_i\succeq \ell_i\mathbf1\mathbf1^\top\) for \(\ell_i=(t_i-(h_i-1)A)/h_i>0\) eventually. This bound extends to coefficients of sum zero by positive semidefiniteness. Additional group-signal noise can be discarded for a lower bound.
+
+Let \(P\) be the matrix repeating each used group index \(h_i\) times. The resulting relaxed posterior uses rows \(P U_{\rm used}\) and covariance \(P\diag(\ell_i)P^\top\). The minimization over \(B\) then uses \(P^\top B\) only, which is unrestricted since \(P\) has full column rank. The relaxed spike trace is therefore \(\tr[(D_n+\sum u_i u_i^\top/\ell_i)^{-1}]\) over the used groups. For each pattern of counts the matrix tends to \(D+\sum h_i v_i v_i^\top\), and at a singular limit the inverse trace tends to \(+\infty\). There are finitely many patterns for the chosen law. The tail posterior is at least \(1-kA\), by the bound on the rank and norm of the captured tail covariance. The lower limit in \eqref{eq:spike-x} follows on taking the supremum over finite laws.
+
+Finally \(j!e_j(\lambda_{r+1:n})\to1\) for each fixed \(j\) in the normalization \(S=1\). It is the probability of no collision in \(j\) independent draws and the union bound gives error at most \(\binom j2 A\). Expanding \(e_k\) and \(e_{k+1}\) after dividing by \(\prod_{i\le r}\lambda_i\) proves \eqref{eq:spike-y}.

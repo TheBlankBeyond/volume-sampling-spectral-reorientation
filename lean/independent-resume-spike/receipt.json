@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.FixedEnd.finite_spike_transfer_ordered",
+    "VolumePaper.FixedEnd.finite_spike_transfer",
+    "VolumePaper.FixedEnd.finite_spike_geometric_lower",
+    "VolumePaper.FixedEnd.finite_spike_geometric_upper",
+    "VolumePaper.FixedEnd.extended_design_finite",
+    "VolumePaper.FixedEnd.feasible_kernel_word",
+    "VolumePaper.FixedEnd.uniform_regularized_frame_words",
+    "VolumePaper.FixedEnd.sorted_contrast_piles",
+    "VolumePaper.SpikeEnd.spikeCoefficient_positive"
+  ],
+  "roots_found": 9,
+  "checked_declarations": 49291,
+  "export_bytes": 321117444,
+  "export_sha256": "699eccee533756845ec47bcae86c17e52ef56ddde8e8f8425df42cc8313f3678",
+  "gzip_sha256": "8edb73216e34e448985e655c4a4e6d4934d8350a76068020b322d948a98dcc5e",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 28.610000000000582,
+  "nat_extension": true,
+  "string_extension": true
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.MultiEnd.original_finite_omission_M4",
+    "VolumePaper.MultiEnd.finite_omission_fixed_lower",
+    "VolumePaper.MultiEnd.original_spectrum_omission_bound",
+    "VolumePaper.MultiEnd.correlated_direct_estimator",
+    "VolumePaper.MultiEnd.orient_flat_contrast_groups",
+    "VolumePaper.MultiEnd.cyclic_contrast_upper"
+  ],
+  "roots_found": 6,
+  "checked_declarations": 61659,
+  "export_bytes": 479598278,
+  "export_sha256": "4967fe6722257011091d6835550999a0184afa44b9cd3c169112df0e67aeb12b",
+  "gzip_sha256": "5b8c07479c3f01db993f7e79610884d118cfaa56b30c803e80e02c9f5ac3ec7e",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 647.0149999999994,
+  "nat_extension": true,
+  "string_extension": true
+}

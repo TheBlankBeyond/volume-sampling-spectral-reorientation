@@ -1,0 +1,15 @@
+\subsection{The determinant-fourth mean at joint growth}
+\begin{proposition}\label{prop:det4-sharp-mean}
+Let \(H_{n,m}\) denote the supremum, over real \(n\times m\) Parseval frames, of the expected squared inverse Frobenius norm of a square basis sampled proportionally to the fourth power of its determinant. For \(n=m+k\) with \(k,m\ge1\),
+\[
+ H_{n,m}\ge m(1+k/3).
+\]
+Consequently \(H_{n,m}/(mk)\to1/3\) when both \(k\) and \(m\) tend to infinity.
+\end{proposition}
+\begin{proof}
+Take an \(n\times m\) standard Gaussian matrix \(X\), let \(J\) be its first \(m\) rows and write \(A=X_J\). In the thin QR factorization \(X=UR\) with positive diagonal, real Haar \(U\) is independent of \(R\) by orthogonal invariance. The payoff \(L=\|XA^{-1}\|_F^2=\|U_J^{-1}\|_F^2\) depends only on \(U\). Since \(|\det A|^4=|\det U_J|^4|\det R|^4\), tilting the Gaussian law by \(|\det A|^4\) gives this payoff the same mean as tilting the Haar law by \(|\det U_J|^4\).
+
+Under the first tilt the remaining \(k\) rows are independent of \(A\), so the conditional mean is \(m+k\|A^{-1}\|_F^2\). Each diagonal of \((AA^\top)^{-1}\) is the reciprocal squared perpendicular height of its row to the span of the other \(m-1\). Conditionally on those rows, the original signed height is standard normal. The tilt changes its density by the fourth power of its height because the determinant is height times the fixed base volume. The expected inverse squared height is thus \(\E Z^2/\E Z^4=1/3\). Consequently the tilted mean is \(m+km/3\). By exchangeability of the physical row labels it is the ratio of the Haar averages of the numerator and denominator of the ordinary conditional fourth-power mean. This ratio is a positive-weight average of the conditional means and cannot exceed their supremum.
+
+The finite upper bound in Theorem~\ref{thm:det4}, with \(s=\min(m,\lceil\sqrt k\rceil)\), proves the limit. The lower argument applies to the sampling mean. It gives no positive quadratic lower bound for the cost of the optimal basis.
+\end{proof}

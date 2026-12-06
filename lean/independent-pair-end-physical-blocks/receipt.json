@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checker": "Nanoda",
+  "exit_code": 0,
+  "roots": [
+    "VolumePaper.PairEnd.three_axis_cross_closed",
+    "VolumePaper.PairEnd.Hartley.odd_basis_bulk_bound",
+    "VolumePaper.PairEnd.primary_cross_scaled",
+    "VolumePaper.PairEnd.primary_diagonal_control",
+    "VolumePaper.PairEnd.primary_off_diagonal_control",
+    "VolumePaper.PairEnd.primary_same_group_merit",
+    "VolumePaper.PairEnd.group_order_mass",
+    "VolumePaper.PairEnd.diffuse_primary_permutation",
+    "VolumePaper.PairEnd.odd_group_count_limits",
+    "VolumePaper.PairEnd.Cover.positive_physical_fractions",
+    "VolumePaper.PairEnd.physical_inverse_blocks"
+  ],
+  "roots_found": 11,
+  "checked_declarations": 37408,
+  "export_bytes": 222323725,
+  "export_sha256": "192f59407b883392b5c03ef815630bc88fa3d4e915a9357672c8c5cb731e90d6",
+  "gzip_sha256": "6541f145c0b0909f956b62ec005c6f0422d7c8f5d53ef7b45c1a7bafa00692d8",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_checker_seconds": 22.187999999998283,
+  "nat_extension": true,
+  "string_extension": true
+}
