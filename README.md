@@ -9,6 +9,10 @@ How close can the best column subset come to the mean error of ordinary volume s
 - The paper connects the unrestricted square-root tightness law to basis selection in balanced real Parseval frames through a two-way equivalence. The balanced Parseval-frame conjecture remains open.
 - A refined column subset selection bound improves the classical PCA-tail guarantee through a correction involving the next-rank tail.
 
+**Preprint DOI:** [10.5281/zenodo.24886911](https://doi.org/10.5281/zenodo.24886911) · [Zenodo record](https://zenodo.org/records/24886911) · [GitHub v1.0.0](https://github.com/TheBlankBeyond/volume-sampling-spectral-reorientation/releases/tag/v1.0.0).
+
+The DOI was added to the default branch after the release was tagged. The tag and release downloads preserve the originally audited bytes. The manifest and checksums on this branch cover the current tree.
+
 ## Read and reproduce
 
 - [Manuscript](manuscript/main.pdf) and [supplementary mathematical proofs](supplement/proofs.pdf)
